@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
@@ -14,7 +14,7 @@ import {
 import { Amiri_400Regular, Amiri_700Bold } from "@expo-google-fonts/amiri";
 import "../i18n";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "../hooks/useTheme";
+import { useTheme, loadThemePreference } from "../hooks/useTheme";
 import { Fonts } from "../constants/Colors";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -30,7 +30,12 @@ export default function RootLayout() {
     Amiri_400Regular,
     Amiri_700Bold,
   });
-  const ready = fontsLoaded || !!fontError;
+  // Wait for the saved theme too, so the app does not flash the wrong colours.
+  const [themeLoaded, setThemeLoaded] = useState(false);
+  useEffect(() => {
+    loadThemePreference().finally(() => setThemeLoaded(true));
+  }, []);
+  const ready = (fontsLoaded || !!fontError) && themeLoaded;
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.background).catch(() => {});
@@ -57,12 +62,16 @@ export default function RootLayout() {
           },
           headerTitleAlign: "center",
           headerShadowVisible: false,
+          headerBackButtonDisplayMode: "minimal",
           gestureEnabled: true,
           animation: "slide_from_right",
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="index"
+          options={{ headerShown: false, title: t("common.app_name") }}
+        />
         <Stack.Screen
           name="list"
           options={{ title: t("list.title"), presentation: "modal" }}

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Alert, Dimensions } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
@@ -28,6 +28,31 @@ const DEFAULT_ZIKIR: ZikirData = {
 const isToday = (iso: string) =>
   new Date(iso).toDateString() === new Date().toDateString();
 
+// Shown at the bottom of the home screen when there are not enough recent dhikrs yet.
+const QUICK_PICKS: Omit<ZikirData, "id" | "count">[] = [
+  { text: "Sübhanallah", arabic: "سُبْحَانَ اللَّهِ", target: 33 },
+  { text: "Elhamdülillah", arabic: "الْحَمْدُ لِلَّهِ", target: 33 },
+  { text: "Allahu Ekber", arabic: "اللَّهُ أَكْبَرُ", target: 33 },
+];
+const RECENT_LIMIT = 3;
+
+// Older versions gave every pick of the same suggestion the same id, so one id could
+// appear several times. Keep the newest entry's id and give the older ones their own.
+const fixDuplicateIds = (history: HistoryItem[]) => {
+  const seen = new Set<string>();
+  let changed = false;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const id = history[i].id;
+    if (seen.has(id)) {
+      history[i] = { ...history[i], id: `${id}_${i}` };
+      changed = true;
+    }
+    seen.add(history[i].id);
+  }
+  return changed;
+};
+const FREE_ROUND = 33;
+
 export function useCounter() {
   const { t } = useTranslation();
   const reminder = useReminder();
@@ -37,6 +62,7 @@ export function useCounter() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isRateModalVisible, setIsRateModalVisible] = useState(false);
   const [todayCount, setTodayCount] = useState(0);
+  const [others, setOthers] = useState<ZikirData[]>([]);
 
   const scale = useSharedValue(1);
   const sidebarTranslateX = useSharedValue(-SIDEBAR_WIDTH);
@@ -46,10 +72,14 @@ export function useCounter() {
   const isFinished = zikir.target > 0 && zikir.count >= zikir.target;
 
   useEffect(() => {
-    progressValue.value = withTiming(
-      zikir.target > 0 ? Math.min(zikir.count / zikir.target, 1) : 0,
-      { duration: 300 },
-    );
+    // Free mode has no target, so the ring fills once every FREE_ROUND counts.
+    const progress =
+      zikir.target > 0
+        ? Math.min(zikir.count / zikir.target, 1)
+        : zikir.count === 0
+          ? 0
+          : (((zikir.count - 1) % FREE_ROUND) + 1) / FREE_ROUND;
+    progressValue.value = withTiming(progress, { duration: 300 });
   }, [zikir.count, zikir.target, progressValue]);
 
   const loadInitialData = useCallback(async () => {
@@ -59,14 +89,46 @@ export function useCounter() {
       AsyncStorage.getItem("zikir_history"),
     ]);
 
-    if (savedZikir) setZikir(JSON.parse(savedZikir));
+    const current: ZikirData = savedZikir
+      ? JSON.parse(savedZikir)
+      : DEFAULT_ZIKIR;
+    setZikir(current);
     if (savedHaptics !== null) setHapticsEnabled(savedHaptics === "true");
     const history: HistoryItem[] = savedHistory ? JSON.parse(savedHistory) : [];
+    if (fixDuplicateIds(history)) {
+      await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
+    }
     setTodayCount(
       history
         .filter((h) => isToday(h.date))
         .reduce((sum, h) => sum + h.count, 0),
     );
+
+    // Unfinished dhikrs, newest first, then a few common ones to fill the row.
+    const seen = new Set([current.id, current.text]);
+    const recent: ZikirData[] = [];
+    const sorted = [...history].sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+    for (const h of sorted) {
+      if (recent.length >= RECENT_LIMIT - 1) break;
+      if (h.isFinished || seen.has(h.id) || seen.has(h.text)) continue;
+      seen.add(h.id);
+      seen.add(h.text);
+      recent.push({
+        id: h.id,
+        text: h.text,
+        arabic: h.arabic,
+        target: h.target,
+        count: h.count,
+      });
+    }
+    for (const q of QUICK_PICKS) {
+      if (recent.length >= RECENT_LIMIT - 1) break;
+      if (seen.has(q.text)) continue;
+      recent.push({ ...q, id: "", count: 0 });
+    }
+    setOthers(recent);
   }, []);
 
   useFocusEffect(
@@ -202,6 +264,30 @@ export function useCounter() {
     }
   }, [zikir.target, hapticsEnabled, save, updateHistory, animateSidebar, t]);
 
+  // Switch to another dhikr from the row at the bottom of the home screen.
+  const switching = useRef(false);
+  const switchTo = useCallback(
+    async (item: ZikirData) => {
+      // Ignore taps while a switch is still being saved.
+      if (switching.current) return;
+      switching.current = true;
+      try {
+        if (hapticsEnabled) Haptics.selectionAsync().catch(() => {});
+        const next = item.id ? item : { ...item, id: "quick_" + Date.now() };
+        // Swap places right away, so the picked dhikr is never in the row twice.
+        setOthers((prev) => prev.map((o) => (o === item ? zikir : o)));
+        await save(next);
+        await updateHistory(next);
+        await loadInitialData();
+      } catch (e) {
+        console.warn("Could not switch dhikr", e);
+      } finally {
+        switching.current = false;
+      }
+    },
+    [zikir, hapticsEnabled, save, updateHistory, loadInitialData],
+  );
+
   const toggleHaptics = async () => {
     const newState = !hapticsEnabled;
     setHapticsEnabled(newState);
@@ -218,9 +304,12 @@ export function useCounter() {
     isSidebarOpen,
     isRateModalVisible,
     todayCount,
+    others,
+    switchTo,
     reminderEnabled: reminder.reminderEnabled,
     reminderTime: reminder.reminderTime,
     toggleReminder: reminder.toggleReminder,
+    changeReminderTime: reminder.changeReminderTime,
     scale,
     sidebarTranslateX,
     sidebarOpacity,

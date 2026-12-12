@@ -20,19 +20,19 @@
     "new_zikir": "Neuen Dhikr hinzufügen",
     "recommendations": "Dhikr-Vorschläge",
     "rate_app": "App bewerten",
-    "free_mode": "Freies Zählen",
+    "free_mode": "Freier Modus",
     "today_count": "Heute {{count}} Dhikr",
     "history_stats": "Verlauf und Statistik",
     "quick_settings": "Schnelleinstellungen"
   },
   "home": {
     "target_reached": "Abgeschlossen",
-    "tap_hint": "Zum Zählen rund um den Ring tippen",
     "reset": "Zurücksetzen",
     "reset_confirm_title": "Zähler zurücksetzen?",
     "reset_confirm_body": "Die Zählung für diesen Dhikr wird auf null gesetzt. Das kann nicht rückgängig gemacht werden.",
     "completed_message": "Möge Allah es annehmen",
-    "no_target": "Ohne Ziel"
+    "no_target": "Freier Modus",
+    "recent": "Letzte Dhikr"
   },
   "history": {
     "title": "Verlauf",
@@ -66,7 +66,12 @@
     "section_counting": "Zählen",
     "haptics": "Vibration",
     "haptics_sub": "Leichte Vibration bei jedem Tippen",
-    "section_reminder": "Erinnerung"
+    "section_reminder": "Erinnerung",
+    "section_appearance": "Darstellung",
+    "section_about": "Unterstützung",
+    "theme_system": "System",
+    "theme_light": "Hell",
+    "theme_dark": "Dunkel"
   },
   "recommendations": {
     "1": {
@@ -165,7 +170,8 @@
     "menu": "Menü",
     "history": "Verlauf",
     "change_zikir": "Dhikr wechseln",
-    "close": "Schließen"
+    "close": "Schließen",
+    "count": "Zählen"
   },
   "new_zikir": {
     "title": "Neuer Dhikr",
@@ -177,7 +183,7 @@
     "placeholder_text": "z. B. La ilaha illallah",
     "label_target": "Ziel",
     "target_custom": "Eigenes",
-    "target_none": "Ohne Ziel",
+    "target_none": "Frei",
     "custom_placeholder": "Zielzahl",
     "save_start": "Speichern und starten",
     "error_empty": "Bitte gib den Dhikr-Text ein."
@@ -193,12 +199,12 @@
         "body": "Ruhige, augenschonende Farben und besser lesbare arabische Schrift."
       },
       "theme": {
-        "title": "Nacht- und Tagmodus",
-        "body": "Die App folgt automatisch der hellen oder dunklen Einstellung deines Handys."
+        "title": "Helles und dunkles Design",
+        "body": "Folgt der Einstellung deines Handys, oder wähle selbst hell oder dunkel in den Einstellungen oder im Seitenmenü."
       },
       "tap": {
         "title": "Einfacher zählen",
-        "body": "Tippe irgendwo rund um den Ring. Vor dem Zurücksetzen wird jetzt nachgefragt."
+        "body": "Tippe rund um den Ring. Beim Zählen blendet sich die obere Leiste aus, unten wechselst du mit einem Tippen zwischen deinen letzten Dhikr."
       },
       "history": {
         "title": "Verlauf und Statistik zusammen",
@@ -206,8 +212,14 @@
       },
       "settings": {
         "title": "Alle Einstellungen an einem Ort",
-        "body": "Vibration, Erinnerung und Sprache findest du jetzt in den Einstellungen, schnell auch im Seitenmenü."
+        "body": "Vibration, Erinnerungszeit, Design und Sprache findest du in den Einstellungen. Die Erinnerungszeit lässt sich auch im Seitenmenü ändern."
       }
     }
+  },
+  "reminder": {
+    "permission_title": "Mitteilungen sind aus",
+    "permission_body": "Die Erinnerung braucht die Erlaubnis für Mitteilungen. Du kannst sie in den Einstellungen deines Handys erteilen.",
+    "open_settings": "Einstellungen öffnen",
+    "error": "Die Erinnerung konnte nicht eingerichtet werden. Bitte versuche es erneut."
   }
 }

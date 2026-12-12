@@ -20,19 +20,19 @@
     "new_zikir": "Add new dhikr",
     "recommendations": "Dhikr suggestions",
     "rate_app": "Rate the app",
-    "free_mode": "Free count",
+    "free_mode": "Free mode",
     "today_count": "{{count}} dhikr today",
     "history_stats": "History and statistics",
     "quick_settings": "Quick settings"
   },
   "home": {
     "target_reached": "Completed",
-    "tap_hint": "Tap around the ring to count",
     "reset": "Reset",
     "reset_confirm_title": "Reset the counter?",
     "reset_confirm_body": "The count for this dhikr will go back to zero. This cannot be undone.",
     "completed_message": "May Allah accept it",
-    "no_target": "No target"
+    "no_target": "Free mode",
+    "recent": "Recent dhikr"
   },
   "history": {
     "title": "History",
@@ -66,7 +66,12 @@
     "section_counting": "Counting",
     "haptics": "Vibration",
     "haptics_sub": "A light vibration on every tap",
-    "section_reminder": "Reminder"
+    "section_reminder": "Reminder",
+    "section_appearance": "Appearance",
+    "section_about": "Support",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
   },
   "recommendations": {
     "1": {
@@ -165,7 +170,8 @@
     "menu": "Menu",
     "history": "History",
     "change_zikir": "Change dhikr",
-    "close": "Close"
+    "close": "Close",
+    "count": "Count"
   },
   "new_zikir": {
     "title": "New dhikr",
@@ -177,7 +183,7 @@
     "placeholder_text": "e.g. La ilaha illallah",
     "label_target": "Target",
     "target_custom": "Custom",
-    "target_none": "No target",
+    "target_none": "Free",
     "custom_placeholder": "Target count",
     "save_start": "Save and start",
     "error_empty": "Please enter the dhikr text."
@@ -193,12 +199,12 @@
         "body": "Calm colours that are easy on the eyes, and clearer Arabic text."
       },
       "theme": {
-        "title": "Night and day themes",
-        "body": "The app follows your phone's light or dark setting automatically."
+        "title": "Light and dark themes",
+        "body": "Follows your phone's setting, or pick light or dark yourself in Settings or the side menu."
       },
       "tap": {
         "title": "Easier counting",
-        "body": "Tap anywhere around the ring to count. Resetting now asks for confirmation."
+        "body": "Tap around the ring to count. The top bar hides while you count, and recent dhikr are one tap away at the bottom."
       },
       "history": {
         "title": "History and statistics together",
@@ -206,8 +212,14 @@
       },
       "settings": {
         "title": "All settings in one place",
-        "body": "Vibration, reminder and language now live in Settings. You can also switch them in the side menu."
+        "body": "Vibration, reminder time, theme and language are in Settings. You can change the reminder time from the side menu too."
       }
     }
+  },
+  "reminder": {
+    "permission_title": "Notifications are off",
+    "permission_body": "The reminder needs permission to send notifications. You can turn it on in your phone settings.",
+    "open_settings": "Open settings",
+    "error": "The reminder could not be set. Please try again."
   }
 }

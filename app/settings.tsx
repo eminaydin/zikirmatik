@@ -1,37 +1,32 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  Pressable,
-  ScrollView,
-  Switch,
-  Platform,
-} from "react-native";
+import { View, Text, Pressable, ScrollView, Switch } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { useTranslation } from "react-i18next";
 import { makeCommonStyles } from "../styles/common.styles";
 import { useTheme, useThemedStyles } from "../hooks/useTheme";
 import { useReminder } from "../hooks/useReminder";
 import { useSettings, LANGUAGES } from "../hooks/useSettings";
-
-const formatTime = (d: Date) =>
-  `${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
+import { ReminderTimeButton } from "../components/ReminderTimeButton";
+import { ThemeSelector } from "../components/ThemeSelector";
+import { RateAppModal } from "../components/RateAppModal";
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const s = useThemedStyles(makeCommonStyles);
   const { hapticsEnabled, toggleHaptics, language, changeLanguage } =
     useSettings();
   const { reminderEnabled, reminderTime, toggleReminder, changeReminderTime } =
     useReminder();
-  const [showTimePicker, setShowTimePicker] = useState(false);
+  const [isRateVisible, setIsRateVisible] = useState(false);
 
   const switchColors = { false: colors.border, true: colors.accent };
 
   return (
     <ScrollView style={s.screen} contentContainerStyle={s.scrollContent}>
+      <Text style={s.sectionLabel}>{t("settings.section_appearance")}</Text>
+      <ThemeSelector />
+
       <Text style={s.sectionLabel}>{t("settings.section_counting")}</Text>
       <View style={s.group}>
         <View style={s.row}>
@@ -51,7 +46,7 @@ export default function SettingsScreen() {
 
       <Text style={s.sectionLabel}>{t("settings.section_reminder")}</Text>
       <View style={s.group}>
-        <View style={[s.row, reminderEnabled && s.rowDivider]}>
+        <View style={[s.row, s.rowDivider]}>
           <View style={s.rowTextBlock}>
             <Text style={s.rowText}>{t("settings.daily_reminder")}</Text>
             <Text style={s.rowSub}>{t("settings.daily_reminder_sub")}</Text>
@@ -64,36 +59,15 @@ export default function SettingsScreen() {
             accessibilityLabel={t("settings.daily_reminder")}
           />
         </View>
-        {reminderEnabled && (
-          <Pressable
-            onPress={() => setShowTimePicker(true)}
-            accessibilityRole="button"
-            style={({ pressed }) => [s.row, pressed && s.pressed]}
-          >
-            <Text style={[s.rowText, s.rowTextBlock]}>
-              {t("settings.reminder_time")}
-            </Text>
-            <Text style={s.rowValue}>{formatTime(reminderTime)}</Text>
-            <Ionicons
-              name="chevron-forward"
-              size={16}
-              color={colors.textSubtle}
-            />
-          </Pressable>
-        )}
-        {showTimePicker && (
-          <DateTimePicker
+        <View style={s.row}>
+          <Text style={[s.rowText, s.rowTextBlock]}>
+            {t("settings.reminder_time")}
+          </Text>
+          <ReminderTimeButton
             value={reminderTime}
-            mode="time"
-            is24Hour
-            display={Platform.OS === "ios" ? "spinner" : "default"}
-            themeVariant={isDark ? "dark" : "light"}
-            onChange={(_event, date) => {
-              setShowTimePicker(Platform.OS === "ios");
-              if (date) changeReminderTime(date);
-            }}
+            onChange={changeReminderTime}
           />
-        )}
+        </View>
       </View>
 
       <Text style={s.sectionLabel}>{t("common.language")}</Text>
@@ -122,6 +96,28 @@ export default function SettingsScreen() {
           );
         })}
       </View>
+
+      <Text style={s.sectionLabel}>{t("settings.section_about")}</Text>
+      <View style={s.group}>
+        <Pressable
+          onPress={() => setIsRateVisible(true)}
+          accessibilityRole="button"
+          style={({ pressed }) => [s.row, pressed && s.pressed]}
+        >
+          <Ionicons name="star-outline" size={20} color={colors.accent} />
+          <Text style={[s.rowText, s.rowTextBlock]}>{t("menu.rate_app")}</Text>
+          <Ionicons
+            name="chevron-forward"
+            size={16}
+            color={colors.textSubtle}
+          />
+        </Pressable>
+      </View>
+
+      <RateAppModal
+        isVisible={isRateVisible}
+        onClose={() => setIsRateVisible(false)}
+      />
     </ScrollView>
   );
 }

@@ -20,19 +20,19 @@
     "new_zikir": "Dodaj novi zikr",
     "recommendations": "Prijedlozi zikra",
     "rate_app": "Ocijeni aplikaciju",
-    "free_mode": "Slobodno brojanje",
+    "free_mode": "Slobodni mod",
     "today_count": "Danas: {{count}}",
     "history_stats": "Historija i statistika",
     "quick_settings": "Brze postavke"
   },
   "home": {
     "target_reached": "Završeno",
-    "tap_hint": "Dodirni oko kruga za brojanje",
     "reset": "Poništi",
     "reset_confirm_title": "Poništiti brojač?",
     "reset_confirm_body": "Brojanje za ovaj zikr vratit će se na nulu. Ovo se ne može vratiti.",
     "completed_message": "Neka Allah primi",
-    "no_target": "Bez cilja"
+    "no_target": "Slobodni mod",
+    "recent": "Nedavni zikrovi"
   },
   "history": {
     "title": "Historija",
@@ -66,7 +66,12 @@
     "section_counting": "Brojanje",
     "haptics": "Vibracija",
     "haptics_sub": "Blaga vibracija pri svakom dodiru",
-    "section_reminder": "Podsjetnik"
+    "section_reminder": "Podsjetnik",
+    "section_appearance": "Izgled",
+    "section_about": "Podrška",
+    "theme_system": "Sistem",
+    "theme_light": "Svijetla",
+    "theme_dark": "Tamna"
   },
   "recommendations": {
     "1": {
@@ -165,7 +170,8 @@
     "menu": "Meni",
     "history": "Historija",
     "change_zikir": "Promijeni zikr",
-    "close": "Zatvori"
+    "close": "Zatvori",
+    "count": "Broji"
   },
   "new_zikir": {
     "title": "Novi zikr",
@@ -177,7 +183,7 @@
     "placeholder_text": "npr. La ilahe illallah",
     "label_target": "Cilj",
     "target_custom": "Vlastiti",
-    "target_none": "Bez cilja",
+    "target_none": "Slobodno",
     "custom_placeholder": "Ciljni broj",
     "save_start": "Sačuvaj i počni",
     "error_empty": "Molimo unesi tekst zikra."
@@ -193,12 +199,12 @@
         "body": "Mirne boje koje ne zamaraju oči i čitljivije arapsko pismo."
       },
       "theme": {
-        "title": "Noćna i dnevna tema",
-        "body": "Aplikacija automatski prati svijetlu ili tamnu postavku telefona."
+        "title": "Svijetla i tamna tema",
+        "body": "Prati postavku telefona, ili sam izaberi svijetlu ili tamnu u Postavkama ili bočnom meniju."
       },
       "tap": {
         "title": "Lakše brojanje",
-        "body": "Dodirni bilo gdje oko kruga. Prije poništavanja sada se traži potvrda."
+        "body": "Dodirni oko kruga. Dok brojiš, gornja traka se sakrije, a nedavni zikrovi su dole na jedan dodir."
       },
       "history": {
         "title": "Historija i statistika zajedno",
@@ -206,8 +212,14 @@
       },
       "settings": {
         "title": "Sve postavke na jednom mjestu",
-        "body": "Vibracija, podsjetnik i jezik su sada u Postavkama, a brzo i u bočnom meniju."
+        "body": "Vibracija, vrijeme podsjetnika, tema i jezik su u Postavkama. Vrijeme podsjetnika možeš promijeniti i u bočnom meniju."
       }
     }
+  },
+  "reminder": {
+    "permission_title": "Obavijesti su isključene",
+    "permission_body": "Podsjetniku je potrebna dozvola za obavijesti. Možeš je uključiti u postavkama telefona.",
+    "open_settings": "Otvori postavke",
+    "error": "Podsjetnik nije postavljen. Pokušaj ponovo."
   }
 }

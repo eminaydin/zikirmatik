@@ -101,6 +101,51 @@ export const makeCommonStyles = (c: Palette) =>
     pressed: {
       opacity: 0.7,
     },
+    timeChip: {
+      height: 34,
+      paddingHorizontal: 12,
+      borderRadius: 17,
+      backgroundColor: c.accentSoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    timeChipText: {
+      fontFamily: Fonts.semibold,
+      fontSize: 15,
+      color: c.accent,
+      fontVariant: ["tabular-nums"],
+    },
+    segment: {
+      flexDirection: "row",
+      backgroundColor: c.surface,
+      borderRadius: 14,
+      padding: 4,
+      gap: 4,
+    },
+    segmentOnSurface: {
+      backgroundColor: c.background,
+    },
+    segmentItem: {
+      flex: 1,
+      height: 40,
+      borderRadius: 10,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+    },
+    segmentItemSelected: {
+      backgroundColor: c.accentSoft,
+    },
+    segmentText: {
+      fontFamily: Fonts.medium,
+      fontSize: 14,
+      color: c.textMuted,
+    },
+    segmentTextSelected: {
+      color: c.accent,
+      fontFamily: Fonts.semibold,
+    },
     emptyBox: {
       alignItems: "center",
       paddingVertical: 48,

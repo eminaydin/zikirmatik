@@ -82,7 +82,7 @@ export const makeDrawerStyles = (c: Palette) =>
       paddingRight: 4,
       flexDirection: "row",
       alignItems: "center",
-      gap: 14,
+      gap: 10,
     },
     toggleText: {
       flex: 1,
@@ -90,10 +90,8 @@ export const makeDrawerStyles = (c: Palette) =>
       fontSize: 15,
       color: c.text,
     },
-    toggleSub: {
-      color: c.textMuted,
-    },
-    spacer: {
-      flex: 1,
+    themeRow: {
+      marginTop: 8,
+      paddingHorizontal: 4,
     },
   });

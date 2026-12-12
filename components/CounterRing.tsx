@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Dimensions, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import Animated, {
   SharedValue,
@@ -12,23 +12,10 @@ import { makeHomeStyles } from "../styles/home.styles";
 import { useTheme, useThemedStyles } from "../hooks/useTheme";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-
-const { width } = Dimensions.get("window");
-const SIZE = Math.min(width * 0.78, 320);
 const STROKE = 10;
-const RADIUS = SIZE / 2 - STROKE;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
-const local = StyleSheet.create({
-  ring: {
-    width: SIZE,
-    height: SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
 
 interface CounterRingProps {
+  size: number;
   count: number;
   target: number;
   isFinished: boolean;
@@ -37,6 +24,7 @@ interface CounterRingProps {
 }
 
 export const CounterRing: React.FC<CounterRingProps> = ({
+  size,
   count,
   target,
   isFinished,
@@ -47,8 +35,12 @@ export const CounterRing: React.FC<CounterRingProps> = ({
   const { colors } = useTheme();
   const styles = useThemedStyles(makeHomeStyles);
 
+  const radius = size / 2 - STROKE;
+  const circumference = 2 * Math.PI * radius;
+  const isFree = target === 0;
+
   const ringProps = useAnimatedProps(() => ({
-    strokeDashoffset: CIRCUMFERENCE * (1 - progress.value),
+    strokeDashoffset: circumference * (1 - progress.value),
   }));
 
   const scaleStyle = useAnimatedStyle(() => ({
@@ -56,41 +48,42 @@ export const CounterRing: React.FC<CounterRingProps> = ({
   }));
 
   const ringColor = isFinished ? colors.success : colors.accent;
+  // The count shrinks with the ring so it never touches the edge.
+  const countSize = Math.round(Math.min(96, size * 0.3));
 
   return (
     <Animated.View
-      style={[local.ring, scaleStyle]}
+      style={[styles.ring, { width: size, height: size }, scaleStyle]}
       accessible
       accessibilityRole="text"
-      accessibilityLabel={target > 0 ? `${count} / ${target}` : `${count}`}
+      accessibilityLabel={isFree ? `${count}` : `${count} / ${target}`}
     >
-      <Svg width={SIZE} height={SIZE}>
+      <Svg width={size} height={size}>
         <Circle
-          cx={SIZE / 2}
-          cy={SIZE / 2}
-          r={RADIUS}
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
           stroke={colors.ringTrack}
           strokeWidth={STROKE}
           fill="none"
         />
-        {target > 0 && (
-          <AnimatedCircle
-            cx={SIZE / 2}
-            cy={SIZE / 2}
-            r={RADIUS}
-            stroke={ringColor}
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray={`${CIRCUMFERENCE} ${CIRCUMFERENCE}`}
-            animatedProps={ringProps}
-            transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
-          />
-        )}
+        <AnimatedCircle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={ringColor}
+          strokeOpacity={isFree ? 0.55 : 1}
+          strokeWidth={STROKE}
+          strokeLinecap="round"
+          fill="none"
+          strokeDasharray={`${circumference} ${circumference}`}
+          animatedProps={ringProps}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
         <Circle
-          cx={SIZE / 2}
-          cy={SIZE / 2}
-          r={RADIUS - 20}
+          cx={size / 2}
+          cy={size / 2}
+          r={radius - 20}
           fill={colors.ringInner}
         />
       </Svg>
@@ -101,12 +94,23 @@ export const CounterRing: React.FC<CounterRingProps> = ({
             <Text style={styles.finishedLabel}>{t("home.target_reached")}</Text>
           </View>
         )}
-        <Text style={styles.count}>{count}</Text>
-        {isFinished ? (
-          <Text style={styles.target}>{t("home.completed_message")}</Text>
-        ) : (
+        {isFree && (
+          <View style={styles.freeLabelRow}>
+            <Ionicons name="infinite" size={14} color={colors.accent} />
+            <Text style={styles.freeLabel}>{t("menu.free_mode")}</Text>
+          </View>
+        )}
+        <Text
+          style={[
+            styles.count,
+            { fontSize: countSize, lineHeight: countSize * 1.08 },
+          ]}
+        >
+          {count}
+        </Text>
+        {!isFree && (
           <Text style={styles.target}>
-            {target > 0 ? `/ ${target}` : t("home.no_target")}
+            {isFinished ? t("home.completed_message") : `/ ${target}`}
           </Text>
         )}
       </View>

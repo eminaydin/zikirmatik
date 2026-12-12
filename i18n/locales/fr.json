@@ -20,19 +20,19 @@
     "new_zikir": "Ajouter un dhikr",
     "recommendations": "Suggestions de dhikr",
     "rate_app": "Noter l'application",
-    "free_mode": "Comptage libre",
+    "free_mode": "Mode libre",
     "today_count": "{{count}} dhikr aujourd'hui",
     "history_stats": "Historique et statistiques",
     "quick_settings": "Réglages rapides"
   },
   "home": {
     "target_reached": "Terminé",
-    "tap_hint": "Touchez autour de l'anneau pour compter",
     "reset": "Réinitialiser",
     "reset_confirm_title": "Réinitialiser le compteur ?",
     "reset_confirm_body": "Le compte de ce dhikr reviendra à zéro. Cette action est irréversible.",
     "completed_message": "Qu'Allah l'accepte",
-    "no_target": "Sans objectif"
+    "no_target": "Mode libre",
+    "recent": "Dhikr récents"
   },
   "history": {
     "title": "Historique",
@@ -66,7 +66,12 @@
     "section_counting": "Comptage",
     "haptics": "Vibration",
     "haptics_sub": "Une légère vibration à chaque toucher",
-    "section_reminder": "Rappel"
+    "section_reminder": "Rappel",
+    "section_appearance": "Apparence",
+    "section_about": "Soutien",
+    "theme_system": "Système",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre"
   },
   "recommendations": {
     "1": {
@@ -165,7 +170,8 @@
     "menu": "Menu",
     "history": "Historique",
     "change_zikir": "Changer de dhikr",
-    "close": "Fermer"
+    "close": "Fermer",
+    "count": "Compter"
   },
   "new_zikir": {
     "title": "Nouveau dhikr",
@@ -177,7 +183,7 @@
     "placeholder_text": "ex. La ilaha illallah",
     "label_target": "Objectif",
     "target_custom": "Personnalisé",
-    "target_none": "Sans objectif",
+    "target_none": "Libre",
     "custom_placeholder": "Nombre visé",
     "save_start": "Enregistrer et commencer",
     "error_empty": "Veuillez saisir le texte du dhikr."
@@ -193,12 +199,12 @@
         "body": "Des couleurs apaisantes et une écriture arabe plus lisible."
       },
       "theme": {
-        "title": "Thèmes nuit et jour",
-        "body": "L'application suit automatiquement le mode clair ou sombre de votre téléphone."
+        "title": "Thèmes clair et sombre",
+        "body": "Suit le réglage de votre téléphone, ou choisissez clair ou sombre dans Réglages ou le menu latéral."
       },
       "tap": {
         "title": "Compter plus facilement",
-        "body": "Touchez n'importe où autour de l'anneau. La réinitialisation demande maintenant une confirmation."
+        "body": "Touchez autour de l'anneau. La barre du haut se masque pendant le comptage, et vos dhikr récents sont à portée de doigt en bas."
       },
       "history": {
         "title": "Historique et statistiques réunis",
@@ -206,8 +212,14 @@
       },
       "settings": {
         "title": "Tous les réglages au même endroit",
-        "body": "Vibration, rappel et langue sont désormais dans Réglages, et accessibles depuis le menu latéral."
+        "body": "Vibration, heure du rappel, thème et langue sont dans Réglages. L'heure du rappel se change aussi depuis le menu latéral."
       }
     }
+  },
+  "reminder": {
+    "permission_title": "Notifications désactivées",
+    "permission_body": "Le rappel a besoin de l'autorisation d'envoyer des notifications. Vous pouvez l'activer dans les réglages du téléphone.",
+    "open_settings": "Ouvrir les réglages",
+    "error": "Le rappel n'a pas pu être programmé. Veuillez réessayer."
   }
 }

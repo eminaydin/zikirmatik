@@ -24,6 +24,18 @@ export const makeHomeStyles = (c: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
+    topBarWrap: {
+      overflow: "hidden",
+    },
+    topActions: {
+      flexDirection: "row",
+      gap: 8,
+    },
+    topLabelWrap: {
+      ...StyleSheet.absoluteFill,
+      alignItems: "center",
+      justifyContent: "center",
+    },
     topLabel: {
       fontFamily: Fonts.medium,
       fontSize: 12,
@@ -32,7 +44,7 @@ export const makeHomeStyles = (c: Palette) =>
       color: c.textMuted,
     },
     dhikrHeader: {
-      marginTop: 24,
+      marginTop: 12,
       paddingVertical: 8,
       alignItems: "center",
       gap: 4,
@@ -60,6 +72,10 @@ export const makeHomeStyles = (c: Palette) =>
     },
     tapArea: {
       flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    ring: {
       alignItems: "center",
       justifyContent: "center",
     },
@@ -94,33 +110,54 @@ export const makeHomeStyles = (c: Palette) =>
       textTransform: "uppercase",
       color: c.success,
     },
-    bottomRow: {
+    freeLabelRow: {
       flexDirection: "row",
       alignItems: "center",
-      justifyContent: "space-between",
-      gap: 12,
+      gap: 6,
+    },
+    freeLabel: {
+      fontFamily: Fonts.semibold,
+      fontSize: 12,
+      letterSpacing: 1.2,
+      textTransform: "uppercase",
+      color: c.accent,
+    },
+    recentRow: {
+      flexDirection: "row",
+      gap: 8,
       paddingTop: 12,
     },
-    hint: {
+    recentItem: {
       flex: 1,
-      fontFamily: Fonts.regular,
-      fontSize: 13,
-      color: c.textMuted,
-    },
-    pillButton: {
-      height: 44,
-      paddingHorizontal: 16,
-      borderRadius: 22,
+      minHeight: 56,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: c.border,
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 8,
+      justifyContent: "center",
     },
-    pillButtonText: {
+    recentItemActive: {
+      borderColor: c.accentBorder,
+      backgroundColor: c.accentSoft,
+    },
+    recentText: {
       fontFamily: Fonts.medium,
-      fontSize: 14,
+      fontSize: 13,
       color: c.text,
+    },
+    recentTextActive: {
+      color: c.accent,
+    },
+    recentCount: {
+      marginTop: 2,
+      fontFamily: Fonts.regular,
+      fontSize: 12,
+      color: c.textMuted,
+      fontVariant: ["tabular-nums"],
+    },
+    disabled: {
+      opacity: 0.35,
     },
     pressed: {
       opacity: 0.7,

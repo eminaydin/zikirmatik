@@ -1,26 +1,41 @@
-import React, { useMemo } from "react";
-import { View, Text, Pressable } from "react-native";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { View, LayoutChangeEvent, useWindowDimensions } from "react-native";
 import { GestureDetector, Gesture } from "react-native-gesture-handler";
-import { useAnimatedStyle, withTiming, runOnJS } from "react-native-reanimated";
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+  runOnJS,
+} from "react-native-reanimated";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { makeHomeStyles } from "../styles/home.styles";
 import { useCounter, SIDEBAR_WIDTH } from "../hooks/useCounter";
-import { useTheme, useThemedStyles } from "../hooks/useTheme";
+import { useThemedStyles } from "../hooks/useTheme";
 import { useWhatsNew } from "../hooks/useWhatsNew";
 
 import { TopControls } from "../components/TopControls";
 import { DhikrDisplay } from "../components/DhikrDisplay";
 import { CounterRing } from "../components/CounterRing";
+import { RecentDhikrs } from "../components/RecentDhikrs";
 import { DhikrSidebar } from "../components/DhikrSidebar";
 import { RateAppModal } from "../components/RateAppModal";
+
+const TOP_BAR_HEIGHT = 44;
+// The top bar slides away while counting and comes back after this pause.
+const TOP_BAR_RETURN_MS = 4000;
 
 export default function CounterScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { width } = useWindowDimensions();
   const styles = useThemedStyles(makeHomeStyles);
   useWhatsNew();
 
@@ -31,9 +46,12 @@ export default function CounterScreen() {
     isSidebarOpen,
     isRateModalVisible,
     todayCount,
+    others,
+    switchTo,
     reminderEnabled,
     reminderTime,
     toggleReminder,
+    changeReminderTime,
     scale,
     sidebarTranslateX,
     sidebarOpacity,
@@ -48,6 +66,48 @@ export default function CounterScreen() {
     toggleHaptics,
     t,
   } = useCounter();
+
+  // Ring size follows the space left over, so long prayers above it still fit.
+  const [ringSize, setRingSize] = useState(Math.min(width * 0.78, 320));
+  const onTapAreaLayout = (e: LayoutChangeEvent) => {
+    const { height } = e.nativeEvent.layout;
+    setRingSize(Math.max(140, Math.min(width * 0.8, height - 16, 320)));
+  };
+
+  const topBar = useSharedValue(1);
+  const returnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showTopBar = useCallback(() => {
+    if (returnTimer.current) clearTimeout(returnTimer.current);
+    topBar.value = withTiming(1, { duration: 250 });
+  }, [topBar]);
+
+  const onCount = useCallback(() => {
+    if (isFinished) return;
+    handlePress();
+    topBar.value = withTiming(0, { duration: 250 });
+    if (returnTimer.current) clearTimeout(returnTimer.current);
+    returnTimer.current = setTimeout(showTopBar, TOP_BAR_RETURN_MS);
+  }, [isFinished, handlePress, topBar, showTopBar]);
+
+  useEffect(() => {
+    if (isFinished) showTopBar();
+  }, [isFinished, showTopBar]);
+
+  useFocusEffect(
+    useCallback(() => {
+      showTopBar();
+      return () => {
+        if (returnTimer.current) clearTimeout(returnTimer.current);
+      };
+    }, [showTopBar]),
+  );
+
+  const topBarStyle = useAnimatedStyle(() => ({
+    height: TOP_BAR_HEIGHT * topBar.value,
+    opacity: topBar.value,
+    transform: [{ translateY: (topBar.value - 1) * 16 }],
+  }));
 
   // Swipe from the left to open the menu, swipe back to close it.
   const panGesture = useMemo(
@@ -80,9 +140,9 @@ export default function CounterScreen() {
       Gesture.Tap()
         .maxDuration(2000)
         .onStart(() => {
-          runOnJS(handlePress)();
+          runOnJS(onCount)();
         }),
-    [handlePress],
+    [onCount],
   );
 
   const sidebarStyle = useAnimatedStyle(() => ({
@@ -101,23 +161,29 @@ export default function CounterScreen() {
           { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 },
         ]}
       >
-        <TopControls
-          onMenu={toggleSidebar}
-          onHistory={() => router.push("/history")}
-        />
+        <Animated.View style={[styles.topBarWrap, topBarStyle]}>
+          <TopControls
+            onMenu={toggleSidebar}
+            onReset={confirmReset}
+            onHistory={() => router.push("/history")}
+            canReset={zikir.count > 0}
+          />
+        </Animated.View>
 
         <DhikrDisplay zikir={zikir} onPress={() => router.push("/list")} />
 
         <GestureDetector gesture={tapGesture}>
           <View
             style={styles.tapArea}
+            onLayout={onTapAreaLayout}
             accessible
             accessibilityRole="button"
-            accessibilityLabel={t("home.tap_hint")}
+            accessibilityLabel={t("a11y.count")}
             accessibilityActions={[{ name: "activate" }]}
-            onAccessibilityAction={handlePress}
+            onAccessibilityAction={onCount}
           >
             <CounterRing
+              size={ringSize}
               count={zikir.count}
               target={zikir.target}
               isFinished={isFinished}
@@ -127,21 +193,7 @@ export default function CounterScreen() {
           </View>
         </GestureDetector>
 
-        <View style={styles.bottomRow}>
-          <Text style={styles.hint}>{t("home.tap_hint")}</Text>
-          <Pressable
-            onPress={confirmReset}
-            accessibilityRole="button"
-            accessibilityLabel={t("home.reset")}
-            style={({ pressed }) => [
-              styles.pillButton,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Ionicons name="refresh" size={16} color={colors.textMuted} />
-            <Text style={styles.pillButtonText}>{t("home.reset")}</Text>
-          </Pressable>
-        </View>
+        <RecentDhikrs current={zikir} others={others} onSelect={switchTo} />
 
         <DhikrSidebar
           isOpen={isSidebarOpen}
@@ -154,6 +206,7 @@ export default function CounterScreen() {
           reminderEnabled={reminderEnabled}
           reminderTime={reminderTime}
           toggleReminder={toggleReminder}
+          changeReminderTime={changeReminderTime}
           startFreeMode={startFreeMode}
           openRateModal={() => setIsRateModalVisible(true)}
         />

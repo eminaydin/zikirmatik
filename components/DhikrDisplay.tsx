@@ -11,6 +11,10 @@ interface DhikrDisplayProps {
   onPress: () => void;
 }
 
+// Long prayers get a smaller font so the whole text fits instead of being cut off.
+const arabicSize = (length: number) =>
+  length <= 30 ? 34 : length <= 70 ? 26 : length <= 130 ? 21 : 17;
+
 export const DhikrDisplay: React.FC<DhikrDisplayProps> = ({
   zikir,
   onPress,
@@ -18,6 +22,7 @@ export const DhikrDisplay: React.FC<DhikrDisplayProps> = ({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(makeHomeStyles);
+  const fontSize = arabicSize(zikir.arabic?.length ?? 0);
 
   return (
     <Pressable
@@ -28,12 +33,12 @@ export const DhikrDisplay: React.FC<DhikrDisplayProps> = ({
       style={({ pressed }) => [styles.dhikrHeader, pressed && styles.pressed]}
     >
       {!!zikir.arabic && (
-        <Text style={styles.arabic} numberOfLines={2} adjustsFontSizeToFit>
+        <Text style={[styles.arabic, { fontSize, lineHeight: fontSize * 1.6 }]}>
           {zikir.arabic}
         </Text>
       )}
       <View style={styles.dhikrTitleRow}>
-        <Text style={styles.dhikrTitle} numberOfLines={2}>
+        <Text style={styles.dhikrTitle} numberOfLines={3}>
           {zikir.text}
         </Text>
         <Ionicons name="chevron-down" size={16} color={colors.textMuted} />

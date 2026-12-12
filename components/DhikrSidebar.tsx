@@ -15,6 +15,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { makeDrawerStyles } from "../styles/drawer.styles";
 import { useTheme, useThemedStyles } from "../hooks/useTheme";
 import { SIDEBAR_WIDTH } from "../hooks/useCounter";
+import { ReminderTimeButton } from "./ReminderTimeButton";
+import { ThemeSelector } from "./ThemeSelector";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -29,12 +31,10 @@ interface DhikrSidebarProps {
   reminderEnabled: boolean;
   reminderTime: Date;
   toggleReminder: (value: boolean) => void;
+  changeReminderTime: (date: Date) => void;
   startFreeMode: () => void;
   openRateModal: () => void;
 }
-
-const formatTime = (d: Date) =>
-  `${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
 
 export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
   isOpen,
@@ -47,6 +47,7 @@ export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
   reminderEnabled,
   reminderTime,
   toggleReminder,
+  changeReminderTime,
   startFreeMode,
   openRateModal,
 }) => {
@@ -87,6 +88,14 @@ export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
         icon: "options-outline",
         label: t("settings.title"),
         onPress: () => go("/settings"),
+      },
+      {
+        icon: "star-outline",
+        label: t("menu.rate_app"),
+        onPress: () => {
+          onClose();
+          openRateModal();
+        },
       },
     ];
 
@@ -169,13 +178,13 @@ export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
               size={20}
               color={colors.textMuted}
             />
-            <Text style={styles.toggleText}>
-              {t("settings.daily_reminder")}
-              <Text style={styles.toggleSub}>
-                {" "}
-                · {formatTime(reminderTime)}
-              </Text>
+            <Text style={styles.toggleText} numberOfLines={1}>
+              {t("settings.section_reminder")}
             </Text>
+            <ReminderTimeButton
+              value={reminderTime}
+              onChange={changeReminderTime}
+            />
             <Switch
               value={reminderEnabled}
               onValueChange={toggleReminder}
@@ -185,22 +194,9 @@ export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
             />
           </View>
 
-          <View style={styles.spacer} />
-
-          <Pressable
-            onPress={() => {
-              onClose();
-              openRateModal();
-            }}
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.navItem,
-              pressed && styles.navItemPressed,
-            ]}
-          >
-            <Ionicons name="star-outline" size={20} color={colors.textMuted} />
-            <Text style={styles.navText}>{t("menu.rate_app")}</Text>
-          </Pressable>
+          <View style={styles.themeRow}>
+            <ThemeSelector compact />
+          </View>
         </ScrollView>
       </Animated.View>
     </>

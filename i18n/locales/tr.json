@@ -20,19 +20,19 @@
     "new_zikir": "Yeni zikir ekle",
     "recommendations": "Zikir önerileri",
     "rate_app": "Uygulamayı değerlendir",
-    "free_mode": "Hedefsiz sayım",
+    "free_mode": "Serbest mod",
     "today_count": "Bugün {{count}} zikir",
     "history_stats": "Geçmiş ve istatistik",
     "quick_settings": "Hızlı ayarlar"
   },
   "home": {
     "target_reached": "Tamamlandı",
-    "tap_hint": "Saymak için halkanın çevresine dokun",
     "reset": "Sıfırla",
     "reset_confirm_title": "Sayaç sıfırlansın mı?",
     "reset_confirm_body": "Bu zikirdeki sayım sıfırlanacak. Bu işlem geri alınamaz.",
     "completed_message": "Allah kabul etsin",
-    "no_target": "Hedefsiz"
+    "no_target": "Serbest mod",
+    "recent": "Son zikirler"
   },
   "history": {
     "title": "Geçmiş",
@@ -66,7 +66,12 @@
     "section_counting": "Sayım",
     "haptics": "Titreşim",
     "haptics_sub": "Her dokunuşta hafif titreşim",
-    "section_reminder": "Hatırlatıcı"
+    "section_reminder": "Hatırlatıcı",
+    "section_appearance": "Görünüm",
+    "section_about": "Destek",
+    "theme_system": "Sistem",
+    "theme_light": "Açık",
+    "theme_dark": "Koyu"
   },
   "recommendations": {
     "1": {
@@ -165,7 +170,8 @@
     "menu": "Menü",
     "history": "Geçmiş",
     "change_zikir": "Zikri değiştir",
-    "close": "Kapat"
+    "close": "Kapat",
+    "count": "Say"
   },
   "new_zikir": {
     "title": "Yeni zikir",
@@ -177,7 +183,7 @@
     "placeholder_text": "Örn. La ilahe illallah",
     "label_target": "Hedef",
     "target_custom": "Özel",
-    "target_none": "Hedefsiz",
+    "target_none": "Serbest",
     "custom_placeholder": "Hedef sayı",
     "save_start": "Kaydet ve başla",
     "error_empty": "Lütfen zikrin okunuşunu yaz."
@@ -193,12 +199,12 @@
         "body": "Gözü yormayan sakin renkler ve daha okunaklı Arapça yazı."
       },
       "theme": {
-        "title": "Gece ve gündüz teması",
-        "body": "Uygulama, telefonunun açık veya koyu ayarına kendiliğinden uyar."
+        "title": "Açık ve koyu tema",
+        "body": "Telefonunun ayarını izler. İstersen Ayarlar'dan ya da kenar menüsünden açık veya koyu temayı seçebilirsin."
       },
       "tap": {
         "title": "Daha kolay sayım",
-        "body": "Halkanın çevresindeki geniş alana dokunarak say. Sıfırlamadan önce onay istenir."
+        "body": "Halkanın çevresine dokunarak say. Sayarken üst menü gizlenir, altta son zikirlerin arasında tek dokunuşla geçiş yaparsın."
       },
       "history": {
         "title": "Geçmiş ve istatistik bir arada",
@@ -206,8 +212,14 @@
       },
       "settings": {
         "title": "Ayarlar tek yerde",
-        "body": "Titreşim, hatırlatıcı ve dil artık Ayarlar ekranında. Kenar menüsünden de hızlıca açıp kapatabilirsin."
+        "body": "Titreşim, hatırlatıcı saati, tema ve dil Ayarlar'da. Hatırlatıcı saatini kenar menüsünden de değiştirebilirsin."
       }
     }
+  },
+  "reminder": {
+    "permission_title": "Bildirim izni gerekli",
+    "permission_body": "Hatırlatıcının çalışması için bildirimlere izin vermen gerekiyor. Telefonunun ayarlarından açabilirsin.",
+    "open_settings": "Ayarları aç",
+    "error": "Hatırlatıcı kurulamadı. Lütfen tekrar dene."
   }
 }

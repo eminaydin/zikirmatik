@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, Pressable, Modal } from "react-native";
+import { View, Text, Pressable, Modal, Linking, Platform } from "react-native";
+import Constants from "expo-constants";
 import { Ionicons } from "@expo/vector-icons";
 import * as StoreReview from "expo-store-review";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -20,10 +21,24 @@ export const RateAppModal: React.FC<RateAppModalProps> = ({
   const { colors } = useTheme();
   const s = useThemedStyles(makeCommonStyles);
 
+  // The in-app review sheet is not always available (and the OS may skip it),
+  // so fall back to the store page.
   const handleRate = async () => {
-    if (await StoreReview.hasAction()) {
-      await StoreReview.requestReview();
+    try {
+      if (await StoreReview.hasAction()) {
+        await StoreReview.requestReview();
+      } else {
+        const androidPackage = Constants.expoConfig?.android?.package;
+        const url =
+          StoreReview.storeUrl() ??
+          (Platform.OS === "android" && androidPackage
+            ? `https://play.google.com/store/apps/details?id=${androidPackage}`
+            : null);
+        if (url) await Linking.openURL(url);
+      }
       await AsyncStorage.setItem("has_rated_app", "true");
+    } catch (e) {
+      console.warn("Could not open the review", e);
     }
     onClose();
   };
