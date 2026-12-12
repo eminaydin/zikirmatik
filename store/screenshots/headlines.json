@@ -1,0 +1,50 @@
+{
+  "tr": {
+    "home": ["Huzurla zikir çek", "Reklamsız, sade ve tamamen ücretsiz"],
+    "light": ["Gece ve gündüz teması", "Açık, koyu ya da telefonunun ayarı"],
+    "drawer": ["Her şey bir kaydırma uzağında", "Titreşim, hatırlatıcı ve tema hızlı ayarlarda"],
+    "list": ["Kaynaklı zikir önerileri", "Birini seç, hemen saymaya başla"],
+    "history": ["İlerlemeni takip et", "Günlük ve haftalık toplamlar, yarım kalanlar"],
+    "new": ["Kendi zikrini ekle", "Arapçası, okunuşu ve hedefiyle"]
+  },
+  "en": {
+    "home": ["Dhikr in peace", "No ads, simple and completely free"],
+    "light": ["Day and night themes", "Light, dark or follow your phone"],
+    "drawer": ["Everything one swipe away", "Vibration, reminder and theme in quick settings"],
+    "list": ["Suggestions with sources", "Pick one and start counting right away"],
+    "history": ["Track your progress", "Daily and weekly totals, unfinished dhikr"],
+    "new": ["Add your own dhikr", "With Arabic text, transliteration and a target"]
+  },
+  "de": {
+    "home": ["Dhikr in Ruhe", "Ohne Werbung, schlicht und völlig kostenlos"],
+    "light": ["Tag- und Nachtdesign", "Hell, dunkel oder wie dein Handy"],
+    "drawer": ["Alles nur einen Wisch entfernt", "Vibration, Erinnerung und Design in den Schnelleinstellungen"],
+    "list": ["Vorschläge mit Quellen", "Einen wählen und sofort zählen"],
+    "history": ["Behalte deinen Fortschritt im Blick", "Tages- und Wochensummen, unvollendete Dhikr"],
+    "new": ["Eigenen Dhikr hinzufügen", "Mit arabischem Text, Aussprache und Ziel"]
+  },
+  "fr": {
+    "home": ["Le dhikr en toute sérénité", "Sans publicité, simple et entièrement gratuit"],
+    "light": ["Thèmes jour et nuit", "Clair, sombre ou comme votre téléphone"],
+    "drawer": ["Tout à portée de glissement", "Vibration, rappel et thème dans les réglages rapides"],
+    "list": ["Suggestions avec leurs sources", "Choisissez-en un et commencez à compter"],
+    "history": ["Suivez votre progression", "Totaux du jour et de la semaine, dhikr inachevés"],
+    "new": ["Ajoutez votre propre dhikr", "Avec le texte arabe, la prononciation et un objectif"]
+  },
+  "ru": {
+    "home": ["Зикр в спокойствии", "Без рекламы, просто и полностью бесплатно"],
+    "light": ["Дневная и ночная темы", "Светлая, тёмная или как в телефоне"],
+    "drawer": ["Всё в одном свайпе", "Вибрация, напоминание и тема в быстрых настройках"],
+    "list": ["Зикры с источниками", "Выберите и сразу начните считать"],
+    "history": ["Следите за прогрессом", "Итоги за день и неделю, незавершённые зикры"],
+    "new": ["Добавьте свой зикр", "С арабским текстом, транскрипцией и целью"]
+  },
+  "bs": {
+    "home": ["Zikr u miru", "Bez reklama, jednostavno i potpuno besplatno"],
+    "light": ["Dnevna i noćna tema", "Svijetla, tamna ili prema telefonu"],
+    "drawer": ["Sve na jedan potez", "Vibracija, podsjetnik i tema u brzim postavkama"],
+    "list": ["Prijedlozi zikra s izvorima", "Izaberi jedan i odmah počni brojati"],
+    "history": ["Prati svoj napredak", "Dnevni i sedmični zbirovi, nedovršeni zikrovi"],
+    "new": ["Dodaj svoj zikr", "S arapskim tekstom, izgovorom i ciljem"]
+  }
+}

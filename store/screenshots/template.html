@@ -1,0 +1,634 @@
+<!doctype html>
+<!--
+  Store and README screenshots. The screens are drawn here with the same colours,
+  fonts and sizes as the app (constants/Colors.ts and styles/*), using the app's own
+  strings (i18n/locales). render.mjs opens this page in headless Chrome:
+    template.html?mode=store|plain|banner&screen=home&lang=tr&w=402&h=874
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 300;
+        src: url("../../node_modules/@expo-google-fonts/inter/300Light/Inter_300Light.ttf");
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 400;
+        src: url("../../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf");
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 500;
+        src: url("../../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf");
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 600;
+        src: url("../../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf");
+      }
+      @font-face {
+        font-family: Amiri;
+        font-weight: 400;
+        src: url("../../node_modules/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.ttf");
+      }
+      @font-face {
+        font-family: Ionicons;
+        src: url("../../node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        font-family: Inter, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ion {
+        font-family: Ionicons;
+        font-style: normal;
+        line-height: 1;
+        display: inline-block;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+      }
+      .row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      /* One app screen, in iPhone points (402 x 874, Dynamic Island). */
+      .screen {
+        position: relative;
+        width: 402px;
+        height: 874px;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--text);
+      }
+      .island {
+        position: absolute;
+        top: 11px;
+        left: 50%;
+        width: 124px;
+        height: 36px;
+        margin-left: -62px;
+        border-radius: 18px;
+        background: #000;
+        z-index: 50;
+      }
+      .status {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 34px 0 52px;
+        font-weight: 600;
+        font-size: 17px;
+      }
+      .status .icons {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .switch {
+        width: 51px;
+        height: 31px;
+        border-radius: 16px;
+        background: var(--border);
+        position: relative;
+        flex-shrink: 0;
+      }
+      .switch.on {
+        background: var(--accent);
+      }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 27px;
+        height: 27px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      }
+      .switch.on::after {
+        left: 22px;
+      }
+
+      /* Marketing frame */
+      .frame {
+        position: relative;
+        overflow: hidden;
+      }
+      .headline {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        text-align: center;
+      }
+      .headline h1 {
+        font-weight: 600;
+        font-size: 30px;
+        line-height: 1.18;
+        letter-spacing: -0.4px;
+      }
+      .headline p {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .phone {
+        position: absolute;
+        border-radius: 50px;
+        background: #0a0a0a;
+        padding: 10px;
+        box-shadow:
+          0 0 0 1.5px #34383a,
+          0 30px 60px rgba(0, 0, 0, 0.35);
+      }
+      .phone .glass {
+        border-radius: 40px;
+        overflow: hidden;
+        position: relative;
+      }
+      .phone .screen {
+        transform-origin: top left;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="build/data.js"></script>
+    <script>
+      const PALETTES = {
+        dark: {
+          background: "#0E1416",
+          surface: "#172024",
+          surfaceRaised: "#1F2A2F",
+          border: "#2A363B",
+          divider: "#243034",
+          text: "#F2EDE3",
+          textMuted: "#9AA6A6",
+          textSubtle: "#7F8C8B",
+          accent: "#D4B072",
+          accentSoft: "#2B2A22",
+          accentBorder: "#5C4E33",
+          onAccent: "#0E1416",
+          success: "#8FD1B5",
+          successSoft: "#233A33",
+          danger: "#E5837A",
+          ringTrack: "#1F2A2F",
+          ringInner: "#121A1D",
+          overlay: "rgba(4,7,8,0.72)",
+        },
+        light: {
+          background: "#F5F0E6",
+          surface: "#FFFDF8",
+          surfaceRaised: "#EFE7D8",
+          border: "#E3DACB",
+          divider: "#E9E1D3",
+          text: "#1C2624",
+          textMuted: "#5E6B68",
+          textSubtle: "#6F7A77",
+          accent: "#2E5E52",
+          accentSoft: "#DCE8E2",
+          accentBorder: "#9DBDB2",
+          onAccent: "#FFFDF8",
+          success: "#2E5E52",
+          successSoft: "#DCE8E2",
+          danger: "#B4483C",
+          ringTrack: "#E6DECF",
+          ringInner: "#FFFDF8",
+          overlay: "rgba(28,38,36,0.45)",
+        },
+      };
+
+      const q = new URLSearchParams(location.search);
+      const MODE = q.get("mode") || "store";
+      const SCREEN = q.get("screen") || "home";
+      const LANG = q.get("lang") || "tr";
+      const W = Number(q.get("w") || 402);
+      const H = Number(q.get("h") || 874);
+      const STR = DATA.strings[LANG];
+      const REC = DATA.recommendations;
+
+      const t = (key, vars = {}) => {
+        let v = key.split(".").reduce((o, k) => (o ? o[k] : undefined), STR);
+        if (typeof v !== "string") v = key;
+        return v.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k]);
+      };
+      const num = (n) => n.toLocaleString(LANG);
+      const rec = (id) => ({
+        text: STR.recommendations[id].text,
+        translation: STR.recommendations[id].translation,
+        source: STR.recommendations[id].source,
+        arabic: REC.items[id].arabic,
+        target: REC.items[id].target,
+      });
+      const icon = (name, size, color) =>
+        `<span class="ion" style="font-size:${size}px;color:${color}">${String.fromCodePoint(DATA.glyphs[name])}</span>`;
+      const vars = (c) =>
+        Object.entries(c)
+          .map(([k, v]) => `--${k}:${v}`)
+          .join(";");
+
+      // Sample content. "Sübhanallah" and friends are the app's built-in quick picks.
+      const QUICK = {
+        sub: { text: "Sübhanallah", arabic: "سُبْحَانَ اللَّهِ", target: 33 },
+        ham: { text: "Elhamdülillah", arabic: "الْحَمْدُ لِلَّهِ", target: 33 },
+      };
+      const TYPED = {
+        tr: "La ilahe illallah",
+        en: "La ilaha illallah",
+        de: "La ilaha illallah",
+        fr: "La ilaha illallah",
+        ru: "Ля иляха илляЛлах",
+        bs: "La ilahe illallah",
+      };
+
+      function statusBar(c) {
+        return `<div class="status" style="color:${c.text}"><span>9:41</span><span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><g fill="${c.text}"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path fill="${c.text}" d="M8.5 2.6c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8.5.9 10.2 10.2 0 0 0 1.3 3.8L2.5 5a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2a6.8 6.8 0 0 0-9.6 0l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c.5 0 1 .2 1.3.5L8.5 11.1 7.2 9.8c.3-.3.8-.5 1.3-.5Z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="${c.text}" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="${c.text}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="${c.text}" fill-opacity=".45"/></svg>
+        </span></div><div class="island"></div>`;
+      }
+
+      function ring(c, size, count, target, finished) {
+        const stroke = 10,
+          r = size / 2 - stroke,
+          circ = 2 * Math.PI * r;
+        const free = target === 0;
+        const p = free
+          ? count === 0
+            ? 0
+            : (((count - 1) % 33) + 1) / 33
+          : Math.min(count / target, 1);
+        const cs = Math.round(Math.min(96, size * 0.3));
+        return `<div style="position:relative;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">
+          <svg width="${size}" height="${size}" style="position:absolute;inset:0">
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${c.ringTrack}" stroke-width="${stroke}" fill="none"/>
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${finished ? c.success : c.accent}" stroke-opacity="${free ? 0.55 : 1}" stroke-width="${stroke}" stroke-linecap="round" fill="none" stroke-dasharray="${circ} ${circ}" stroke-dashoffset="${circ * (1 - p)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r - 20}" fill="${c.ringInner}"/>
+          </svg>
+          <div class="col" style="position:relative;align-items:center">
+            ${free ? `<div class="row" style="gap:6px">${icon("infinite", 14, c.accent)}<span style="font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:${c.accent}">${t("menu.free_mode")}</span></div>` : ""}
+            <div class="num" style="font-weight:300;font-size:${cs}px;line-height:${cs * 1.08}px;letter-spacing:-2px;color:${c.text}">${count}</div>
+            ${free ? "" : `<div class="num" style="margin-top:2px;font-size:17px;color:${c.textMuted}">/ ${target}</div>`}
+          </div></div>`;
+      }
+
+      const arabicSize = (len) =>
+        len <= 30 ? 34 : len <= 70 ? 26 : len <= 130 ? 21 : 17;
+
+      function homeScreen(c, z, others) {
+        const fs = arabicSize(z.arabic.length);
+        const chip = (
+          item,
+          active,
+        ) => `<div style="flex:1;min-width:0;min-height:56px;padding:8px 12px;border-radius:16px;border:1px solid ${active ? c.accentBorder : c.border};background:${active ? c.accentSoft : "transparent"};display:flex;flex-direction:column;justify-content:center">
+            <div style="font-weight:500;font-size:13px;color:${active ? c.accent : c.text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.text}</div>
+            <div class="num" style="margin-top:2px;font-size:12px;color:${c.textMuted}">${item.target > 0 ? `${item.count} / ${item.target}` : item.count}</div></div>`;
+        return `<div class="col" style="position:absolute;inset:0;padding:70px 20px 46px">
+          <div class="row" style="height:44px;justify-content:space-between;position:relative">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:${c.textMuted}">${t("common.app_name")}</div>
+            <div class="icon-btn">${icon("menu-outline", 22, c.textMuted)}</div>
+            <div class="row" style="gap:8px"><div class="icon-btn">${icon("refresh", 20, c.textMuted)}</div><div class="icon-btn">${icon("time-outline", 20, c.textMuted)}</div></div>
+          </div>
+          <div class="col" style="margin-top:12px;padding:8px 0;align-items:center;gap:4px">
+            <div dir="rtl" style="font-family:Amiri;font-size:${fs}px;line-height:${fs * 1.6}px;color:${c.accent};text-align:center">${z.arabic}</div>
+            <div class="row" style="gap:6px;max-width:90%"><div style="font-weight:500;font-size:18px;line-height:24px;color:${c.text};text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${z.text}</div>${icon("chevron-down", 16, c.textMuted)}</div>
+          </div>
+          <div class="tap" style="flex:1;display:flex;align-items:center;justify-content:center" data-count="${z.count}" data-target="${z.target}"></div>
+          <div class="row" style="gap:8px;padding-top:12px;align-items:stretch">${chip(z, true)}${others.map((o) => chip(o, false)).join("")}</div>
+        </div>`;
+      }
+
+      // The ring takes the height left over, as in the app (index.tsx onTapAreaLayout).
+      function layoutRings(root, c) {
+        root.querySelectorAll(".tap").forEach((el) => {
+          const size = Math.max(
+            140,
+            Math.min(402 * 0.8, el.offsetHeight - 16, 320),
+          );
+          el.innerHTML = ring(
+            c,
+            size,
+            Number(el.dataset.count),
+            Number(el.dataset.target),
+            false,
+          );
+        });
+      }
+
+      function drawer(c) {
+        const nav = [
+          ["add-circle-outline", t("menu.new_zikir")],
+          ["book-outline", t("menu.recommendations")],
+          ["infinite-outline", t("menu.free_mode")],
+          ["time-outline", t("menu.history_stats")],
+          ["options-outline", t("settings.title")],
+          ["star-outline", t("menu.rate_app")],
+        ];
+        const seg = [
+          ["phone-portrait-outline", t("settings.theme_system"), true],
+          ["sunny-outline", t("settings.theme_light")],
+          ["moon-outline", t("settings.theme_dark")],
+        ];
+        return `<div style="position:absolute;inset:0;background:${c.overlay};z-index:20"></div>
+        <div style="position:absolute;top:0;bottom:0;left:0;width:320px;z-index:21;background:${c.surface};border-radius:0 28px 28px 0;padding:78px 16px 46px;box-shadow:4px 0 20px rgba(0,0,0,.25)">
+          <div style="padding:0 8px"><div style="font-weight:600;font-size:22px">${t("common.app_name")}</div><div style="margin-top:4px;font-size:13px;color:${c.textMuted}">${t("menu.today_count", { count: num(412) })}</div></div>
+          <div class="col" style="margin-top:24px;gap:2px">${nav.map(([i, l]) => `<div class="row" style="height:48px;border-radius:12px;padding:0 12px;gap:14px">${icon(i, 21, c.accent)}<span style="font-weight:500;font-size:15px">${l}</span></div>`).join("")}</div>
+          <div style="margin:16px 8px 0;height:.5px;background:${c.border}"></div>
+          <div style="margin-top:16px;padding:0 8px;font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:${c.textMuted}">${t("menu.quick_settings")}</div>
+          <div class="row" style="min-height:52px;padding:0 4px 0 12px;gap:10px">${icon("phone-portrait-outline", 20, c.textMuted)}<span style="flex:1;font-size:15px">${t("settings.haptics")}</span><div class="switch on"></div></div>
+          <div class="row" style="min-height:52px;padding:0 4px 0 12px;gap:10px">${icon("notifications-outline", 20, c.textMuted)}<span style="flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t("settings.section_reminder")}</span>
+            <div class="num" style="padding:6px 11px;border-radius:8px;background:rgba(118,118,128,.24);font-size:17px;color:${c.accent}">20:00</div><div class="switch on"></div></div>
+          <div style="margin-top:8px;padding:0 4px"><div class="row" style="background:${c.background};border-radius:14px;padding:4px;gap:4px">${seg.map(([i, l, on]) => `<div class="row" style="flex:1;height:40px;border-radius:10px;justify-content:center;gap:6px;background:${on ? c.accentSoft : "transparent"}">${icon(i, 16, on ? c.accent : c.textMuted)}<span style="font-size:14px;font-weight:${on ? 600 : 500};color:${on ? c.accent : c.textMuted}">${l}</span></div>`).join("")}</div></div>
+        </div>`;
+      }
+
+      // iOS page sheet, as the list and new dhikr screens are presented.
+      function sheet(c, title, body) {
+        return `<div style="position:absolute;inset:0;background:#000"></div>
+          <div style="position:absolute;top:50px;left:18px;right:18px;height:40px;border-radius:12px;background:${c.surface};opacity:.55"></div>
+          <div class="col" style="position:absolute;top:62px;left:0;right:0;bottom:0;border-radius:12px 12px 0 0;background:${c.background};overflow:hidden">
+            <div class="row" style="height:56px;justify-content:center;font-weight:600;font-size:17px;flex-shrink:0">${title}</div>
+            <div style="padding:8px 20px 40px">${body}</div>
+          </div>`;
+      }
+
+      function listScreen(c) {
+        const ids = REC.sections.find((s) => s.title === "basic").data;
+        const cards = ids
+          .slice(0, 3)
+          .map((id, i, arr) => {
+            const r = rec(id);
+            return `<div style="background:${c.surface};padding:16px;border-top:.5px solid ${c.divider};${i === arr.length - 1 ? "border-radius:0 0 16px 16px" : ""}">
+            <div class="row" style="align-items:flex-start;gap:12px"><div style="flex:1;font-weight:500;font-size:15px;line-height:21px">${r.text}</div>
+              <div class="num" style="padding:4px 10px;border-radius:12px;background:${c.accentSoft};font-weight:600;font-size:12px;color:${c.accent}">${r.target}×</div></div>
+            <div dir="rtl" style="margin-top:12px;font-family:Amiri;font-size:22px;line-height:38px;color:${c.accent};text-align:right">${r.arabic}</div>
+            <div style="margin-top:10px;font-size:13px;line-height:19px;color:${c.textMuted}">${r.translation}</div>
+            <div class="row" style="margin-top:10px;gap:6px">${icon("book-outline", 13, c.textSubtle)}<span style="font-size:12px;color:${c.textSubtle}">${r.source}</span></div></div>`;
+          })
+          .join("");
+        const header = (
+          key,
+          open,
+        ) => `<div class="row" style="margin-top:10px;height:52px;padding:0 16px;border-radius:${open ? "16px 16px 0 0" : "16px"};background:${c.surface};justify-content:space-between">
+            <span style="font-weight:600;font-size:15px;color:${open ? c.accent : c.text}">${t("list.categories." + key)}</span>${icon(open ? "chevron-up" : "chevron-down", 20, open ? c.accent : c.textMuted)}</div>`;
+        const rest = REC.sections
+          .map((s) => s.title)
+          .filter((k) => k !== "basic")
+          .map((k) => header(k, false))
+          .join("");
+        return sheet(c, t("list.title"), header("basic", true) + cards + rest);
+      }
+
+      function historyScreen(c) {
+        const days = [180, 320, 95, 410, 260, 520, 412];
+        const max = Math.max(...days);
+        // Chrome has no Bosnian day names, so they are spelled out (7-13 Dec 2026 runs Monday to Sunday).
+        const BS_DAYS = ["pon", "uto", "sri", "čet", "pet", "sub", "ned"];
+        const labels = days.map((_, i) =>
+          LANG === "bs"
+            ? BS_DAYS[i]
+            : new Date(2026, 11, 7 + i).toLocaleDateString(LANG, {
+                weekday: "short",
+              }),
+        );
+        const tile = (label, value, accent) =>
+          `<div style="flex:1;background:${c.surface};border-radius:16px;padding:14px 12px"><div style="font-size:12px;color:${c.textMuted}">${label}</div><div class="num" style="margin-top:4px;font-weight:500;font-size:24px;color:${accent ? c.accent : c.text}">${value}</div></div>`;
+        const r13 = rec("13"),
+          r12 = rec("12"),
+          r1 = rec("1");
+        const miniRing = (p) => {
+          const R = 13,
+            C = 2 * Math.PI * R;
+          return `<svg width="32" height="32"><circle cx="16" cy="16" r="${R}" stroke="${c.border}" stroke-width="3" fill="none"/><circle cx="16" cy="16" r="${R}" stroke="${c.accent}" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 16 16)"/></svg>`;
+        };
+        const item = (kind, title, time, count, target) => {
+          const lead =
+            kind === "done"
+              ? `<div style="width:32px;height:32px;border-radius:16px;background:${c.successSoft};display:flex;align-items:center;justify-content:center">${icon("checkmark", 16, c.success)}</div>`
+              : kind === "free"
+                ? `<div style="width:32px;height:32px;border-radius:16px;background:${c.surfaceRaised};display:flex;align-items:center;justify-content:center">${icon("infinite", 16, c.textMuted)}</div>`
+                : miniRing(count / target);
+          const right =
+            kind === "ongoing"
+              ? `<div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center">${icon("create-outline", 18, c.textMuted)}</div><div class="row" style="height:36px;padding:0 12px;border-radius:18px;border:1px solid ${c.accentBorder};gap:4px"><span class="num" style="font-weight:600;font-size:13px;color:${c.accent}">${count} / ${target}</span>${icon("play", 12, c.accent)}</div>`
+              : `<span class="num" style="font-size:15px">${num(count)}</span>`;
+          return `<div class="row" style="gap:12px;padding:12px 0;border-bottom:.5px solid ${c.divider}">${lead}<div style="flex:1;min-width:0"><div style="font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div><div style="margin-top:2px;font-size:12px;color:${c.textMuted}">${kind === "ongoing" ? `${time} · ${t("history.ongoing_label")}` : time}</div></div>${right}</div>`;
+        };
+        const sec = (label) =>
+          `<div style="margin:22px 0 2px;font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:${c.textMuted}">${label}</div>`;
+        return `<div class="row" style="position:absolute;top:58px;left:0;right:0;height:44px;padding:0 8px;justify-content:space-between">
+            <div style="width:44px;display:flex;justify-content:center">${icon("chevron-back", 28, c.accent)}</div>
+            <div style="font-weight:600;font-size:17px">${t("history.title")}</div>
+            <div style="width:44px;display:flex;justify-content:center">${icon("trash-outline", 20, c.danger)}</div></div>
+          <div style="position:absolute;top:110px;left:0;right:0;padding:0 20px">
+            <div class="row" style="gap:8px;align-items:stretch">${tile(t("history.today"), num(412))}${tile(t("history.this_week"), num(2197))}${tile(t("history.completed"), num(18), true)}</div>
+            <div style="margin-top:12px;background:${c.surface};border-radius:16px;padding:16px">
+              <div style="font-weight:600;font-size:14px">${t("history.last_7_days")}</div>
+              <div class="row" style="margin-top:14px;height:96px;align-items:flex-end;gap:10px">${days.map((d, i) => `<div style="flex:1;height:${(d / max) * 100}%;border-radius:6px;background:${i === 6 ? c.accent : c.border}"></div>`).join("")}</div>
+              <div class="row" style="margin-top:8px;gap:10px">${labels.map((l, i) => `<div style="flex:1;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden;color:${i === 6 ? c.accent : c.textMuted};font-weight:${i === 6 ? 600 : 400}">${l}</div>`).join("")}</div>
+            </div>
+            ${sec(t("history.section_today"))}
+            ${item("ongoing", QUICK.sub.text, "14:32", 23, 33)}
+            ${item("done", r13.text, "09:15", 100, 100)}
+            ${item("free", t("menu.free_mode"), "07:40", 140, 0)}
+            ${sec(t("history.section_yesterday"))}
+            ${item("done", r12.text, "21:05", 100, 100)}
+            ${item("done", r1.text, "18:22", 33, 33)}
+          </div>`;
+      }
+
+      function newScreen(c) {
+        const typed = TYPED[LANG];
+        const arabic = "لَا إِلٰهَ إِلَّا اللّٰهُ";
+        const chips = [
+          ["33"],
+          ["99"],
+          ["100", true],
+          ["1000"],
+          [t("new_zikir.target_custom")],
+          [t("new_zikir.target_none")],
+        ];
+        const label = (txt) =>
+          `<div style="font-weight:500;font-size:13px;color:${c.textMuted}">${txt}</div>`;
+        const body = `<div class="col" style="background:${c.surface};border:1px solid ${c.border};border-radius:20px;padding:16px;align-items:center;gap:4px">
+            <div style="font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:${c.textSubtle}">${t("new_zikir.preview")}</div>
+            <div dir="rtl" style="font-family:Amiri;font-size:28px;line-height:42px;color:${c.accent}">${arabic}</div>
+            <div style="font-weight:500;font-size:16px">${typed}</div>
+            <div class="num" style="font-size:13px;color:${c.textMuted}">0 / 100</div></div>
+          <div class="col" style="margin-top:18px;gap:6px">${label(t("new_zikir.label_text"))}
+            <div style="min-height:48px;border-radius:12px;border:1px solid ${c.accent};background:${c.surface};font-size:15px;padding:13px 14px">${typed}<span style="display:inline-block;width:2px;height:18px;margin-left:1px;vertical-align:-3px;background:${c.accent}"></span></div></div>
+          <div class="col" style="margin-top:18px;gap:6px">${label(`${t("new_zikir.label_arabic")}<span style="font-weight:400;color:${c.textSubtle}"> · ${t("new_zikir.optional")}</span>`)}
+            <div dir="rtl" style="min-height:48px;border-radius:12px;border:1px solid ${c.border};background:${c.surface};font-family:Amiri;font-size:20px;padding:6px 14px;text-align:right">${arabic}</div></div>
+          <div class="col" style="margin-top:18px;gap:6px">${label(t("new_zikir.label_target"))}
+            <div style="display:flex;flex-wrap:wrap;gap:8px">${chips.map(([l, on]) => `<div class="num" style="flex:1 1 30%;height:40px;border-radius:20px;border:1px solid ${on ? c.accent : c.border};background:${on ? c.accentSoft : "transparent"};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:${on ? 600 : 400};color:${on ? c.accent : c.text}">${l}</div>`).join("")}</div></div>
+          <div class="row" style="margin-top:28px;height:52px;border-radius:26px;background:${c.accent};justify-content:center;gap:10px"><span style="font-weight:600;font-size:16px;color:${c.onAccent}">${t("new_zikir.save_start")}</span>${icon("arrow-forward", 18, c.onAccent)}</div>`;
+        return sheet(c, t("new_zikir.title"), body);
+      }
+
+      const SCREENS = {
+        home: {
+          theme: "dark",
+          build: (c) =>
+            homeScreen(c, { ...QUICK.sub, count: 23 }, [
+              { ...QUICK.ham, count: 0 },
+              { ...rec("13"), count: 41 },
+            ]),
+        },
+        light: {
+          theme: "light",
+          build: (c) =>
+            homeScreen(c, { ...rec("15"), count: 47 }, [
+              { ...QUICK.sub, count: 23 },
+              { ...rec("13"), count: 41 },
+            ]),
+        },
+        drawer: {
+          theme: "dark",
+          build: (c) =>
+            homeScreen(c, { ...QUICK.sub, count: 23 }, [
+              { ...QUICK.ham, count: 0 },
+              { ...rec("13"), count: 41 },
+            ]) + drawer(c),
+        },
+        list: { theme: "dark", build: listScreen },
+        history: { theme: "dark", build: historyScreen },
+        new: { theme: "light", build: newScreen },
+      };
+
+      function appScreen(name) {
+        const s = SCREENS[name];
+        const c = PALETTES[s.theme];
+        const el = document.createElement("div");
+        el.className = "screen";
+        el.style.cssText = vars(c);
+        el.innerHTML =
+          s.build(c) +
+          statusBar(name === "list" || name === "new" ? { text: "#fff" } : c);
+        return { el, c };
+      }
+
+      function phone(name, screenWidth) {
+        const { el, c } = appScreen(name);
+        const scale = screenWidth / 402;
+        const wrap = document.createElement("div");
+        wrap.className = "phone";
+        const glass = document.createElement("div");
+        glass.className = "glass";
+        glass.style.width = `${screenWidth}px`;
+        glass.style.height = `${874 * scale}px`;
+        el.style.transform = `scale(${scale})`;
+        glass.appendChild(el);
+        wrap.appendChild(glass);
+        return { wrap, el, c };
+      }
+
+      const root = document.getElementById("root");
+      const pending = [];
+      const afterFonts = [];
+
+      if (MODE === "plain") {
+        // Just the app screen, with rounded corners (README).
+        const { el, c } = appScreen(SCREEN);
+        el.style.borderRadius = "44px";
+        root.appendChild(el);
+        pending.push([el, c]);
+      } else if (MODE === "banner") {
+        // Three phones for the top of the README.
+        const bg = PALETTES.dark;
+        const frame = document.createElement("div");
+        frame.className = "frame";
+        frame.style.cssText = `width:${W}px;height:${H}px;background:radial-gradient(ellipse at 50% 40%, #1E2B2F 0%, ${bg.background} 70%)`;
+        root.appendChild(frame);
+        [
+          ["light", 0.5 - 0.27, 120],
+          ["home", 0.5, 70],
+          ["history", 0.5 + 0.27, 120],
+        ].forEach(([name, cx, top]) => {
+          const { wrap, el, c } = phone(name, 300);
+          wrap.style.left = `${cx * W - 160}px`;
+          wrap.style.top = `${top}px`;
+          frame.appendChild(wrap);
+          pending.push([el, c]);
+        });
+      } else {
+        // App Store image: headline on top, the phone below. Laid out at 402 points wide.
+        const name = SCREEN;
+        const c = PALETTES[SCREENS[name].theme];
+        const [title, sub] = DATA.headlines[LANG][name];
+        const zoom = W / 402;
+        const h = H / zoom;
+        const frame = document.createElement("div");
+        frame.className = "frame";
+        const glow = SCREENS[name].theme === "dark" ? "#1E2B2F" : "#FFFDF8";
+        frame.style.cssText = `width:402px;height:${h}px;zoom:${zoom};background:radial-gradient(ellipse at 50% 62%, ${glow} 0%, ${c.background} 68%)`;
+        frame.innerHTML = `<div class="headline" style="top:52px"><h1 style="color:${c.text}">${title}</h1><p style="color:${c.textMuted}">${sub}</p></div>`;
+        root.appendChild(frame);
+        // Built at full size, then scaled to fill the room under the headline once it is measured.
+        const screenWidth = 320;
+        const phoneW = screenWidth + 20;
+        const phoneH = (874 * screenWidth) / 402 + 20;
+        const { wrap, el } = phone(name, screenWidth);
+        wrap.style.left = `${(402 - phoneW) / 2}px`;
+        wrap.style.transformOrigin = "top center";
+        frame.appendChild(wrap);
+        pending.push([el, c]);
+        afterFonts.push(() => {
+          const head = frame.querySelector(".headline");
+          const top = head.offsetTop + head.offsetHeight + 26;
+          const k = Math.min(1, (h - top - 26) / phoneH);
+          wrap.style.top = `${top}px`;
+          wrap.style.transform = `scale(${k})`;
+        });
+      }
+
+      // Size the rings once the fonts are in, since the Arabic text sets how much room is left.
+      document.fonts.ready.then(() => {
+        pending.forEach(([el, c]) => layoutRings(el, c));
+        afterFonts.forEach((fn) => fn());
+        document.body.setAttribute("data-ready", "1");
+      });
+    </script>
+  </body>
+</html>
