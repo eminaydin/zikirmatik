@@ -1,7 +1,9 @@
 import React from "react";
 import { View, Text, Pressable, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Swipeable } from "react-native-gesture-handler";
+import Swipeable, {
+  SwipeDirection,
+} from "react-native-gesture-handler/ReanimatedSwipeable";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -65,7 +67,7 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({
       <Swipeable
         renderRightActions={renderRightActions}
         onSwipeableWillOpen={(direction) => {
-          if (direction === "right") {
+          if (direction === SwipeDirection.RIGHT) {
             handleDelete();
           }
         }}
