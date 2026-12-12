@@ -1,88 +1,57 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { View, Text, Pressable } from "react-native";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  Easing,
-} from "react-native-reanimated";
+import { Ionicons } from "@expo/vector-icons";
+import Animated, { FadeIn } from "react-native-reanimated";
+import { useTranslation } from "react-i18next";
 import { ZikirItem } from "../constants/Recommendations";
-import { styles } from "../styles/list.styles";
+import { makeListStyles } from "../styles/list.styles";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
 
 interface ZikirAccordionItemProps {
   item: ZikirItem;
-  index: number;
-  isExpanded: boolean;
+  isLast: boolean;
   onPress: () => void;
-  t: (key: string) => string;
 }
 
 export const ZikirAccordionItem: React.FC<ZikirAccordionItemProps> = ({
   item,
-  index,
-  isExpanded,
+  isLast,
   onPress,
-  t,
 }) => {
-  const height = useSharedValue(0);
-  const opacity = useSharedValue(0);
-  const [measuredHeight, setMeasuredHeight] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (measuredHeight !== null) {
-      height.value = withTiming(isExpanded ? measuredHeight : 0, {
-        duration: 400,
-        easing: Easing.out(Easing.quad),
-      });
-      opacity.value = withTiming(isExpanded ? 1 : 0, { duration: 300 });
-    }
-  }, [isExpanded, measuredHeight]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    height: height.value,
-    opacity: opacity.value,
-    overflow: "hidden",
-  }));
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeListStyles);
 
   return (
-    <Animated.View style={animatedStyle}>
-      <View
-        onLayout={(e) => {
-          const h = e.nativeEvent.layout.height;
-          if (h > 0 && h !== measuredHeight) {
-            setMeasuredHeight(h);
-            if (isExpanded && measuredHeight === null) {
-              height.value = h;
-              opacity.value = 1;
-            }
-          }
-        }}
-        style={{ position: "absolute", width: "100%" }}
+    <Animated.View entering={FadeIn.duration(200)}>
+      <Pressable
+        style={({ pressed }) => [
+          styles.card,
+          isLast && styles.cardLast,
+          pressed && { opacity: 0.75 },
+        ]}
+        onPress={onPress}
+        accessibilityRole="button"
       >
-        <Pressable
-          style={[
-            styles.card,
-            index === 0 ? styles.cardFirst : styles.cardSubsequent,
-          ]}
-          onPress={onPress}
-        >
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>
-              {t(`recommendations.${item.id}.text`)}
-            </Text>
-            <Text style={styles.cardTarget}>{item.target}×</Text>
-          </View>
-          {item.arabic && <Text style={styles.cardArabic}>{item.arabic}</Text>}
-          <Text style={styles.cardTranslation}>
-            {t(`recommendations.${item.id}.translation`)}
+        <View style={styles.cardHeader}>
+          <Text style={styles.cardTitle}>
+            {t(`recommendations.${item.id}.text`)}
           </Text>
-          <View style={styles.cardFooter}>
-            <Text style={styles.cardSource}>
-              📖 {t(`recommendations.${item.id}.source`)}
-            </Text>
+          <View style={styles.targetBadge}>
+            <Text style={styles.targetText}>{item.target}×</Text>
           </View>
-        </Pressable>
-      </View>
+        </View>
+        {!!item.arabic && <Text style={styles.arabic}>{item.arabic}</Text>}
+        <Text style={styles.translation}>
+          {t(`recommendations.${item.id}.translation`)}
+        </Text>
+        <View style={styles.source}>
+          <Ionicons name="book-outline" size={13} color={colors.textSubtle} />
+          <Text style={styles.sourceText}>
+            {t(`recommendations.${item.id}.source`)}
+          </Text>
+        </View>
+      </Pressable>
     </Animated.View>
   );
 };

@@ -1,193 +1,207 @@
 import React from "react";
-import { View, Text, Pressable, ScrollView } from "react-native";
-import Animated from "react-native-reanimated";
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  Switch,
+  ViewStyle,
+} from "react-native";
+import Animated, { AnimatedStyle } from "react-native-reanimated";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { styles } from "../styles/index.styles";
-import { Colors } from "../constants/Colors";
+import { useRouter, Href } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { makeDrawerStyles } from "../styles/drawer.styles";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
+import { SIDEBAR_WIDTH } from "../hooks/useCounter";
+
+type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
 interface DhikrSidebarProps {
-  isVisible: boolean;
-  toggleSidebar: () => void;
-  sidebarStyle: any;
-  overlayStyle: any;
-  languages: any[];
-  changeLanguage: (code: string) => void;
-  currentLanguage: string;
+  isOpen: boolean;
+  onClose: () => void;
+  sidebarStyle: AnimatedStyle<ViewStyle>;
+  overlayStyle: AnimatedStyle<ViewStyle>;
+  todayCount: number;
+  hapticsEnabled: boolean;
+  toggleHaptics: () => void;
+  reminderEnabled: boolean;
+  reminderTime: Date;
+  toggleReminder: (value: boolean) => void;
   startFreeMode: () => void;
-  setIsRateModalVisible: (val: boolean) => void;
-  t: (key: string) => string;
+  openRateModal: () => void;
 }
 
+const formatTime = (d: Date) =>
+  `${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
+
 export const DhikrSidebar: React.FC<DhikrSidebarProps> = ({
-  toggleSidebar,
+  isOpen,
+  onClose,
   sidebarStyle,
   overlayStyle,
-  languages,
-  changeLanguage,
-  currentLanguage,
+  todayCount,
+  hapticsEnabled,
+  toggleHaptics,
+  reminderEnabled,
+  reminderTime,
+  toggleReminder,
   startFreeMode,
-  setIsRateModalVisible,
-  t,
+  openRateModal,
 }) => {
   const router = useRouter();
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeDrawerStyles);
+  const insets = useSafeAreaInsets();
+
+  const go = (href: Href) => {
+    onClose();
+    router.push(href);
+  };
+
+  const navItems: { icon: IoniconName; label: string; onPress: () => void }[] =
+    [
+      {
+        icon: "add-circle-outline",
+        label: t("menu.new_zikir"),
+        onPress: () => go("/new"),
+      },
+      {
+        icon: "book-outline",
+        label: t("menu.recommendations"),
+        onPress: () => go("/list"),
+      },
+      {
+        icon: "infinite-outline",
+        label: t("menu.free_mode"),
+        onPress: startFreeMode,
+      },
+      {
+        icon: "time-outline",
+        label: t("menu.history_stats"),
+        onPress: () => go("/history"),
+      },
+      {
+        icon: "options-outline",
+        label: t("settings.title"),
+        onPress: () => go("/settings"),
+      },
+    ];
+
+  const switchColors = { false: colors.border, true: colors.accent };
 
   return (
     <>
-      <Animated.View style={[styles.overlay, overlayStyle]}>
-        <Pressable style={styles.overlayPressable} onPress={toggleSidebar} />
+      <Animated.View
+        style={[styles.overlay, overlayStyle]}
+        pointerEvents={isOpen ? "auto" : "none"}
+      >
+        <Pressable
+          style={styles.overlayPressable}
+          onPress={onClose}
+          accessibilityLabel={t("a11y.close")}
+        />
       </Animated.View>
 
-      <Animated.View style={[styles.sidebar, sidebarStyle]}>
-        <View style={styles.sidebarHeader}>
-          <View>
-            <Text style={styles.sidebarTitleMain}>{t("menu.title")}</Text>
-            <View style={styles.titleUnderline} />
-          </View>
-          <Pressable onPress={toggleSidebar} style={styles.closeButton}>
-            <Ionicons name="close" size={24} color={Colors.dark.text} />
-          </Pressable>
-        </View>
-
+      <Animated.View
+        style={[
+          styles.drawer,
+          {
+            width: SIDEBAR_WIDTH,
+            paddingTop: insets.top + 16,
+            paddingBottom: insets.bottom + 12,
+          },
+          sidebarStyle,
+        ]}
+        accessibilityViewIsModal={isOpen}
+      >
         <ScrollView
-          style={styles.sidebarContent}
+          contentContainerStyle={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
-          <Pressable
-            onPress={startFreeMode}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View style={styles.sidebarIconYellow}>
-              <Ionicons name="infinite" size={22} color="#EAB308" />
-            </View>
-            <Text style={styles.sidebarItemText}>{t("menu.free_mode")}</Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              toggleSidebar();
-              router.push("/settings");
-            }}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View style={styles.sidebarIconBlue}>
-              <Ionicons name="add-circle" size={22} color="#3B82F6" />
-            </View>
-            <Text style={styles.sidebarItemText}>{t("menu.new_zikir")}</Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              toggleSidebar();
-              router.push("/list");
-            }}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View style={styles.sidebarIconIndigo}>
-              <Ionicons name="bookmarks" size={22} color="#6366F1" />
-            </View>
-            <Text style={styles.sidebarItemText}>
-              {t("menu.recommendations")}
+          <View style={styles.header}>
+            <Text style={styles.appName}>{t("common.app_name")}</Text>
+            <Text style={styles.todayText}>
+              {t("menu.today_count", { count: todayCount })}
             </Text>
-          </Pressable>
+          </View>
 
-          <Pressable
-            onPress={() => {
-              toggleSidebar();
-              router.push("/history");
-            }}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View
-              style={[
-                styles.sidebarIconWrapper,
-                { backgroundColor: "rgba(139, 92, 246, 0.1)" },
-              ]}
-            >
-              <Ionicons name="time" size={22} color="#8B5CF6" />
-            </View>
-            <Text style={styles.sidebarItemText}>{t("menu.history")}</Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              toggleSidebar();
-              router.push("/stats");
-            }}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View style={styles.sidebarIconTeal}>
-              <Ionicons name="stats-chart" size={20} color="#14B8A6" />
-            </View>
-            <Text style={styles.sidebarItemText}>{t("menu.stats")}</Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              toggleSidebar();
-              setIsRateModalVisible(true);
-            }}
-            style={({ pressed }) => [
-              styles.sidebarItem,
-              pressed && styles.sidebarItemPressed,
-            ]}
-          >
-            <View
-              style={[
-                styles.sidebarIconWrapper,
-                { backgroundColor: "rgba(236, 72, 153, 0.1)" },
-              ]}
-            >
-              <Ionicons name="star" size={22} color="#EC4899" />
-            </View>
-            <Text style={styles.sidebarItemText}>{t("menu.rate_app")}</Text>
-          </Pressable>
-
-          <View style={styles.sidebarDivider} />
-          <Text style={styles.sectionHeader}>{t("common.language")}</Text>
-
-          <View style={styles.langGrid}>
-            {languages.map((lang) => (
+          <View style={styles.nav}>
+            {navItems.map((item) => (
               <Pressable
-                key={lang.code}
-                onPress={() => changeLanguage(lang.code)}
-                style={[
-                  styles.langItem,
-                  currentLanguage === lang.code && styles.langItemActive,
+                key={item.label}
+                onPress={item.onPress}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.navItem,
+                  pressed && styles.navItemPressed,
                 ]}
               >
-                <Text style={styles.langFlag}>{lang.flag}</Text>
-                <Text
-                  style={[
-                    styles.langLabel,
-                    currentLanguage === lang.code && styles.langLabelActive,
-                  ]}
-                >
-                  {lang.label}
-                </Text>
+                <Ionicons name={item.icon} size={21} color={colors.accent} />
+                <Text style={styles.navText}>{item.label}</Text>
               </Pressable>
             ))}
           </View>
-        </ScrollView>
 
-        <View style={styles.sidebarFooter}>
-          <Text style={styles.versionText}>V 2.0.0</Text>
-        </View>
+          <View style={styles.divider} />
+          <Text style={styles.sectionLabel}>{t("menu.quick_settings")}</Text>
+
+          <View style={styles.toggleRow}>
+            <Ionicons
+              name="phone-portrait-outline"
+              size={20}
+              color={colors.textMuted}
+            />
+            <Text style={styles.toggleText}>{t("settings.haptics")}</Text>
+            <Switch
+              value={hapticsEnabled}
+              onValueChange={toggleHaptics}
+              trackColor={switchColors}
+              thumbColor={colors.surface}
+              accessibilityLabel={t("settings.haptics")}
+            />
+          </View>
+          <View style={styles.toggleRow}>
+            <Ionicons
+              name="notifications-outline"
+              size={20}
+              color={colors.textMuted}
+            />
+            <Text style={styles.toggleText}>
+              {t("settings.daily_reminder")}
+              <Text style={styles.toggleSub}>
+                {" "}
+                · {formatTime(reminderTime)}
+              </Text>
+            </Text>
+            <Switch
+              value={reminderEnabled}
+              onValueChange={toggleReminder}
+              trackColor={switchColors}
+              thumbColor={colors.surface}
+              accessibilityLabel={t("settings.daily_reminder")}
+            />
+          </View>
+
+          <View style={styles.spacer} />
+
+          <Pressable
+            onPress={() => {
+              onClose();
+              openRateModal();
+            }}
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.navItem,
+              pressed && styles.navItemPressed,
+            ]}
+          >
+            <Ionicons name="star-outline" size={20} color={colors.textMuted} />
+            <Text style={styles.navText}>{t("menu.rate_app")}</Text>
+          </Pressable>
+        </ScrollView>
       </Animated.View>
     </>
   );

@@ -12,20 +12,17 @@ export function useZikirList() {
     new Set(["salavat"]),
   );
 
-  const toggleSection = useCallback(
-    (title: string) => {
-      setExpandedSections((prev) => {
-        const next = new Set(prev);
-        if (next.has(title)) {
-          next.delete(title);
-        } else {
-          next.add(title);
-        }
-        return next;
-      });
-    },
-    [t],
-  );
+  const toggleSection = useCallback((title: string) => {
+    setExpandedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(title)) {
+        next.delete(title);
+      } else {
+        next.add(title);
+      }
+      return next;
+    });
+  }, []);
 
   const selectZikir = useCallback(
     async (item: ZikirItem) => {
@@ -51,7 +48,7 @@ export function useZikirList() {
 
       router.back();
     },
-    [router],
+    [router, t],
   );
 
   return {

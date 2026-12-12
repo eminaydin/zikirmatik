@@ -3,7 +3,6 @@
     "app_name": "Tasbih Counter",
     "save": "Save",
     "cancel": "Cancel",
-    "done": "Done",
     "warning": "Warning",
     "yes_delete": "Yes, delete",
     "language": "Language",
@@ -14,32 +13,40 @@
       "fr": "Français",
       "ru": "Русский",
       "bs": "Bosanski"
-    }
+    },
+    "delete_item": "Delete"
   },
   "menu": {
-    "title": "Tasbih Counter",
-    "new_zikir": "Add New Dhikr",
-    "recommendations": "Dhikr Suggestions",
-    "history": "My Dhikr History",
-    "stats": "Statistics",
-    "rate_app": "Rate App",
-    "free_mode": "Free Mode"
+    "new_zikir": "Add new dhikr",
+    "recommendations": "Dhikr suggestions",
+    "rate_app": "Rate the app",
+    "free_mode": "Free count",
+    "today_count": "{{count}} dhikr today",
+    "history_stats": "History and statistics",
+    "quick_settings": "Quick settings"
   },
   "home": {
-    "reminder_modal_title": "Dhikr Reminder",
-    "reminder_time_label": "Reminder Time",
-    "target_reached": "Target Reached"
+    "target_reached": "Completed",
+    "tap_hint": "Tap around the ring to count",
+    "reset": "Reset",
+    "reset_confirm_title": "Reset the counter?",
+    "reset_confirm_body": "The count for this dhikr will go back to zero. This cannot be undone.",
+    "completed_message": "May Allah accept it",
+    "no_target": "No target"
   },
   "history": {
-    "title": "My Dhikr History",
-    "ongoing_tab": "Ongoing",
-    "finished_tab": "Completed",
-    "clear_confirm_title": "Clear History",
+    "title": "History",
+    "clear_confirm_title": "Clear history",
     "clear_confirm_body": "All your dhikr history will be deleted. This action cannot be undone. Do you confirm?",
-    "status_ongoing": "Ongoing",
-    "status_finished": "Completed",
-    "empty_ongoing": "No ongoing dhikrs yet.",
-    "empty_finished": "No completed dhikrs yet."
+    "today": "Today",
+    "this_week": "This week",
+    "completed": "Completed",
+    "last_7_days": "Last 7 days",
+    "section_today": "Today",
+    "section_yesterday": "Yesterday",
+    "ongoing_label": "in progress",
+    "resume": "Continue where you left off",
+    "empty": "No dhikr yet. Your counts will show up here once you start."
   },
   "list": {
     "title": "Dhikr Suggestions",
@@ -52,116 +59,100 @@
     }
   },
   "settings": {
-    "title": "Add New Dhikr",
-    "edit_title": "Edit Dhikr",
-    "zikir_text_placeholder_example": "e.g. La ilaha illallah",
-    "save_start": "Save and Start",
-    "hint": "Add a new dhikr to set your goal and manage app settings.",
-    "label_text": "Dhikr Text (Translation / Phonetic)",
-    "label_arabic": "Dhikr Text (Arabic - Optional)",
-    "label_target": "Target Count",
-    "system_settings": "SYSTEM SETTINGS",
-    "daily_reminder": "Daily Reminder",
+    "title": "Settings",
+    "daily_reminder": "Daily reminder",
     "daily_reminder_sub": "Sends a notification to remind you of the day's dhikr.",
-    "reminder_time": "Reminder Time",
-    "reminder_desc": "Sends a notification to remind you of the day's dhikr.",
-    "error_empty": "Please enter a dhikr text."
+    "reminder_time": "Time",
+    "section_counting": "Counting",
+    "haptics": "Vibration",
+    "haptics_sub": "A light vibration on every tap",
+    "section_reminder": "Reminder"
   },
   "recommendations": {
-    "12": {
-      "text": "Subhanallahi wal-hamdülillahi wa la ilaha illallahu vallahu akbar",
-      "translation": "Glory be to Allah, praise be to Him, there is no god but Allah, and Allah is the greatest.",
-      "source": "Muslim, Adab 12"
-    },
-    "15": {
-      "text": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay'in qadir",
-      "translation": "None has the right to be worshipped but Allah, alone, without partner. His is the dominion, His is the praise, and He has power over all things.",
-      "source": "Bukhari, Daavat 54"
-    },
-    "6": {
-      "text": "Subhanallahi wa bihamdihi adada khalqihi wa rida nafsihi wa zinata arshihi wa midada kalimatih",
-      "translation": "Glory as well as praise be to Allah, equal to the number of His creatures, His pleasure, the weight of His Throne, and the ink of His words.",
-      "source": "Muslim, Dhikr 79"
-    },
     "1": {
       "text": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin",
       "translation": "There is no god but You. Glory be to You! I have certainly been among the wrongdoers.",
       "source": "Surah Al-Anbiya, 87"
-    },
-    "4": {
-      "text": "Hasbunallahu wa ni'mal-wakil, ni'mal-mawla wa ni'man-nasir",
-      "translation": "Allah is sufficient for us, and He is the best Disposer of affairs. What a wonderful protector and what a wonderful helper.",
-      "source": "Surah Al-Imran, 173"
     },
     "2": {
       "text": "Hasbiyallahu la ilaha illa hu, alayhi tawakkaltu wa huwa rabbul-arshil-azim",
       "translation": "Allah is sufficient for me. There is no god but Him. I put my trust in Him, and He is the Lord of the Great Throne.",
       "source": "Surah At-Tawbah, 129"
     },
-    "8": {
-      "text": "Ya Hayyu Ya Qayyum birahmatika astagithu, aslih li sha'ni kullahu wa la takilni ila nafsi tarfata ayn",
-      "translation": "O Ever-Living, O Sustainer, by Your mercy I seek help. Rectify all my affairs and do not leave me to myself for even the blink of an eye.",
-      "source": "Tirmidhi, Daavat 91"
-    },
-    "7": {
-      "text": "Astaghfirullahal-azim alladhi la ilaha illa huwal-hayyul-qayyumu wa atubu ilayh",
-      "translation": "I seek forgiveness from Allah the Magnificent, besides whom there is no god, the Ever-Living, the Sustainer, and I repent to Him.",
-      "source": "Abu Dawood, Witr 26"
-    },
     "3": {
       "text": "Rabbi inni massaniyad-durru wa anta arhamur-rahimin",
       "translation": "My Lord! Indeed, distress has touched me, and You are the Most Merciful of the merciful.",
       "source": "Surah Al-Anbiya, 83"
     },
-    "10": {
-      "text": "Allahumme salli ala sayyidina Muhammadin salatan tunjina biha min jami'il-ahwali wal-afat",
-      "translation": "O Allah! Bless our master Muhammad with a prayer through which You save us from all terrors and calamities.",
-      "source": "Salat-ı Munjiyah"
-    },
-    "16": {
-      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
-      "translation": "O Allah! Bestow blessings upon our master Muhammad and upon the family of our master Muhammad.",
-      "source": "Salawat"
-    },
-    "11": {
-      "text": "Allâhumme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukadü ve tenfericu bihil-kürebü ve tukdâ bihil-havâicu ve tünâlü bihir-reğâibü ve hüsnül-havâtimi ve yustaskal ğamâmu bivechihil Kerîm ve alâ âlihî ve sahbihi fî külli lemhatin ve nefesin bi adedi külli ma’lûmin lek",
-      "translation": "O Allah, grant a perfect prayer and complete peace to our master Muhammad, by whom knots are untied, by whom grief is removed, by whom needs are fulfilled, by whom desires are attained and a good end, and by whose noble face rain is sought from the clouds, and bless his family and companions in every blink and every breath, as many times as the number of everything known to You.",
-      "source": "Salat al-Tafrijiyah"
+    "4": {
+      "text": "Hasbunallahu wa ni'mal-wakil, ni'mal-mawla wa ni'man-nasir",
+      "translation": "Allah is sufficient for us, and He is the best Disposer of affairs. What a wonderful protector and what a wonderful helper.",
+      "source": "Surah Al-Imran, 173"
     },
     "5": {
       "text": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar",
       "translation": "Our Lord! Give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire.",
       "source": "Surah Al-Baqarah, 201"
     },
-    "14": {
-      "text": "Rabbi hab li min ladunka dhurriyatan tayyibatan innaka sami'ud-du'a",
-      "translation": "My Lord! Grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication.",
-      "source": "Surah Al-Imran, 38"
+    "6": {
+      "text": "Subhanallahi wa bihamdihi adada khalqihi wa rida nafsihi wa zinata arshihi wa midada kalimatih",
+      "translation": "Glory as well as praise be to Allah, equal to the number of His creatures, His pleasure, the weight of His Throne, and the ink of His words.",
+      "source": "Muslim, Dhikr 79"
+    },
+    "7": {
+      "text": "Astaghfirullahal-azim alladhi la ilaha illa huwal-hayyul-qayyumu wa atubu ilayh",
+      "translation": "I seek forgiveness from Allah the Magnificent, besides whom there is no god, the Ever-Living, the Sustainer, and I repent to Him.",
+      "source": "Abu Dawood, Witr 26"
+    },
+    "8": {
+      "text": "Ya Hayyu Ya Qayyum birahmatika astagithu, aslih li sha'ni kullahu wa la takilni ila nafsi tarfata ayn",
+      "translation": "O Ever-Living, O Sustainer, by Your mercy I seek help. Rectify all my affairs and do not leave me to myself for even the blink of an eye.",
+      "source": "Tirmidhi, Daavat 91"
     },
     "9": {
       "text": "La ilaha illallahul-malikul-haqqul-mubin",
       "translation": "There is no god but Allah, the King, the Truth, the Manifest.",
       "source": "Hadith"
     },
+    "10": {
+      "text": "Allahumme salli ala sayyidina Muhammadin salatan tunjina biha min jami'il-ahwali wal-afat",
+      "translation": "O Allah! Bless our master Muhammad with a prayer through which You save us from all terrors and calamities.",
+      "source": "Salat-ı Munjiyah"
+    },
+    "11": {
+      "text": "Allâhumme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukadü ve tenfericu bihil-kürebü ve tukdâ bihil-havâicu ve tünâlü bihir-reğâibü ve hüsnül-havâtimi ve yustaskal ğamâmu bivechihil Kerîm ve alâ âlihî ve sahbihi fî külli lemhatin ve nefesin bi adedi külli ma’lûmin lek",
+      "translation": "O Allah, grant a perfect prayer and complete peace to our master Muhammad, by whom knots are untied, by whom grief is removed, by whom needs are fulfilled, by whom desires are attained and a good end, and by whose noble face rain is sought from the clouds, and bless his family and companions in every blink and every breath, as many times as the number of everything known to You.",
+      "source": "Salat al-Tafrijiyah"
+    },
+    "12": {
+      "text": "Subhanallahi wal-hamdülillahi wa la ilaha illallahu vallahu akbar",
+      "translation": "Glory be to Allah, praise be to Him, there is no god but Allah, and Allah is the greatest.",
+      "source": "Muslim, Adab 12"
+    },
     "13": {
       "text": "Ya Dhal-Jalali wal-Ikram",
       "translation": "O Lord of Majesty and Honor!",
       "source": "Tirmidhi, Daavat 92"
+    },
+    "14": {
+      "text": "Rabbi hab li min ladunka dhurriyatan tayyibatan innaka sami'ud-du'a",
+      "translation": "My Lord! Grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication.",
+      "source": "Surah Al-Imran, 38"
+    },
+    "15": {
+      "text": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay'in qadir",
+      "translation": "None has the right to be worshipped but Allah, alone, without partner. His is the dominion, His is the praise, and He has power over all things.",
+      "source": "Bukhari, Daavat 54"
+    },
+    "16": {
+      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
+      "translation": "O Allah! Bestow blessings upon our master Muhammad and upon the family of our master Muhammad.",
+      "source": "Salawat"
     }
   },
   "notifications": {
     "daily_title": "Time for Peace ✨",
     "daily_body": "Hearts find rest only in the remembrance of Allah. How about a short dhikr break? 🌙"
-  },
-  "stats": {
-    "title": "Statistics",
-    "total_zikr": "Total Repetitions",
-    "completed_zikirs": "Completed Goals",
-    "daily_activity": "Daily Activity (7 Days)",
-    "empty_title": "No Activity Yet",
-    "empty_desc": "As you perform dhikr, we'll create beautiful charts and stats for you here. Let's start!",
-    "start_now": "Start Now",
-    "motivation": "Consistency is key! Regular zikir brings peace to the heart."
   },
   "rating": {
     "title": "Enjoying the App?",
@@ -169,5 +160,54 @@
     "submit": "Rate Now",
     "remind_later": "Remind Me Later",
     "no_thanks": "No thanks"
+  },
+  "a11y": {
+    "menu": "Menu",
+    "history": "History",
+    "change_zikir": "Change dhikr",
+    "close": "Close"
+  },
+  "new_zikir": {
+    "title": "New dhikr",
+    "edit_title": "Edit dhikr",
+    "preview": "Preview",
+    "label_text": "Transliteration",
+    "label_arabic": "Arabic",
+    "optional": "optional",
+    "placeholder_text": "e.g. La ilaha illallah",
+    "label_target": "Target",
+    "target_custom": "Custom",
+    "target_none": "No target",
+    "custom_placeholder": "Target count",
+    "save_start": "Save and start",
+    "error_empty": "Please enter the dhikr text."
+  },
+  "whats_new": {
+    "eyebrow": "Version {{version}}",
+    "title": "What's new",
+    "subtitle": "Zikirmatik has a fresh look. Here is what changed in this version:",
+    "continue": "Continue",
+    "items": {
+      "design": {
+        "title": "A new look",
+        "body": "Calm colours that are easy on the eyes, and clearer Arabic text."
+      },
+      "theme": {
+        "title": "Night and day themes",
+        "body": "The app follows your phone's light or dark setting automatically."
+      },
+      "tap": {
+        "title": "Easier counting",
+        "body": "Tap anywhere around the ring to count. Resetting now asks for confirmation."
+      },
+      "history": {
+        "title": "History and statistics together",
+        "body": "See your daily and weekly totals, and continue unfinished dhikr where you left off."
+      },
+      "settings": {
+        "title": "All settings in one place",
+        "body": "Vibration, reminder and language now live in Settings. You can also switch them in the side menu."
+      }
+    }
   }
 }

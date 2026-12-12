@@ -1,117 +1,134 @@
 import React from "react";
-import { View, Text, FlatList, Pressable } from "react-native";
+import { View, Text, SectionList, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import Animated, { FadeIn } from "react-native-reanimated";
-
 import { Stack } from "expo-router";
+import { useTranslation } from "react-i18next";
 
-import { styles } from "../styles/history.styles";
+import { makeCommonStyles } from "../styles/common.styles";
+import { makeHistoryStyles } from "../styles/history.styles";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
 import { useHistory } from "../hooks/useHistory";
 import { HistoryItem } from "../components/HistoryItem";
-import { Colors } from "../constants/Colors";
 
 export default function HistoryScreen() {
+  const { t, i18n } = useTranslation();
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeCommonStyles);
+  const h = useThemedStyles(makeHistoryStyles);
   const {
-    history,
-    activeTab,
-    setActiveTab,
+    sections,
+    summary,
+    week,
+    isEmpty,
     deleteItem,
     clearHistory,
-    selectItem,
+    resumeItem,
     editItem,
-    t,
-    i18n,
   } = useHistory();
 
+  const number = (n: number) => n.toLocaleString(i18n.language);
+
+  const header = (
+    <View>
+      <View style={h.tiles}>
+        <View style={h.tile}>
+          <Text style={h.tileLabel}>{t("history.today")}</Text>
+          <Text style={h.tileValue}>{number(summary.today)}</Text>
+        </View>
+        <View style={h.tile}>
+          <Text style={h.tileLabel}>{t("history.this_week")}</Text>
+          <Text style={h.tileValue}>{number(summary.week)}</Text>
+        </View>
+        <View style={h.tile}>
+          <Text style={h.tileLabel}>{t("history.completed")}</Text>
+          <Text style={[h.tileValue, h.tileValueAccent]}>
+            {number(summary.completed)}
+          </Text>
+        </View>
+      </View>
+
+      <View
+        style={h.chartCard}
+        accessible
+        accessibilityLabel={`${t("history.last_7_days")}: ${week.days
+          .map((d) => `${d.label} ${d.count}`)
+          .join(", ")}`}
+      >
+        <Text style={h.chartTitle}>{t("history.last_7_days")}</Text>
+        <View style={h.bars}>
+          {week.days.map((d, i) => (
+            <View key={i} style={h.barSlot}>
+              <View
+                style={[
+                  h.bar,
+                  d.isToday && h.barToday,
+                  { height: `${(d.count / week.max) * 100}%` },
+                ]}
+              />
+            </View>
+          ))}
+        </View>
+        <View style={h.barLabels}>
+          {week.days.map((d, i) => (
+            <Text
+              key={i}
+              style={[h.barLabel, d.isToday && h.barLabelToday]}
+              numberOfLines={1}
+            >
+              {d.label}
+            </Text>
+          ))}
+        </View>
+      </View>
+
+      {isEmpty && (
+        <View style={s.emptyBox}>
+          <Ionicons name="time-outline" size={48} color={colors.border} />
+          <Text style={s.emptyText}>{t("history.empty")}</Text>
+        </View>
+      )}
+    </View>
+  );
+
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <View style={styles.container}>
-        <Stack.Screen
-          options={{
-            headerRight: () => (
+    <View style={s.screen}>
+      <Stack.Screen
+        options={{
+          headerRight: () =>
+            isEmpty ? null : (
               <Pressable
                 onPress={clearHistory}
-                style={({ pressed }) => [
-                  styles.headerIcon,
-                  pressed && { opacity: 0.7, transform: [{ scale: 0.92 }] },
-                ]}
+                style={h.headerButton}
+                accessibilityRole="button"
+                accessibilityLabel={t("history.clear_confirm_title")}
               >
-                <Ionicons name="trash-outline" size={20} color="#EF4444" />
+                <Ionicons
+                  name="trash-outline"
+                  size={20}
+                  color={colors.danger}
+                />
               </Pressable>
             ),
-          }}
-        />
-        <View style={styles.tabBar}>
-          <Pressable
-            style={[styles.tab, activeTab === "ongoing" && styles.tabActive]}
-            onPress={() => setActiveTab("ongoing")}
-          >
-            <Text
-              style={[
-                styles.tabText,
-                activeTab === "ongoing" && styles.tabTextActive,
-              ]}
-            >
-              {t("history.ongoing_tab")}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[styles.tab, activeTab === "finished" && styles.tabActive]}
-            onPress={() => setActiveTab("finished")}
-          >
-            <Text
-              style={[
-                styles.tabText,
-                activeTab === "finished" && styles.tabTextActive,
-              ]}
-            >
-              {t("history.finished_tab")}
-            </Text>
-          </Pressable>
-        </View>
-
-        {history.length > 0 ? (
-          <Animated.View
-            key={activeTab}
-            entering={FadeIn.duration(300)}
-            style={{ flex: 1 }}
-          >
-            <FlatList
-              data={history}
-              renderItem={({ item }) => (
-                <HistoryItem
-                  item={item}
-                  onDelete={deleteItem}
-                  onSelect={selectItem}
-                  onEdit={editItem}
-                  t={t}
-                  language={i18n.language}
-                />
-              )}
-              keyExtractor={(item) => item.id}
-              contentContainerStyle={styles.list}
-            />
-          </Animated.View>
-        ) : (
-          <Animated.View
-            key={activeTab}
-            entering={FadeIn.duration(300)}
-            style={styles.empty}
-          >
-            <Ionicons
-              name="time-outline"
-              size={64}
-              color={Colors.dark.border}
-            />
-            <Text style={styles.emptyText}>
-              {activeTab === "finished"
-                ? t("history.empty_finished")
-                : t("history.empty_ongoing")}
-            </Text>
-          </Animated.View>
+        }}
+      />
+      <SectionList
+        sections={sections}
+        keyExtractor={(item) => item.id}
+        ListHeaderComponent={header}
+        renderSectionHeader={({ section }) => (
+          <Text style={h.sectionHeader}>{section.title}</Text>
         )}
-      </View>
-    </GestureHandlerRootView>
+        renderItem={({ item }) => (
+          <HistoryItem
+            item={item}
+            onDelete={deleteItem}
+            onResume={resumeItem}
+            onEdit={editItem}
+          />
+        )}
+        contentContainerStyle={s.scrollContent}
+        stickySectionHeadersEnabled={false}
+      />
+    </View>
   );
 }

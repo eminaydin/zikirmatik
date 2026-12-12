@@ -10,10 +10,3 @@ export interface HistoryItem extends ZikirData {
   date: string;
   isFinished: boolean;
 }
-
-export interface StatsData {
-  totalCount: number;
-  completedGoals: number;
-  totalSessions: number;
-  dailyData: { date: string; count: number }[];
-}

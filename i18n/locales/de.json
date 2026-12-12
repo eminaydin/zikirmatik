@@ -14,32 +14,39 @@
       "ru": "Русский",
       "bs": "Bosanski"
     },
-    "done": "Fertig"
+    "delete_item": "Löschen"
   },
   "menu": {
-    "title": "Dhikr-Zähler",
     "new_zikir": "Neuen Dhikr hinzufügen",
     "recommendations": "Dhikr-Vorschläge",
-    "history": "Mein Dhikr-Verlauf",
-    "stats": "Statistik",
     "rate_app": "App bewerten",
-    "free_mode": "Freier Modus"
+    "free_mode": "Freies Zählen",
+    "today_count": "Heute {{count}} Dhikr",
+    "history_stats": "Verlauf und Statistik",
+    "quick_settings": "Schnelleinstellungen"
   },
   "home": {
-    "reminder_modal_title": "Dhikr-Erinnerung",
-    "reminder_time_label": "Erinnerungszeit",
-    "target_reached": "Ziel erreicht"
+    "target_reached": "Abgeschlossen",
+    "tap_hint": "Zum Zählen rund um den Ring tippen",
+    "reset": "Zurücksetzen",
+    "reset_confirm_title": "Zähler zurücksetzen?",
+    "reset_confirm_body": "Die Zählung für diesen Dhikr wird auf null gesetzt. Das kann nicht rückgängig gemacht werden.",
+    "completed_message": "Möge Allah es annehmen",
+    "no_target": "Ohne Ziel"
   },
   "history": {
-    "title": "Mein Dhikr-Verlauf",
-    "ongoing_tab": "Laufend",
-    "finished_tab": "Abgeschlossen",
+    "title": "Verlauf",
     "clear_confirm_title": "Verlauf löschen",
     "clear_confirm_body": "Dein gesamter Dhikr-Verlauf wird gelöscht. Diese Aktion kann nicht rückgängig gemacht werden. Bestätigst du?",
-    "status_ongoing": "Laufend",
-    "status_finished": "Abgeschlossen",
-    "empty_ongoing": "Noch keine laufenden Dhikrs.",
-    "empty_finished": "Noch keine abgeschlossenen Dhikrs."
+    "today": "Heute",
+    "this_week": "Diese Woche",
+    "completed": "Abgeschlossen",
+    "last_7_days": "Letzte 7 Tage",
+    "section_today": "Heute",
+    "section_yesterday": "Gestern",
+    "ongoing_label": "läuft",
+    "resume": "Dort weitermachen, wo du aufgehört hast",
+    "empty": "Noch kein Dhikr. Sobald du zählst, erscheint er hier."
   },
   "list": {
     "title": "Dhikr-Vorschläge",
@@ -52,20 +59,14 @@
     }
   },
   "settings": {
-    "title": "Neuen Dhikr hinzufügen",
-    "edit_title": "Dhikr bearbeiten",
-    "zikir_text_placeholder_example": "z.B. La ilaha illallah",
-    "save_start": "Speichern und Starten",
-    "hint": "Füge einen neuen Dhikr hinzu, um dein Ziel festzulegen und die App-Einstellungen zu verwalten.",
-    "label_text": "Dhikr-Text (Übersetzung / Phonetisch)",
-    "label_arabic": "Dhikr-Text (Arabisch - Optional)",
-    "label_target": "Zielanzahl",
-    "system_settings": "SYSTEMEINSTELLUNGEN",
+    "title": "Einstellungen",
     "daily_reminder": "Tägliche Erinnerung",
     "daily_reminder_sub": "Sendet eine Benachrichtigung, um dich an den Dhikr des Tages zu erinnern.",
-    "reminder_time": "Erinnerungszeit",
-    "reminder_desc": "Gibt eine Benachrichtigung aus, um dich an den heutigen Dhikr zu erinnern.",
-    "error_empty": "Bitte gib einen Dhikr-Text ein."
+    "reminder_time": "Uhrzeit",
+    "section_counting": "Zählen",
+    "haptics": "Vibration",
+    "haptics_sub": "Leichte Vibration bei jedem Tippen",
+    "section_reminder": "Erinnerung"
   },
   "recommendations": {
     "1": {
@@ -118,11 +119,6 @@
       "translation": "O Allah! Segne unseren Herrn Muhammad mit einem Gebet, durch das Du uns von allen Schrecken und Katastrophen rettest.",
       "source": "Salat-ı Munjiyah"
     },
-    "16": {
-      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
-      "translation": "O Allah! Schenke unserem Herrn Muhammad ve der Familie unseres Herrn Muhammads Segen.",
-      "source": "Salawat"
-    },
     "11": {
       "text": "Allâhumme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukadü ve tenfericu bihil-kürebü ve tukdâ bihil-havâicu ve tünâlü bihir-reğâibü ve hüsnül-havâtimi ve yustaskal ğamâmu bivechihil Kerîm ve alâ âlihî ve sahbihi fî külli lemhatin ve nefesin bi adedi külli ma’lûmin lek",
       "translation": "O Allah, gewähre ein vollkommenes Gebet und vollkommenen Frieden unserem Herrn Muhammad, durch den Knoten gelöst werden, durch den Kummer entfernt wird, durch den Bedürfnisse erfüllt werden, durch den Wünsche und ein gutes Ende erreicht werden, und durch dessen edles Gesicht Regen von den Wolken erbeten wird, und segne seine Familie und Gefährten in jedem Augenblick und jedem Atemzug, so oft wie die Zahl alles Dir Bekannten.",
@@ -147,21 +143,16 @@
       "text": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay'in qadir",
       "translation": "Es gibt keinen Gott außer Allah, allein, ohne Partner. Sein ist die Herrschaft, Sein ist das Lob, und Er ist allmächtig.",
       "source": "Bukhari, Daavat 54"
+    },
+    "16": {
+      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
+      "translation": "O Allah! Schenke unserem Herrn Muhammad ve der Familie unseres Herrn Muhammads Segen.",
+      "source": "Salawat"
     }
   },
   "notifications": {
     "daily_title": "Zeit für Frieden ✨",
     "daily_body": "Herzen finden Ruhe nur im Gedenken an Allah. Wie wäre es mit einer kurzen Dhikr-Pause? 🌙"
-  },
-  "stats": {
-    "title": "Statistik",
-    "total_zikr": "Gesamt-Wiederholungen",
-    "completed_zikirs": "Abgeschlossene Ziele",
-    "daily_activity": "Tägliche Aktivität (7 Tage)",
-    "empty_title": "Noch keine Aktivität",
-    "empty_desc": "Sobald du Dhikr machst, erstellen wir hier schöne Diagramme und Statistiken für dich. Fangen wir an!",
-    "start_now": "Jetzt starten",
-    "motivation": "Beständigkeit ist der Schlüssel! Regelmäßiger Dhikr bringt dem Herzen Frieden."
   },
   "rating": {
     "title": "Gefällt dir die App?",
@@ -169,5 +160,54 @@
     "submit": "Jetzt bewerten",
     "remind_later": "Später erinnern",
     "no_thanks": "Nein, danke"
+  },
+  "a11y": {
+    "menu": "Menü",
+    "history": "Verlauf",
+    "change_zikir": "Dhikr wechseln",
+    "close": "Schließen"
+  },
+  "new_zikir": {
+    "title": "Neuer Dhikr",
+    "edit_title": "Dhikr bearbeiten",
+    "preview": "Vorschau",
+    "label_text": "Aussprache",
+    "label_arabic": "Arabisch",
+    "optional": "optional",
+    "placeholder_text": "z. B. La ilaha illallah",
+    "label_target": "Ziel",
+    "target_custom": "Eigenes",
+    "target_none": "Ohne Ziel",
+    "custom_placeholder": "Zielzahl",
+    "save_start": "Speichern und starten",
+    "error_empty": "Bitte gib den Dhikr-Text ein."
+  },
+  "whats_new": {
+    "eyebrow": "Version {{version}}",
+    "title": "Neuigkeiten",
+    "subtitle": "Zikirmatik sieht jetzt neu aus. Das hat sich in dieser Version geändert:",
+    "continue": "Weiter",
+    "items": {
+      "design": {
+        "title": "Neues Design",
+        "body": "Ruhige, augenschonende Farben und besser lesbare arabische Schrift."
+      },
+      "theme": {
+        "title": "Nacht- und Tagmodus",
+        "body": "Die App folgt automatisch der hellen oder dunklen Einstellung deines Handys."
+      },
+      "tap": {
+        "title": "Einfacher zählen",
+        "body": "Tippe irgendwo rund um den Ring. Vor dem Zurücksetzen wird jetzt nachgefragt."
+      },
+      "history": {
+        "title": "Verlauf und Statistik zusammen",
+        "body": "Sieh deine Tages- und Wochensummen und setze unvollendete Dhikr fort."
+      },
+      "settings": {
+        "title": "Alle Einstellungen an einem Ort",
+        "body": "Vibration, Erinnerung und Sprache findest du jetzt in den Einstellungen, schnell auch im Seitenmenü."
+      }
+    }
   }
 }

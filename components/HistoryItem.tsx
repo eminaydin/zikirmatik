@@ -1,145 +1,131 @@
 import React from "react";
-import { View, Text, Pressable, Dimensions } from "react-native";
+import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import Swipeable, {
-  SwipeDirection,
-} from "react-native-gesture-handler/ReanimatedSwipeable";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-  runOnJS,
-  FadeIn,
-} from "react-native-reanimated";
-import { styles } from "../styles/history.styles";
+import Svg, { Circle } from "react-native-svg";
+import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
+import { useTranslation } from "react-i18next";
+import { makeHistoryStyles } from "../styles/history.styles";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
 import { HistoryItem as HistoryItemType } from "../types/zikir";
-
-const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
 interface HistoryItemProps {
   item: HistoryItemType;
   onDelete: (id: string) => void;
-  onSelect: (item: HistoryItemType) => void;
+  onResume: (item: HistoryItemType) => void;
   onEdit: (item: HistoryItemType) => void;
-  t: (key: string) => string;
-  language: string;
 }
+
+const MINI_R = 13;
+const MINI_C = 2 * Math.PI * MINI_R;
 
 export const HistoryItem: React.FC<HistoryItemProps> = ({
   item,
   onDelete,
-  onSelect,
+  onResume,
   onEdit,
-  t,
-  language,
 }) => {
-  const translateX = useSharedValue(0);
-  const opacity = useSharedValue(1);
+  const { t, i18n } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeHistoryStyles);
 
-  const handleDelete = () => {
-    translateX.value = withTiming(
-      -SCREEN_WIDTH,
-      { duration: 300 },
-      (finished) => {
-        if (finished) {
-          runOnJS(onDelete)(item.id);
-        }
-      },
-    );
-    opacity.value = withTiming(0, { duration: 300 });
-  };
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
-    opacity: opacity.value,
-  }));
+  const isFree = item.target === 0;
+  const isOngoing = !item.isFinished && !isFree;
+  const time = new Date(item.date).toLocaleTimeString(i18n.language, {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const progress = isOngoing ? Math.min(item.count / item.target, 1) : 0;
 
   const renderRightActions = () => (
-    <View style={styles.deleteActionContainer}>
-      <View style={styles.deleteAction}>
-        <Ionicons name="trash-outline" size={24} color="#EF4444" />
-      </View>
-    </View>
+    <Pressable
+      style={styles.deleteAction}
+      onPress={() => onDelete(item.id)}
+      accessibilityRole="button"
+      accessibilityLabel={t("common.delete_item")}
+    >
+      <Ionicons name="trash-outline" size={22} color={colors.onAccent} />
+    </Pressable>
   );
 
   return (
-    <Animated.View entering={FadeIn.duration(300)} style={animatedStyle}>
-      <Swipeable
-        renderRightActions={renderRightActions}
-        onSwipeableWillOpen={(direction) => {
-          if (direction === SwipeDirection.RIGHT) {
-            handleDelete();
-          }
-        }}
-        friction={2}
-        overshootRight={false}
+    <Swipeable
+      renderRightActions={renderRightActions}
+      friction={2}
+      overshootRight={false}
+    >
+      <Pressable
+        style={styles.item}
+        onPress={() => onResume(item)}
+        disabled={item.isFinished}
+        accessibilityRole={item.isFinished ? "text" : "button"}
+        accessibilityHint={item.isFinished ? undefined : t("history.resume")}
       >
-        <Pressable
-          style={[styles.card, item.isFinished && styles.cardFinished]}
-          onPress={() => onSelect(item)}
-        >
-          <View style={styles.cardHeader}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle} numberOfLines={2}>
-                {item.text}
-              </Text>
-              <View
-                style={[
-                  styles.statusBadge,
-                  !item.isFinished && styles.statusBadgeOngoing,
-                ]}
-              >
-                <Ionicons
-                  name={item.isFinished ? "checkmark-circle" : "time"}
-                  size={12}
-                  color={item.isFinished ? "#10B981" : "#EAB308"}
-                />
-                <Text
-                  style={[
-                    styles.statusText,
-                    !item.isFinished && styles.statusTextOngoing,
-                  ]}
-                >
-                  {item.isFinished
-                    ? t("history.status_finished")
-                    : t("history.status_ongoing")}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.countContainer}>
-              <Text
-                style={[
-                  styles.cardCount,
-                  item.isFinished && styles.cardCountFinished,
-                ]}
-              >
-                {item.count}
-              </Text>
-              {item.target > 0 && (
-                <Text style={styles.cardTarget}>/ {item.target}</Text>
-              )}
-            </View>
+        {item.isFinished ? (
+          <View style={[styles.itemIcon, styles.itemIconDone]}>
+            <Ionicons name="checkmark" size={16} color={colors.success} />
           </View>
-          <View style={styles.cardFooter}>
-            <Text style={styles.cardDate}>
-              {new Date(item.date).toLocaleString(
-                language === "tr" ? "tr-TR" : "en-US",
-              )}
-            </Text>
-            {!item.isFinished && (
-              <Pressable
-                onPress={() => onEdit(item)}
-                style={({ pressed }) => [
-                  styles.editButton,
-                  pressed && { opacity: 0.7 },
-                ]}
-              >
-                <Ionicons name="create-outline" size={18} color="#EAB308" />
-              </Pressable>
-            )}
+        ) : isFree ? (
+          <View style={[styles.itemIcon, styles.itemIconFree]}>
+            <Ionicons name="infinite" size={16} color={colors.textMuted} />
           </View>
-        </Pressable>
-      </Swipeable>
-    </Animated.View>
+        ) : (
+          <Svg width={32} height={32}>
+            <Circle
+              cx={16}
+              cy={16}
+              r={MINI_R}
+              stroke={colors.border}
+              strokeWidth={3}
+              fill="none"
+            />
+            <Circle
+              cx={16}
+              cy={16}
+              r={MINI_R}
+              stroke={colors.accent}
+              strokeWidth={3}
+              strokeLinecap="round"
+              fill="none"
+              strokeDasharray={`${MINI_C * progress} ${MINI_C}`}
+              transform="rotate(-90 16 16)"
+            />
+          </Svg>
+        )}
+
+        <View style={styles.itemBody}>
+          <Text style={styles.itemTitle} numberOfLines={2}>
+            {item.text}
+          </Text>
+          <Text style={styles.itemSub}>
+            {isOngoing ? `${time} · ${t("history.ongoing_label")}` : time}
+          </Text>
+        </View>
+
+        {isOngoing ? (
+          <>
+            <Pressable
+              onPress={() => onEdit(item)}
+              style={styles.editButton}
+              accessibilityRole="button"
+              accessibilityLabel={t("new_zikir.edit_title")}
+            >
+              <Ionicons
+                name="create-outline"
+                size={18}
+                color={colors.textMuted}
+              />
+            </Pressable>
+            <View style={styles.resumeButton}>
+              <Text style={styles.resumeText}>
+                {item.count} / {item.target}
+              </Text>
+              <Ionicons name="play" size={12} color={colors.accent} />
+            </View>
+          </>
+        ) : (
+          <Text style={styles.itemCount}>{item.count}</Text>
+        )}
+      </Pressable>
+    </Swipeable>
   );
 };

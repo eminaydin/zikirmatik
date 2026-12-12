@@ -1,85 +1,89 @@
-import React from "react";
-import { View, StatusBar } from "react-native";
-import {
-  GestureHandlerRootView,
-  GestureDetector,
-  Gesture,
-} from "react-native-gesture-handler";
+import React, { useMemo } from "react";
+import { View, Text, Pressable } from "react-native";
+import { GestureDetector, Gesture } from "react-native-gesture-handler";
 import { useAnimatedStyle, withTiming, runOnJS } from "react-native-reanimated";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { styles, SIDEBAR_WIDTH } from "../styles/index.styles";
-import { useCounter } from "../hooks/useCounter";
+import { makeHomeStyles } from "../styles/home.styles";
+import { useCounter, SIDEBAR_WIDTH } from "../hooks/useCounter";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
+import { useWhatsNew } from "../hooks/useWhatsNew";
 
-import { DhikrDisplay } from "../components/DhikrDisplay";
-import { CounterCircle } from "../components/CounterCircle";
-import { DhikrSidebar } from "../components/DhikrSidebar";
-import { ReminderModal } from "../components/ReminderModal";
 import { TopControls } from "../components/TopControls";
+import { DhikrDisplay } from "../components/DhikrDisplay";
+import { CounterRing } from "../components/CounterRing";
+import { DhikrSidebar } from "../components/DhikrSidebar";
 import { RateAppModal } from "../components/RateAppModal";
 
 export default function CounterScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeHomeStyles);
+  useWhatsNew();
+
   const {
     zikir,
     isFinished,
     hapticsEnabled,
     isSidebarOpen,
-    isReminderModalVisible,
     isRateModalVisible,
+    todayCount,
     reminderEnabled,
     reminderTime,
-    showTimePicker,
+    toggleReminder,
     scale,
     sidebarTranslateX,
     sidebarOpacity,
     progressValue,
-    pulseValue,
     setIsSidebarOpen,
-    setIsReminderModalVisible,
     setIsRateModalVisible,
-    setShowTimePicker,
     handlePress,
-    resetCount,
+    confirmReset,
     startFreeMode,
     toggleSidebar,
+    animateSidebar,
     toggleHaptics,
-    changeLanguage,
-    toggleReminder,
-    onTimeChange,
     t,
-    i18n,
-    languages,
   } = useCounter();
 
-  // Sidebar gesture
-  const panGesture = Gesture.Pan()
-    .onUpdate((event) => {
-      const startX = isSidebarOpen ? 0 : -SIDEBAR_WIDTH;
-      const nextX = startX + event.translationX;
-      if (nextX <= 0) {
-        sidebarTranslateX.value = nextX;
-        sidebarOpacity.value = 1 + nextX / SIDEBAR_WIDTH;
-      }
-    })
-    .onEnd((event) => {
-      if (event.translationX > 100 || event.velocityX > 500) {
-        sidebarTranslateX.value = withTiming(0, { duration: 200 });
-        sidebarOpacity.value = withTiming(1, { duration: 200 });
-        runOnJS(setIsSidebarOpen)(true);
-      } else {
-        sidebarTranslateX.value = withTiming(-SIDEBAR_WIDTH, { duration: 200 });
-        sidebarOpacity.value = withTiming(0, { duration: 200 });
-        runOnJS(setIsSidebarOpen)(false);
-      }
-    });
+  // Swipe from the left to open the menu, swipe back to close it.
+  const panGesture = useMemo(
+    () =>
+      Gesture.Pan()
+        .activeOffsetX([-15, 15])
+        .failOffsetY([-20, 20])
+        .onUpdate((event) => {
+          const startX = isSidebarOpen ? 0 : -SIDEBAR_WIDTH;
+          const nextX = Math.min(startX + event.translationX, 0);
+          sidebarTranslateX.value = nextX;
+          sidebarOpacity.value = 1 + nextX / SIDEBAR_WIDTH;
+        })
+        .onEnd((event) => {
+          const open = isSidebarOpen
+            ? event.translationX > -80 && event.velocityX > -500
+            : event.translationX > 80 || event.velocityX > 500;
+          sidebarTranslateX.value = withTiming(open ? 0 : -SIDEBAR_WIDTH, {
+            duration: 200,
+          });
+          sidebarOpacity.value = withTiming(open ? 1 : 0, { duration: 200 });
+          runOnJS(setIsSidebarOpen)(open);
+        }),
+    [isSidebarOpen, sidebarTranslateX, sidebarOpacity, setIsSidebarOpen],
+  );
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value * (isFinished ? pulseValue.value : 1) }],
-  }));
-
-  const finishedGlowStyle = useAnimatedStyle(() => ({
-    opacity: isFinished ? withTiming(1) : withTiming(0),
-    transform: [{ scale: pulseValue.value * 1.02 }],
-  }));
+  // The whole area around the ring counts a tap.
+  const tapGesture = useMemo(
+    () =>
+      Gesture.Tap()
+        .maxDuration(2000)
+        .onStart(() => {
+          runOnJS(handlePress)();
+        }),
+    [handlePress],
+  );
 
   const sidebarStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: sidebarTranslateX.value }],
@@ -87,74 +91,78 @@ export default function CounterScreen() {
 
   const overlayStyle = useAnimatedStyle(() => ({
     opacity: sidebarOpacity.value,
-    display: sidebarOpacity.value === 0 ? "none" : "flex",
-  }));
-
-  const progressAnimationStyle = useAnimatedStyle(() => ({
-    width: `${progressValue.value * 100}%`,
   }));
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <StatusBar barStyle="light-content" />
-      <GestureDetector gesture={panGesture}>
-        <View style={styles.container}>
-          <TopControls
-            toggleSidebar={toggleSidebar}
-            resetCount={resetCount}
-            toggleHaptics={toggleHaptics}
-            hapticsEnabled={hapticsEnabled}
-            openReminder={() => setIsReminderModalVisible(true)}
-            reminderEnabled={reminderEnabled}
-          />
+    <GestureDetector gesture={panGesture}>
+      <View
+        style={[
+          styles.container,
+          { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 },
+        ]}
+      >
+        <TopControls
+          onMenu={toggleSidebar}
+          onHistory={() => router.push("/history")}
+        />
 
-          <View style={styles.mainContent}>
-            <DhikrDisplay
-              zikir={zikir}
-              progressAnimationStyle={progressAnimationStyle}
-            />
-            <CounterCircle
-              zikir={zikir}
+        <DhikrDisplay zikir={zikir} onPress={() => router.push("/list")} />
+
+        <GestureDetector gesture={tapGesture}>
+          <View
+            style={styles.tapArea}
+            accessible
+            accessibilityRole="button"
+            accessibilityLabel={t("home.tap_hint")}
+            accessibilityActions={[{ name: "activate" }]}
+            onAccessibilityAction={handlePress}
+          >
+            <CounterRing
+              count={zikir.count}
+              target={zikir.target}
               isFinished={isFinished}
-              animatedStyle={animatedStyle}
-              finishedGlowStyle={finishedGlowStyle}
-              gesture={Gesture.Tap().onEnd(() => runOnJS(handlePress)())}
-              t={t}
+              progress={progressValue}
+              scale={scale}
             />
           </View>
+        </GestureDetector>
 
-          <DhikrSidebar
-            isVisible={isSidebarOpen}
-            toggleSidebar={toggleSidebar}
-            sidebarStyle={sidebarStyle}
-            overlayStyle={overlayStyle}
-            languages={languages}
-            changeLanguage={changeLanguage}
-            currentLanguage={i18n.language}
-            startFreeMode={startFreeMode}
-            setIsRateModalVisible={setIsRateModalVisible}
-            t={t}
-          />
-
-          <RateAppModal
-            isVisible={isRateModalVisible}
-            onClose={() => setIsRateModalVisible(false)}
-            t={t}
-          />
-
-          <ReminderModal
-            isVisible={isReminderModalVisible}
-            onClose={() => setIsReminderModalVisible(false)}
-            reminderEnabled={reminderEnabled}
-            toggleReminder={toggleReminder}
-            reminderTime={reminderTime}
-            onTimeChange={onTimeChange}
-            showTimePicker={showTimePicker}
-            setShowTimePicker={setShowTimePicker}
-            t={t}
-          />
+        <View style={styles.bottomRow}>
+          <Text style={styles.hint}>{t("home.tap_hint")}</Text>
+          <Pressable
+            onPress={confirmReset}
+            accessibilityRole="button"
+            accessibilityLabel={t("home.reset")}
+            style={({ pressed }) => [
+              styles.pillButton,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Ionicons name="refresh" size={16} color={colors.textMuted} />
+            <Text style={styles.pillButtonText}>{t("home.reset")}</Text>
+          </Pressable>
         </View>
-      </GestureDetector>
-    </GestureHandlerRootView>
+
+        <DhikrSidebar
+          isOpen={isSidebarOpen}
+          onClose={() => animateSidebar(false)}
+          sidebarStyle={sidebarStyle}
+          overlayStyle={overlayStyle}
+          todayCount={todayCount}
+          hapticsEnabled={hapticsEnabled}
+          toggleHaptics={toggleHaptics}
+          reminderEnabled={reminderEnabled}
+          reminderTime={reminderTime}
+          toggleReminder={toggleReminder}
+          startFreeMode={startFreeMode}
+          openRateModal={() => setIsRateModalVisible(true)}
+        />
+
+        <RateAppModal
+          isVisible={isRateModalVisible}
+          onClose={() => setIsRateModalVisible(false)}
+        />
+      </View>
+    </GestureDetector>
   );
 }
