@@ -4,7 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    minimum-age: 7
+    # Only propose versions that have been public for at least 5 days.
+    # Note: GitHub does not apply cooldown to security updates.
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
@@ -14,4 +17,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    minimum-age: 7
+    cooldown:
+      default-days: 5
