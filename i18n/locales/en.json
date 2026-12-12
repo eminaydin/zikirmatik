@@ -3,11 +3,7 @@
     "app_name": "Tasbih Counter",
     "save": "Save",
     "cancel": "Cancel",
-    "ok": "OK",
     "done": "Done",
-    "delete": "Delete",
-    "reset": "Reset",
-    "finished": "COMPLETED",
     "warning": "Warning",
     "yes_delete": "Yes, delete",
     "language": "Language",
@@ -22,30 +18,22 @@
   },
   "menu": {
     "title": "Tasbih Counter",
-    "zikir_list": "Dhikr List",
     "new_zikir": "Add New Dhikr",
     "recommendations": "Dhikr Suggestions",
     "history": "My Dhikr History",
     "stats": "Statistics",
     "rate_app": "Rate App",
-    "free_mode": "Free Mode",
-    "settings": "Settings"
+    "free_mode": "Free Mode"
   },
   "home": {
     "reminder_modal_title": "Dhikr Reminder",
-    "daily_notification": "Daily Notification",
-    "daily_notification_sub": "Let's set a quiet time of peace for you.",
     "reminder_time_label": "Reminder Time",
     "target_reached": "Target Reached"
   },
   "history": {
     "title": "My Dhikr History",
-    "no_history": "You don't have any dhikr history yet.",
-    "session_date": "Date",
-    "session_count": "Count",
     "ongoing_tab": "Ongoing",
     "finished_tab": "Completed",
-    "clear_history": "Clear History",
     "clear_confirm_title": "Clear History",
     "clear_confirm_body": "All your dhikr history will be deleted. This action cannot be undone. Do you confirm?",
     "status_ongoing": "Ongoing",
@@ -55,7 +43,6 @@
   },
   "list": {
     "title": "Dhikr Suggestions",
-    "add_success": "Dhikr added successfully!",
     "categories": {
       "basic": "Basic Dhikrs",
       "protection": "Protection & Peace",
@@ -67,11 +54,7 @@
   "settings": {
     "title": "Add New Dhikr",
     "edit_title": "Edit Dhikr",
-    "zikir_text_placeholder": "Dhikr text...",
     "zikir_text_placeholder_example": "e.g. La ilaha illallah",
-    "arabic_text_placeholder": "Arabic text (optional)",
-    "target_placeholder": "Target count",
-    "add_button": "Add Dhikr",
     "save_start": "Save and Start",
     "hint": "Add a new dhikr to set your goal and manage app settings.",
     "label_text": "Dhikr Text (Translation / Phonetic)",
@@ -80,7 +63,6 @@
     "system_settings": "SYSTEM SETTINGS",
     "daily_reminder": "Daily Reminder",
     "daily_reminder_sub": "Sends a notification to remind you of the day's dhikr.",
-    "notifications": "Notifications",
     "reminder_time": "Reminder Time",
     "reminder_desc": "Sends a notification to remind you of the day's dhikr.",
     "error_empty": "Please enter a dhikr text."
@@ -174,17 +156,11 @@
   "stats": {
     "title": "Statistics",
     "total_zikr": "Total Repetitions",
-    "total_sessions": "Total Sessions",
     "completed_zikirs": "Completed Goals",
     "daily_activity": "Daily Activity (7 Days)",
-    "activity": "Activity",
-    "count": "Count",
-    "no_data": "No data available yet.",
     "empty_title": "No Activity Yet",
     "empty_desc": "As you perform dhikr, we'll create beautiful charts and stats for you here. Let's start!",
     "start_now": "Start Now",
-    "today": "Today",
-    "last_7_days": "Last 7 Days",
     "motivation": "Consistency is key! Regular zikir brings peace to the heart."
   },
   "rating": {

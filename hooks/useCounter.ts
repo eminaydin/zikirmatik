@@ -163,7 +163,7 @@ export function useCounter() {
           setIsRateModalVisible(true);
         }
       } catch (e) {
-        console.log("Error requesting review", e);
+        console.warn("Error requesting review", e);
       }
     }
   }, [zikir, isFinished, hapticsEnabled, save, updateHistory, scale]);
@@ -261,7 +261,7 @@ export function useCounter() {
     }
   };
 
-  const onTimeChange = async (event: any, selectedDate?: Date) => {
+  const onTimeChange = async (_event: unknown, selectedDate?: Date) => {
     setShowTimePicker(Platform.OS === "ios");
     if (selectedDate) {
       setReminderTime(selectedDate);

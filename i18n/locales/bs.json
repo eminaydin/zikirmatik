@@ -3,9 +3,6 @@
     "app_name": "Zikirmatik",
     "save": "Sačuvaj",
     "cancel": "Odustani",
-    "ok": "U redu",
-    "delete": "Obriši",
-    "reset": "Resetuj",
     "warning": "Upozorenje",
     "yes_delete": "Da, izbriši",
     "language": "Jezik",
@@ -17,35 +14,26 @@
       "ru": "Русский",
       "bs": "Bosanski"
     },
-    "finished": "ZAVRŠENO",
     "done": "Završeno"
   },
   "menu": {
     "title": "Zikirmatik",
-    "zikir_list": "Lista zikrova",
     "new_zikir": "Dodaj novi zikr",
     "recommendations": "Preporučeni zikrovi",
     "history": "Moja historija zikra",
     "stats": "Statistika",
     "rate_app": "Ocijeni aplikaciju",
-    "free_mode": "Slobodni način",
-    "settings": "Postavke"
+    "free_mode": "Slobodni način"
   },
   "home": {
     "reminder_modal_title": "Podsjetnik na zikr",
-    "daily_notification": "Dnevna obavijest",
-    "daily_notification_sub": "Odvojimo vrijeme za mir i duhovnost.",
     "reminder_time_label": "Vrijeme podsjetnika",
     "target_reached": "Cilj ostvaren"
   },
   "history": {
     "title": "Moja historija zikra",
-    "no_history": "Još uvijek nemaš historiju zikra.",
-    "session_date": "Datum",
-    "session_count": "Broj",
     "ongoing_tab": "U toku",
     "finished_tab": "Završeni",
-    "clear_history": "Obriši historiju",
     "clear_confirm_title": "Obriši historiju",
     "clear_confirm_body": "Sva tvoja historija zikra će biti obrisana. Ova radnja se ne može poništiti. Da li potvrđuješ?",
     "status_ongoing": "U toku",
@@ -55,7 +43,6 @@
   },
   "list": {
     "title": "Preporučeni zikrovi",
-    "add_success": "Zikr uspješno dodan!",
     "categories": {
       "basic": "Osnovni zikrovi",
       "protection": "Zaštita i mir",
@@ -67,11 +54,7 @@
   "settings": {
     "title": "Dodaj novi zikr",
     "edit_title": "Uredi zikr",
-    "zikir_text_placeholder": "Tekst zikra...",
     "zikir_text_placeholder_example": "Npr: La ilahe illallah",
-    "arabic_text_placeholder": "Arapski tekst (opcionalno)",
-    "target_placeholder": "Ciljani broj",
-    "add_button": "Dodaj zikr",
     "save_start": "Sačuvaj i počni",
     "hint": "Dodaj novi zikr da postaviš cilj i upravljaš postavkama aplikacije.",
     "label_text": "Tekst zikra (Prevod / Izgovor)",
@@ -80,7 +63,6 @@
     "system_settings": "SISTEMSKE POSTAVKE",
     "daily_reminder": "Dnevni podsjetnik",
     "daily_reminder_sub": "Šalje obavijest da te podsjeti na zikr dana.",
-    "notifications": "Obavijesti",
     "reminder_time": "Vrijeme podsjetnika",
     "reminder_desc": "Šalje obavijest da vas podsjeti na zikr dana.",
     "error_empty": "Molim te unesi tekst zikra."
@@ -174,17 +156,11 @@
   "stats": {
     "title": "Statistika",
     "total_zikr": "Ukupno ponavljanja",
-    "total_sessions": "Ukupno sesija",
     "completed_zikirs": "Završeni ciljevi",
     "daily_activity": "Dnevna aktivnost (7 dana)",
-    "activity": "Aktivnost",
-    "count": "Broj",
-    "no_data": "Još uvijek nema podataka.",
     "empty_title": "Još nema aktivnosti",
     "empty_desc": "Kako budeš činio zikr, ovdje ćemo za tebe kreirati lijepe grafikone i statistiku. Hajde da počnemo!",
     "start_now": "Započni odmah",
-    "today": "Danas",
-    "last_7_days": "Posljednjih 7 dana",
     "motivation": "Dosljednost je ključ! Redovan zikr donosi mir srcu."
   },
   "rating": {
