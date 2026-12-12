@@ -32,19 +32,29 @@ export const TopControls: React.FC<TopControlsProps> = ({
           <Ionicons name="refresh" size={18} color="#EF4444" />
         </Pressable>
 
-        <Pressable onPress={toggleHaptics} style={[styles.topBarIconSmall, { marginLeft: 12 }]}>
+        <Pressable
+          onPress={toggleHaptics}
+          style={[styles.topBarIconSmall, { marginLeft: 12 }]}
+        >
           <MaterialCommunityIcons
             name={hapticsEnabled ? "vibrate" : "vibrate-off"}
             size={20}
-            color={hapticsEnabled ? Colors.dark.primary : Colors.dark.textSecondary}
+            color={
+              hapticsEnabled ? Colors.dark.primary : Colors.dark.textSecondary
+            }
           />
         </Pressable>
 
-        <Pressable onPress={openReminder} style={[styles.topBarIconSmall, { marginLeft: 8 }]}>
+        <Pressable
+          onPress={openReminder}
+          style={[styles.topBarIconSmall, { marginLeft: 8 }]}
+        >
           <Ionicons
             name={reminderEnabled ? "notifications" : "notifications-outline"}
             size={18}
-            color={reminderEnabled ? Colors.dark.primary : Colors.dark.textSecondary}
+            color={
+              reminderEnabled ? Colors.dark.primary : Colors.dark.textSecondary
+            }
           />
         </Pressable>
       </View>

@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Pressable } from "react-native";
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from "react-native-reanimated";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  Easing,
+} from "react-native-reanimated";
 import { ZikirItem } from "../constants/Recommendations";
 import { styles } from "../styles/list.styles";
 

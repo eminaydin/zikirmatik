@@ -3,10 +3,6 @@
     "app_name": "Dhikr-Zähler",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "ok": "OK",
-    "delete": "Löschen",
-    "reset": "Zurücksetzen",
-    "finished": "ABGESCHLOSSEN",
     "warning": "Warnung",
     "yes_delete": "Ja, löschen",
     "language": "Sprache",
@@ -22,30 +18,22 @@
   },
   "menu": {
     "title": "Dhikr-Zähler",
-    "zikir_list": "Dhikr-Liste",
     "new_zikir": "Neuen Dhikr hinzufügen",
     "recommendations": "Dhikr-Vorschläge",
     "history": "Mein Dhikr-Verlauf",
     "stats": "Statistik",
     "rate_app": "App bewerten",
-    "free_mode": "Freier Modus",
-    "settings": "Einstellungen"
+    "free_mode": "Freier Modus"
   },
   "home": {
     "reminder_modal_title": "Dhikr-Erinnerung",
-    "daily_notification": "Tägliche Benachrichtigung",
-    "daily_notification_sub": "Nehmen wir uns eine ruhige Zeit des Friedens für dich.",
     "reminder_time_label": "Erinnerungszeit",
     "target_reached": "Ziel erreicht"
   },
   "history": {
     "title": "Mein Dhikr-Verlauf",
-    "no_history": "Du hast noch keinen Dhikr-Verlauf.",
-    "session_date": "Datum",
-    "session_count": "Anzahl",
     "ongoing_tab": "Laufend",
     "finished_tab": "Abgeschlossen",
-    "clear_history": "Verlauf löschen",
     "clear_confirm_title": "Verlauf löschen",
     "clear_confirm_body": "Dein gesamter Dhikr-Verlauf wird gelöscht. Diese Aktion kann nicht rückgängig gemacht werden. Bestätigst du?",
     "status_ongoing": "Laufend",
@@ -55,7 +43,6 @@
   },
   "list": {
     "title": "Dhikr-Vorschläge",
-    "add_success": "Dhikr erfolgreich hinzugefügt!",
     "categories": {
       "basic": "Grundlegende Dhikrs",
       "protection": "Schutz & Frieden",
@@ -67,11 +54,7 @@
   "settings": {
     "title": "Neuen Dhikr hinzufügen",
     "edit_title": "Dhikr bearbeiten",
-    "zikir_text_placeholder": "Dhikr-Text...",
     "zikir_text_placeholder_example": "z.B. La ilaha illallah",
-    "arabic_text_placeholder": "Arabischer Text (optional)",
-    "target_placeholder": "Zielanzahl",
-    "add_button": "Dhikr hinzufügen",
     "save_start": "Speichern und Starten",
     "hint": "Füge einen neuen Dhikr hinzu, um dein Ziel festzulegen und die App-Einstellungen zu verwalten.",
     "label_text": "Dhikr-Text (Übersetzung / Phonetisch)",
@@ -80,7 +63,6 @@
     "system_settings": "SYSTEMEINSTELLUNGEN",
     "daily_reminder": "Tägliche Erinnerung",
     "daily_reminder_sub": "Sendet eine Benachrichtigung, um dich an den Dhikr des Tages zu erinnern.",
-    "notifications": "Benachrichtigungen",
     "reminder_time": "Erinnerungszeit",
     "reminder_desc": "Gibt eine Benachrichtigung aus, um dich an den heutigen Dhikr zu erinnern.",
     "error_empty": "Bitte gib einen Dhikr-Text ein."
@@ -174,17 +156,11 @@
   "stats": {
     "title": "Statistik",
     "total_zikr": "Gesamt-Wiederholungen",
-    "total_sessions": "Gesamt-Sitzungen",
     "completed_zikirs": "Abgeschlossene Ziele",
     "daily_activity": "Tägliche Aktivität (7 Tage)",
-    "activity": "Aktivität",
-    "count": "Anzahl",
-    "no_data": "Noch keine Daten verfügbar.",
     "empty_title": "Noch keine Aktivität",
     "empty_desc": "Sobald du Dhikr machst, erstellen wir hier schöne Diagramme und Statistiken für dich. Fangen wir an!",
     "start_now": "Jetzt starten",
-    "today": "Heute",
-    "last_7_days": "Letzte 7 Tage",
     "motivation": "Beständigkeit ist der Schlüssel! Regelmäßiger Dhikr bringt dem Herzen Frieden."
   },
   "rating": {

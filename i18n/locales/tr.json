@@ -3,11 +3,7 @@
     "app_name": "Zikirmatik",
     "save": "Kaydet",
     "cancel": "Vazgeç",
-    "ok": "Tamam",
     "done": "Bitti",
-    "delete": "Sil",
-    "reset": "Sıfırla",
-    "finished": "TAMAMLANDI",
     "warning": "Uyarı",
     "yes_delete": "Evet, Sil",
     "language": "Dil",
@@ -22,30 +18,22 @@
   },
   "menu": {
     "title": "Zikirmatik",
-    "zikir_list": "Zikir Listesi",
     "new_zikir": "Yeni Zikir Ekle",
     "recommendations": "Zikir Önerileri",
     "history": "Zikir Geçmişim",
     "stats": "İstatistikler",
     "rate_app": "Uygulamayı Değerlendir",
-    "free_mode": "Serbest Mod",
-    "settings": "Ayarlar"
+    "free_mode": "Serbest Mod"
   },
   "home": {
     "reminder_modal_title": "Zikir Hatırlatıcısı",
-    "daily_notification": "Günlük Bildirim",
-    "daily_notification_sub": "Senin için sessiz bir huzur vakti ayıralım.",
     "reminder_time_label": "Hatırlatma Saati",
     "target_reached": "Hedefe Ulaşıldı"
   },
   "history": {
     "title": "Zikir Geçmişim",
-    "no_history": "Henüz bir zikir geçmişin yok.",
-    "session_date": "Tarih",
-    "session_count": "Sayı",
     "ongoing_tab": "Devam Edenler",
     "finished_tab": "Tamamlananlar",
-    "clear_history": "Geçmişi Temizle",
     "clear_confirm_title": "Geçmişi Temizle",
     "clear_confirm_body": "Tüm zikir geçmişin silinecek. Bu işlem geri alınamaz. Onaylıyor musun?",
     "status_ongoing": "Devam Ediyor",
@@ -55,7 +43,6 @@
   },
   "list": {
     "title": "Zikir Önerileri",
-    "add_success": "Zikir başarıyla eklendi!",
     "categories": {
       "basic": "Temel Zikirler",
       "protection": "Korunma ve Selamet",
@@ -67,11 +54,7 @@
   "settings": {
     "title": "Yeni Zikir Ekle",
     "edit_title": "Zikri Düzenle",
-    "zikir_text_placeholder": "Zikir metni...",
     "zikir_text_placeholder_example": "Örn: La İlahe İllallah",
-    "arabic_text_placeholder": "Arapça metin (opsiyonel)",
-    "target_placeholder": "Hedef sayı",
-    "add_button": "Zikir Ekle",
     "save_start": "Kaydet ve Başla",
     "hint": "Yeni bir zikir ekleyerek hedefini belirleyebilir ve uygulama ayarlarını yönetebilirsin.",
     "label_text": "Zikir Metni (Türkçe / Okunuş)",
@@ -80,7 +63,6 @@
     "system_settings": "SİSTEM AYARLARI",
     "daily_reminder": "Günlük Hatırlatıcı",
     "daily_reminder_sub": "Günün zikrini hatırlatmak için bildirim gönderir.",
-    "notifications": "Bildirimler",
     "reminder_time": "Hatırlatma Saati",
     "reminder_desc": "Günün zikrini hatırlatmak için bildirim gönderir.",
     "error_empty": "Lütfen bir zikir metni gir."
@@ -174,17 +156,11 @@
   "stats": {
     "title": "İstatistikler",
     "total_zikr": "Toplam Tesbih",
-    "total_sessions": "Toplam Oturum",
     "completed_zikirs": "Tamamlanan Hedefler",
     "daily_activity": "Günlük Aktivite (7 Gün)",
-    "activity": "Aktivite",
-    "count": "Sayı",
-    "no_data": "Henüz veri bulunmuyor.",
     "empty_title": "Henüz Zikir Kaydı Yok",
     "empty_desc": "Zikirlerini çektikçe burada senin için özel grafikler ve istatistikler oluşacak. Hadi başlayalım!",
     "start_now": "Hemen Başla",
-    "today": "Bugün",
-    "last_7_days": "Son 7 Gün",
     "motivation": "İstikrar önemlidir! Düzenli zikir kalbe huzur verir."
   },
   "rating": {

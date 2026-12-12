@@ -55,7 +55,7 @@ export function useSettings() {
     }
   };
 
-  const onTimeChange = async (event: any, selectedDate?: Date) => {
+  const onTimeChange = async (_event: unknown, selectedDate?: Date) => {
     setShowTimePicker(Platform.OS === "ios");
     if (selectedDate) {
       setReminderTime(selectedDate);

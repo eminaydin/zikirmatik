@@ -57,11 +57,7 @@
   "private": true,
   "overrides": {
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-native-appwrite": {
-      "expo-file-system": "18.*.*",
-      "react-native": ">=0.76.7 <1.0.0"
-    }
+    "react-dom": "19.3.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

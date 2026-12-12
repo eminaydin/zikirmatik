@@ -12,7 +12,11 @@ interface RateAppModalProps {
   t: (key: string) => string;
 }
 
-export const RateAppModal: React.FC<RateAppModalProps> = ({ isVisible, onClose, t }) => {
+export const RateAppModal: React.FC<RateAppModalProps> = ({
+  isVisible,
+  onClose,
+  t,
+}) => {
   const handleRate = async () => {
     if (await StoreReview.hasAction()) {
       await StoreReview.requestReview();
@@ -27,26 +31,33 @@ export const RateAppModal: React.FC<RateAppModalProps> = ({ isVisible, onClose, 
   };
 
   return (
-    <Modal visible={isVisible} transparent={true} animationType="fade" onRequestClose={onClose}>
+    <Modal
+      visible={isVisible}
+      transparent={true}
+      animationType="fade"
+      onRequestClose={onClose}
+    >
       <View style={globalStyles.modalOverlay}>
         <Pressable style={globalStyles.modalBg} onPress={onClose} />
         <View style={styles.rateCard}>
           <View style={styles.iconCircle}>
             <Ionicons name="star" size={40} color="#F59E0B" />
           </View>
-          
+
           <Text style={styles.title}>{t("rating.title")}</Text>
           <Text style={styles.description}>{t("rating.description")}</Text>
-          
+
           <View style={styles.buttonContainer}>
             <Pressable style={styles.primaryButton} onPress={handleRate}>
               <Text style={styles.primaryButtonText}>{t("rating.submit")}</Text>
             </Pressable>
-            
+
             <Pressable style={styles.secondaryButton} onPress={onClose}>
-              <Text style={styles.secondaryButtonText}>{t("rating.remind_later")}</Text>
+              <Text style={styles.secondaryButtonText}>
+                {t("rating.remind_later")}
+              </Text>
             </Pressable>
-            
+
             <Pressable style={styles.linkButton} onPress={handleNever}>
               <Text style={styles.linkButtonText}>{t("rating.no_thanks")}</Text>
             </Pressable>

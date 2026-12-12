@@ -28,7 +28,9 @@ export const DailyStatsChart: React.FC<DailyStatsChartProps> = ({
               />
             </View>
             <Text style={styles.chartDate}>{day.date}</Text>
-            <Text style={styles.chartValue}>{day.count > 0 ? day.count : ""}</Text>
+            <Text style={styles.chartValue}>
+              {day.count > 0 ? day.count : ""}
+            </Text>
           </View>
         ))}
       </View>

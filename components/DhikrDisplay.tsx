@@ -54,7 +54,9 @@ export const DhikrDisplay: React.FC<DhikrDisplayProps> = ({
 
         <View style={styles.progressContainer}>
           <View style={styles.progressTrack}>
-            <Animated.View style={[styles.progressActive, progressAnimationStyle]} />
+            <Animated.View
+              style={[styles.progressActive, progressAnimationStyle]}
+            />
           </View>
         </View>
       </Pressable>
