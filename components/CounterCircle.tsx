@@ -33,12 +33,24 @@ export const CounterCircle: React.FC<CounterCircleProps> = ({
             ]}
           >
             <Animated.View style={[styles.finishedGlow, finishedGlowStyle]} />
-            <View style={[styles.innerCircle, isFinished && styles.innerCircleFinished]}>
+            <View
+              style={[
+                styles.innerCircle,
+                isFinished && styles.innerCircleFinished,
+              ]}
+            >
               <View style={styles.finishedContent}>
                 {isFinished && (
-                  <Text style={styles.targetReachedText}>{t("home.target_reached")}</Text>
+                  <Text style={styles.targetReachedText}>
+                    {t("home.target_reached")}
+                  </Text>
                 )}
-                <Text style={[styles.mainCount, isFinished && styles.mainCountFinished]}>
+                <Text
+                  style={[
+                    styles.mainCount,
+                    isFinished && styles.mainCountFinished,
+                  ]}
+                >
                   {zikir.count}
                 </Text>
                 {zikir.target > 0 && !isFinished && (

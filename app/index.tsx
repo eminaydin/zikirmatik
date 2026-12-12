@@ -1,6 +1,10 @@
 import React from "react";
 import { View, StatusBar } from "react-native";
-import { GestureHandlerRootView, GestureDetector, Gesture } from "react-native-gesture-handler";
+import {
+  GestureHandlerRootView,
+  GestureDetector,
+  Gesture,
+} from "react-native-gesture-handler";
 import { useAnimatedStyle, withTiming, runOnJS } from "react-native-reanimated";
 
 import { styles, SIDEBAR_WIDTH } from "../styles/index.styles";
@@ -105,7 +109,10 @@ export default function CounterScreen() {
           />
 
           <View style={styles.mainContent}>
-            <DhikrDisplay zikir={zikir} progressAnimationStyle={progressAnimationStyle} />
+            <DhikrDisplay
+              zikir={zikir}
+              progressAnimationStyle={progressAnimationStyle}
+            />
             <CounterCircle
               zikir={zikir}
               isFinished={isFinished}
@@ -116,24 +123,24 @@ export default function CounterScreen() {
             />
           </View>
 
-      <DhikrSidebar
-        isVisible={isSidebarOpen}
-        toggleSidebar={toggleSidebar}
-        sidebarStyle={sidebarStyle}
-        overlayStyle={overlayStyle}
-        languages={languages}
-        changeLanguage={changeLanguage}
-        currentLanguage={i18n.language}
-        startFreeMode={startFreeMode}
-        setIsRateModalVisible={setIsRateModalVisible}
-        t={t}
-      />
+          <DhikrSidebar
+            isVisible={isSidebarOpen}
+            toggleSidebar={toggleSidebar}
+            sidebarStyle={sidebarStyle}
+            overlayStyle={overlayStyle}
+            languages={languages}
+            changeLanguage={changeLanguage}
+            currentLanguage={i18n.language}
+            startFreeMode={startFreeMode}
+            setIsRateModalVisible={setIsRateModalVisible}
+            t={t}
+          />
 
-      <RateAppModal
-        isVisible={isRateModalVisible}
-        onClose={() => setIsRateModalVisible(false)}
-        t={t}
-      />
+          <RateAppModal
+            isVisible={isRateModalVisible}
+            onClose={() => setIsRateModalVisible(false)}
+            t={t}
+          />
 
           <ReminderModal
             isVisible={isReminderModalVisible}

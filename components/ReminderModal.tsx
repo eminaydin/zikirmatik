@@ -39,17 +39,27 @@ export const ReminderModal: React.FC<ReminderModalProps> = ({
         <Pressable style={styles.modalBg} onPress={onClose} />
         <View style={styles.reminderCard}>
           <View style={styles.reminderHeader}>
-            <Text style={styles.reminderTitle}>{t("home.reminder_modal_title")}</Text>
+            <Text style={styles.reminderTitle}>
+              {t("home.reminder_modal_title")}
+            </Text>
             <Pressable onPress={onClose}>
-              <Ionicons name="close" size={24} color={Colors.dark.textSecondary} />
+              <Ionicons
+                name="close"
+                size={24}
+                color={Colors.dark.textSecondary}
+              />
             </Pressable>
           </View>
 
           <View style={styles.reminderContent}>
             <View style={styles.reminderRow}>
               <View>
-                <Text style={styles.reminderLabel}>{t("settings.daily_reminder")}</Text>
-                <Text style={styles.reminderSubLabel}>{t("settings.reminder_desc")}</Text>
+                <Text style={styles.reminderLabel}>
+                  {t("settings.daily_reminder")}
+                </Text>
+                <Text style={styles.reminderSubLabel}>
+                  {t("settings.reminder_desc")}
+                </Text>
               </View>
               <Switch
                 value={reminderEnabled}
@@ -66,13 +76,22 @@ export const ReminderModal: React.FC<ReminderModalProps> = ({
                   onPress={() => setShowTimePicker(true)}
                 >
                   <View>
-                    <Text style={styles.timeLabel}>{t("settings.reminder_time")}</Text>
+                    <Text style={styles.timeLabel}>
+                      {t("settings.reminder_time")}
+                    </Text>
                   </View>
                   <View style={styles.timeDisplay}>
                     <Text style={styles.timeValue}>
-                      {reminderTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      {reminderTime.toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
                     </Text>
-                    <Ionicons name="chevron-forward" size={18} color={Colors.dark.primary} />
+                    <Ionicons
+                      name="chevron-forward"
+                      size={18}
+                      color={Colors.dark.primary}
+                    />
                   </View>
                 </Pressable>
 

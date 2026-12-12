@@ -18,7 +18,12 @@ export const StatsSummary: React.FC<StatsSummaryProps> = ({
   return (
     <View style={styles.summaryRow}>
       <View style={styles.summaryCard}>
-        <View style={[styles.iconBox, { backgroundColor: "rgba(234, 179, 8, 0.1)" }]}>
+        <View
+          style={[
+            styles.iconBox,
+            { backgroundColor: "rgba(234, 179, 8, 0.1)" },
+          ]}
+        >
           <Ionicons name="stats-chart" size={24} color="#EAB308" />
         </View>
         <Text style={styles.summaryValue}>{totalCount}</Text>
@@ -26,7 +31,12 @@ export const StatsSummary: React.FC<StatsSummaryProps> = ({
       </View>
 
       <View style={styles.summaryCard}>
-        <View style={[styles.iconBox, { backgroundColor: "rgba(16, 185, 129, 0.1)" }]}>
+        <View
+          style={[
+            styles.iconBox,
+            { backgroundColor: "rgba(16, 185, 129, 0.1)" },
+          ]}
+        >
           <Ionicons name="checkmark-circle" size={24} color="#10B981" />
         </View>
         <Text style={styles.summaryValue}>{completedGoals}</Text>
