@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { View, LayoutChangeEvent, useWindowDimensions } from "react-native";
 import { GestureDetector, Gesture } from "react-native-gesture-handler";
 import Animated, {
@@ -74,34 +68,34 @@ export default function CounterScreen() {
     setRingSize(Math.max(140, Math.min(width * 0.8, height - 16, 320)));
   };
 
+  // Hidden while counting; it comes back after a pause, when the target is reached,
+  // or when the screen is shown again.
+  const [barHidden, setBarHidden] = useState(false);
+  const showBar = !barHidden || isFinished;
   const topBar = useSharedValue(1);
-  const returnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showTopBar = useCallback(() => {
-    if (returnTimer.current) clearTimeout(returnTimer.current);
-    topBar.value = withTiming(1, { duration: 250 });
-  }, [topBar]);
+  useEffect(() => {
+    topBar.set(withTiming(showBar ? 1 : 0, { duration: 250 }));
+  }, [showBar, topBar]);
+
+  // Every count restarts the pause.
+  useEffect(() => {
+    if (!barHidden) return;
+    const timer = setTimeout(() => setBarHidden(false), TOP_BAR_RETURN_MS);
+    return () => clearTimeout(timer);
+  }, [barHidden, zikir.count]);
+
+  useFocusEffect(
+    useCallback(() => {
+      setBarHidden(false);
+    }, []),
+  );
 
   const onCount = useCallback(() => {
     if (isFinished) return;
     handlePress();
-    topBar.value = withTiming(0, { duration: 250 });
-    if (returnTimer.current) clearTimeout(returnTimer.current);
-    returnTimer.current = setTimeout(showTopBar, TOP_BAR_RETURN_MS);
-  }, [isFinished, handlePress, topBar, showTopBar]);
-
-  useEffect(() => {
-    if (isFinished) showTopBar();
-  }, [isFinished, showTopBar]);
-
-  useFocusEffect(
-    useCallback(() => {
-      showTopBar();
-      return () => {
-        if (returnTimer.current) clearTimeout(returnTimer.current);
-      };
-    }, [showTopBar]),
-  );
+    setBarHidden(true);
+  }, [isFinished, handlePress]);
 
   const topBarStyle = useAnimatedStyle(() => ({
     height: TOP_BAR_HEIGHT * topBar.value,
@@ -118,17 +112,19 @@ export default function CounterScreen() {
         .onUpdate((event) => {
           const startX = isSidebarOpen ? 0 : -SIDEBAR_WIDTH;
           const nextX = Math.min(startX + event.translationX, 0);
-          sidebarTranslateX.value = nextX;
-          sidebarOpacity.value = 1 + nextX / SIDEBAR_WIDTH;
+          sidebarTranslateX.set(nextX);
+          sidebarOpacity.set(1 + nextX / SIDEBAR_WIDTH);
         })
         .onEnd((event) => {
           const open = isSidebarOpen
             ? event.translationX > -80 && event.velocityX > -500
             : event.translationX > 80 || event.velocityX > 500;
-          sidebarTranslateX.value = withTiming(open ? 0 : -SIDEBAR_WIDTH, {
-            duration: 200,
-          });
-          sidebarOpacity.value = withTiming(open ? 1 : 0, { duration: 200 });
+          sidebarTranslateX.set(
+            withTiming(open ? 0 : -SIDEBAR_WIDTH, {
+              duration: 200,
+            }),
+          );
+          sidebarOpacity.set(withTiming(open ? 1 : 0, { duration: 200 }));
           runOnJS(setIsSidebarOpen)(open);
         }),
     [isSidebarOpen, sidebarTranslateX, sidebarOpacity, setIsSidebarOpen],

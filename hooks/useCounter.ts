@@ -79,7 +79,7 @@ export function useCounter() {
         : zikir.count === 0
           ? 0
           : (((zikir.count - 1) % FREE_ROUND) + 1) / FREE_ROUND;
-    progressValue.value = withTiming(progress, { duration: 300 });
+    progressValue.set(withTiming(progress, { duration: 300 }));
   }, [zikir.count, zikir.target, progressValue]);
 
   const loadInitialData = useCallback(async () => {
@@ -177,9 +177,11 @@ export function useCounter() {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
 
-    scale.value = withSequence(
-      withTiming(0.97, { duration: 60 }),
-      withSpring(1, { damping: 20, stiffness: 400 }),
+    scale.set(
+      withSequence(
+        withTiming(0.97, { duration: 60 }),
+        withSpring(1, { damping: 20, stiffness: 400 }),
+      ),
     );
 
     const newCount = zikir.count + 1;
@@ -234,10 +236,12 @@ export function useCounter() {
   const animateSidebar = useCallback(
     (open: boolean) => {
       setIsSidebarOpen(open);
-      sidebarTranslateX.value = withTiming(open ? 0 : -SIDEBAR_WIDTH, {
-        duration: 250,
-      });
-      sidebarOpacity.value = withTiming(open ? 1 : 0, { duration: 250 });
+      sidebarTranslateX.set(
+        withTiming(open ? 0 : -SIDEBAR_WIDTH, {
+          duration: 250,
+        }),
+      );
+      sidebarOpacity.set(withTiming(open ? 1 : 0, { duration: 250 }));
     },
     [sidebarOpacity, sidebarTranslateX],
   );
