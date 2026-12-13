@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import i18n from "../i18n";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -55,19 +56,27 @@ export function ensureNotificationPermission(): Promise<boolean> {
   return permissionRequest;
 }
 
-export function useNotifications() {
-  useEffect(() => {
-    ensureChannel();
-  }, []);
+const TIME_KEY = "notification_time";
 
-  const scheduleDailyNotification = async (hour: number, minute: number) => {
+// Scheduling cancels and re-creates the reminder. Two runs at the same time
+// could leave two reminders a day, so they wait for each other.
+let queue: Promise<unknown> = Promise.resolve();
+function serial<T>(task: () => Promise<T>): Promise<T> {
+  const run = queue.then(task, task);
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+function scheduleDaily(hour: number, minute: number) {
+  return serial(async () => {
     await ensureChannel();
     await Notifications.cancelAllScheduledNotificationsAsync();
 
+    // The text is fixed when the reminder is scheduled, in the app's current language.
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: "Huzur Vakti ✨",
-        body: "Kalpler ancak Allah'ı anmakla huzur bulur. Kısa bir zikir molasına ne dersin? 🌙",
+        title: i18n.t("notifications.daily_title"),
+        body: i18n.t("notifications.daily_body"),
         sound: "default",
       },
       trigger: {
@@ -79,16 +88,41 @@ export function useNotifications() {
       } as Notifications.DailyTriggerInput,
     });
 
-    await AsyncStorage.setItem(
-      "notification_time",
-      JSON.stringify({ hour, minute }),
-    );
-  };
+    await AsyncStorage.setItem(TIME_KEY, JSON.stringify({ hour, minute }));
+  });
+}
 
-  const cancelAllNotifications = async () => {
-    await Notifications.cancelAllScheduledNotificationsAsync();
-    await AsyncStorage.removeItem("notification_time");
-  };
+// Re-creates an existing reminder so its text follows the app language.
+// Also fixes reminders scheduled by older versions, which were always Turkish.
+async function refreshDailyReminder() {
+  try {
+    const saved = await AsyncStorage.getItem(TIME_KEY);
+    if (!saved) return;
+    const { granted } = await Notifications.getPermissionsAsync();
+    if (!granted) return;
+    const { hour, minute } = JSON.parse(saved);
+    await scheduleDaily(hour, minute);
+  } catch (e) {
+    console.warn("Could not update the reminder", e);
+  }
+}
+
+i18n.on("languageChanged", refreshDailyReminder);
+refreshDailyReminder();
+
+export function useNotifications() {
+  useEffect(() => {
+    ensureChannel();
+  }, []);
+
+  const scheduleDailyNotification = (hour: number, minute: number) =>
+    scheduleDaily(hour, minute);
+
+  const cancelAllNotifications = () =>
+    serial(async () => {
+      await Notifications.cancelAllScheduledNotificationsAsync();
+      await AsyncStorage.removeItem(TIME_KEY);
+    });
 
   return {
     scheduleDailyNotification,

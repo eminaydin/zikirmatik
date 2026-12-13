@@ -21,20 +21,22 @@ export const RateAppModal: React.FC<RateAppModalProps> = ({
   const { colors } = useTheme();
   const s = useThemedStyles(makeCommonStyles);
 
-  // The in-app review sheet is not always available (and the OS may skip it),
-  // so fall back to the store page.
   const handleRate = async () => {
     try {
-      if (await StoreReview.hasAction()) {
+      if (Platform.OS === "ios") {
+        // iOS shows its own review sheet at most a few times a year and stays silent
+        // otherwise, so a tap here would seem to do nothing. The App Store review page always opens.
+        const storeUrl = StoreReview.storeUrl();
+        if (storeUrl) await Linking.openURL(`${storeUrl}?action=write-review`);
+      } else if (await StoreReview.hasAction()) {
         await StoreReview.requestReview();
       } else {
         const androidPackage = Constants.expoConfig?.android?.package;
-        const url =
-          StoreReview.storeUrl() ??
-          (Platform.OS === "android" && androidPackage
-            ? `https://play.google.com/store/apps/details?id=${androidPackage}`
-            : null);
-        if (url) await Linking.openURL(url);
+        if (androidPackage) {
+          await Linking.openURL(
+            `https://play.google.com/store/apps/details?id=${androidPackage}`,
+          );
+        }
       }
       await AsyncStorage.setItem("has_rated_app", "true");
     } catch (e) {
