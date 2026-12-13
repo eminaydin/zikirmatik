@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.emindev.zikirmatik",
+      "appStoreUrl": "https://apps.apple.com/app/id6759828152",
       "buildNumber": "3",
       "supportsTablet": false,
       "infoPlist": {
