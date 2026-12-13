@@ -23,6 +23,10 @@ updates:
       - dependency-name: "@react-native/*"
       - dependency-name: "@react-native-async-storage/async-storage"
       - dependency-name: "@react-native-community/datetimepicker"
+      # ESLint 10 waits until eslint-plugin-react, eslint-plugin-import and
+      # eslint-plugin-react-native support it (see eslint.config.js).
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
