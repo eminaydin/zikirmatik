@@ -14,32 +14,39 @@
       "ru": "Русский",
       "bs": "Bosanski"
     },
-    "done": "Terminé"
+    "delete_item": "Supprimer"
   },
   "menu": {
-    "title": "Compteur Tasbih",
-    "new_zikir": "Ajouter un nouveau Dhikr",
-    "recommendations": "Suggestions de Dhikr",
-    "history": "Mon historique de Dhikr",
-    "stats": "Statistiques",
-    "rate_app": "Évaluer l'application",
-    "free_mode": "Mode Libre"
+    "new_zikir": "Ajouter un dhikr",
+    "recommendations": "Suggestions de dhikr",
+    "rate_app": "Noter l'application",
+    "free_mode": "Mode libre",
+    "today_count": "{{count}} dhikr aujourd'hui",
+    "history_stats": "Historique et statistiques",
+    "quick_settings": "Réglages rapides"
   },
   "home": {
-    "reminder_modal_title": "Rappel de Dhikr",
-    "reminder_time_label": "Heure du rappel",
-    "target_reached": "Objectif atteint"
+    "target_reached": "Terminé",
+    "reset": "Réinitialiser",
+    "reset_confirm_title": "Réinitialiser le compteur ?",
+    "reset_confirm_body": "Le compte de ce dhikr reviendra à zéro. Cette action est irréversible.",
+    "completed_message": "Qu'Allah l'accepte",
+    "no_target": "Mode libre",
+    "recent": "Dhikr récents"
   },
   "history": {
-    "title": "Mon historique de Dhikr",
-    "ongoing_tab": "En cours",
-    "finished_tab": "Terminés",
+    "title": "Historique",
     "clear_confirm_title": "Effacer l'historique",
     "clear_confirm_body": "Tout ton historique de dhikr sera supprimé. Cette action est irréversible. Confirmes-tu ?",
-    "status_ongoing": "En cours",
-    "status_finished": "Terminé",
-    "empty_ongoing": "Pas encore de dhikrs en cours.",
-    "empty_finished": "Pas encore de dhikrs terminés."
+    "today": "Aujourd'hui",
+    "this_week": "Cette semaine",
+    "completed": "Terminés",
+    "last_7_days": "7 derniers jours",
+    "section_today": "Aujourd'hui",
+    "section_yesterday": "Hier",
+    "ongoing_label": "en cours",
+    "resume": "Reprendre là où vous vous êtes arrêté",
+    "empty": "Aucun dhikr pour l'instant. Vos comptes apparaîtront ici."
   },
   "list": {
     "title": "Suggestions de Dhikr",
@@ -52,20 +59,19 @@
     }
   },
   "settings": {
-    "title": "Ajouter un nouveau Dhikr",
-    "edit_title": "Modifier le Dhikr",
-    "zikir_text_placeholder_example": "Ex: La ilaha illallah",
-    "save_start": "Enregistrer et Commencer",
-    "hint": "Ajoute un nouveau dhikr pour définir ton objectif et gérer les paramètres de l'application.",
-    "label_text": "Texte du Dhikr (Traduction / Phonétique)",
-    "label_arabic": "Texte du Dhikr (Arabe - Optionnel)",
-    "label_target": "Nombre Cible",
-    "system_settings": "PARAMÈTRES SYSTÈME",
-    "daily_reminder": "Rappel Quotidien",
+    "title": "Réglages",
+    "daily_reminder": "Rappel quotidien",
     "daily_reminder_sub": "Envoie une notification pour te rappeler le dhikr du jour.",
-    "reminder_time": "Heure du rappel",
-    "reminder_desc": "Envoie une notification pour vous rappeler le dhikr du jour.",
-    "error_empty": "S'il te plaît, entre un texte pour le dhikr."
+    "reminder_time": "Heure",
+    "section_counting": "Comptage",
+    "haptics": "Vibration",
+    "haptics_sub": "Une légère vibration à chaque toucher",
+    "section_reminder": "Rappel",
+    "section_appearance": "Apparence",
+    "section_about": "Soutien",
+    "theme_system": "Système",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre"
   },
   "recommendations": {
     "1": {
@@ -118,11 +124,6 @@
       "translation": "Ô Allah ! Prie sur notre seigneur Muhammad d'une prière par laquelle Tu nous sauves de toutes les terreurs et calamités.",
       "source": "Salat al-Munjiyah"
     },
-    "16": {
-      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
-      "translation": "Ô Allah ! Répands Tes bénédictions sur notre seigneur Muhammad et sur la famille de notre seigneur Muhammad.",
-      "source": "Salawat"
-    },
     "11": {
       "text": "Allâhumme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukadü ve tenfericu bihil-kürebü ve tukdâ bihil-havâicu ve tünâlü bihir-reğâibü ve hüsnül-havâtimi ve yustaskal ğamâmu bivechihil Kerîm ve alâ âlihî ve sahbihi fî külli lemhatin ve nefesin bi adedi külli ma’lûmin lek",
       "translation": "Ô Allah, accorde une bénédiction parfaite et une paix complète à notre seigneur Muhammad, par qui les nœuds sont dénoués, par qui les soucis sont dissipés, par qui les besoins sont comblés, par qui les désirs sont exaucés ainsi qu'une bonne fin, et par son noble visage la pluie est demandée aux nuages, et bénis sa famille et ses compagnons à chaque regard et à chaque souffle, autant de fois que le nombre de tout ce qui Te est connu.",
@@ -147,21 +148,16 @@
       "text": "La ilaha illallahu wahdahu la sharika lah, lahul-moulkou wa lahul-hamdou wa houwa ala koulli shay'in qadir",
       "translation": "Il n'y a de dieu qu'Allah, seul, sans associé. À Lui la royauté, à Lui la louange, et Il est Omnipotent.",
       "source": "Boukhari, Daavat 54"
+    },
+    "16": {
+      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
+      "translation": "Ô Allah ! Répands Tes bénédictions sur notre seigneur Muhammad et sur la famille de notre seigneur Muhammad.",
+      "source": "Salawat"
     }
   },
   "notifications": {
     "daily_title": "Moment de paix ✨",
     "daily_body": "Les cœurs ne s'apaisent que par l'évocation d'Allah. Que dirais-tu d'une petite pause dhikr ? 🌙"
-  },
-  "stats": {
-    "title": "Statistiques",
-    "total_zikr": "Répétitions totales",
-    "completed_zikirs": "Objectifs terminés",
-    "daily_activity": "Activité quotidienne (7 jours)",
-    "empty_title": "Aucune activité pour le moment",
-    "empty_desc": "Au fur et à mesure que vous pratiquez le dhikr, nous créerons ici de superbes graphiques et statistiques. Commençons !",
-    "start_now": "Commencer maintenant",
-    "motivation": "La régularité est la clé ! Le dhikr régulier apaise le cœur."
   },
   "rating": {
     "title": "Aimez-vous l'application ?",
@@ -169,5 +165,61 @@
     "submit": "Évaluer maintenant",
     "remind_later": "Rappeler plus tard",
     "no_thanks": "Non, merci"
+  },
+  "a11y": {
+    "menu": "Menu",
+    "history": "Historique",
+    "change_zikir": "Changer de dhikr",
+    "close": "Fermer",
+    "count": "Compter"
+  },
+  "new_zikir": {
+    "title": "Nouveau dhikr",
+    "edit_title": "Modifier le dhikr",
+    "preview": "Aperçu",
+    "label_text": "Prononciation",
+    "label_arabic": "Arabe",
+    "optional": "facultatif",
+    "placeholder_text": "ex. La ilaha illallah",
+    "label_target": "Objectif",
+    "target_custom": "Personnalisé",
+    "target_none": "Libre",
+    "custom_placeholder": "Nombre visé",
+    "save_start": "Enregistrer et commencer",
+    "error_empty": "Veuillez saisir le texte du dhikr."
+  },
+  "whats_new": {
+    "eyebrow": "Version {{version}}",
+    "title": "Nouveautés",
+    "subtitle": "Zikirmatik fait peau neuve. Voici ce qui change dans cette version :",
+    "continue": "Continuer",
+    "items": {
+      "design": {
+        "title": "Un nouveau look",
+        "body": "Des couleurs apaisantes et une écriture arabe plus lisible."
+      },
+      "theme": {
+        "title": "Thèmes clair et sombre",
+        "body": "Suit le réglage de votre téléphone, ou choisissez clair ou sombre dans Réglages ou le menu latéral."
+      },
+      "tap": {
+        "title": "Compter plus facilement",
+        "body": "Touchez autour de l'anneau. La barre du haut se masque pendant le comptage, et vos dhikr récents sont à portée de doigt en bas."
+      },
+      "history": {
+        "title": "Historique et statistiques réunis",
+        "body": "Consultez vos totaux du jour et de la semaine, et reprenez un dhikr inachevé."
+      },
+      "settings": {
+        "title": "Tous les réglages au même endroit",
+        "body": "Vibration, heure du rappel, thème et langue sont dans Réglages. L'heure du rappel se change aussi depuis le menu latéral."
+      }
+    }
+  },
+  "reminder": {
+    "permission_title": "Notifications désactivées",
+    "permission_body": "Le rappel a besoin de l'autorisation d'envoyer des notifications. Vous pouvez l'activer dans les réglages du téléphone.",
+    "open_settings": "Ouvrir les réglages",
+    "error": "Le rappel n'a pas pu être programmé. Veuillez réessayer."
   }
 }

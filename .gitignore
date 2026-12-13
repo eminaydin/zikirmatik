@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Store screenshots (regenerate with store/screenshots/render.mjs)
+store/output/
+store/screenshots/build/

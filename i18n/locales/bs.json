@@ -14,32 +14,39 @@
       "ru": "Русский",
       "bs": "Bosanski"
     },
-    "done": "Završeno"
+    "delete_item": "Obriši"
   },
   "menu": {
-    "title": "Zikirmatik",
     "new_zikir": "Dodaj novi zikr",
-    "recommendations": "Preporučeni zikrovi",
-    "history": "Moja historija zikra",
-    "stats": "Statistika",
+    "recommendations": "Prijedlozi zikra",
     "rate_app": "Ocijeni aplikaciju",
-    "free_mode": "Slobodni način"
+    "free_mode": "Slobodni mod",
+    "today_count": "Danas: {{count}}",
+    "history_stats": "Historija i statistika",
+    "quick_settings": "Brze postavke"
   },
   "home": {
-    "reminder_modal_title": "Podsjetnik na zikr",
-    "reminder_time_label": "Vrijeme podsjetnika",
-    "target_reached": "Cilj ostvaren"
+    "target_reached": "Završeno",
+    "reset": "Poništi",
+    "reset_confirm_title": "Poništiti brojač?",
+    "reset_confirm_body": "Brojanje za ovaj zikr vratit će se na nulu. Ovo se ne može vratiti.",
+    "completed_message": "Neka Allah primi",
+    "no_target": "Slobodni mod",
+    "recent": "Nedavni zikrovi"
   },
   "history": {
-    "title": "Moja historija zikra",
-    "ongoing_tab": "U toku",
-    "finished_tab": "Završeni",
+    "title": "Historija",
     "clear_confirm_title": "Obriši historiju",
     "clear_confirm_body": "Sva tvoja historija zikra će biti obrisana. Ova radnja se ne može poništiti. Da li potvrđuješ?",
-    "status_ongoing": "U toku",
-    "status_finished": "Završeno",
-    "empty_ongoing": "Još uvijek nema zikrova u toku.",
-    "empty_finished": "Još uvijek nema završenih zikrova."
+    "today": "Danas",
+    "this_week": "Ove sedmice",
+    "completed": "Završeno",
+    "last_7_days": "Zadnjih 7 dana",
+    "section_today": "Danas",
+    "section_yesterday": "Jučer",
+    "ongoing_label": "u toku",
+    "resume": "Nastavi gdje si stao",
+    "empty": "Još nema zikra. Pojavit će se ovdje kad počneš brojati."
   },
   "list": {
     "title": "Preporučeni zikrovi",
@@ -52,20 +59,19 @@
     }
   },
   "settings": {
-    "title": "Dodaj novi zikr",
-    "edit_title": "Uredi zikr",
-    "zikir_text_placeholder_example": "Npr: La ilahe illallah",
-    "save_start": "Sačuvaj i počni",
-    "hint": "Dodaj novi zikr da postaviš cilj i upravljaš postavkama aplikacije.",
-    "label_text": "Tekst zikra (Prevod / Izgovor)",
-    "label_arabic": "Tekst zikra (Arapski - Opcionalno)",
-    "label_target": "Ciljani broj",
-    "system_settings": "SISTEMSKE POSTAVKE",
+    "title": "Postavke",
     "daily_reminder": "Dnevni podsjetnik",
     "daily_reminder_sub": "Šalje obavijest da te podsjeti na zikr dana.",
-    "reminder_time": "Vrijeme podsjetnika",
-    "reminder_desc": "Šalje obavijest da vas podsjeti na zikr dana.",
-    "error_empty": "Molim te unesi tekst zikra."
+    "reminder_time": "Vrijeme",
+    "section_counting": "Brojanje",
+    "haptics": "Vibracija",
+    "haptics_sub": "Blaga vibracija pri svakom dodiru",
+    "section_reminder": "Podsjetnik",
+    "section_appearance": "Izgled",
+    "section_about": "Podrška",
+    "theme_system": "Sistem",
+    "theme_light": "Svijetla",
+    "theme_dark": "Tamna"
   },
   "recommendations": {
     "1": {
@@ -118,11 +124,6 @@
       "translation": "Allahu moj! Blagoslovi našeg prvaka Muhammeda onim blagoslovom kojim ćeš nas spasiti svih strahota i nedaća.",
       "source": "Salatun-Tundžina"
     },
-    "16": {
-      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
-      "translation": "Gospodaru moj! Blagoslovi našeg prvaka Muhammeda i porodicu našeg prvaka Muhammeda.",
-      "source": "Salavat"
-    },
     "11": {
       "text": "Allâhumme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukadü ve tenfericu bihil-kürebü ve tukdâ bihil-havâicu ve tünâlü bihir-reğâibü ve hüsnül-havâtimi ve yustaskal ğamâmu bivechihil Kerîm ve alâ âlihî ve sahbihi fî külli lemhatin ve nefesin bi adedi külli ma’lûmin lek",
       "translation": "Allahu moj! Podari savršen blagoslov i potpuni mir našem prvaku Muhammedu, onome čijim se posredstvom čvorovi razrješuju, nevolje otklanjaju, potrebe ispunjavaju, želje i lijepi završeci dostižu, a po čijem se plemenitom licu od oblaka kiša traži. Neka se donese blagoslov na njegovu porodicu i ashabe u svakom treptaju oka i dahu, onoliko koliko je Tebi poznato.",
@@ -147,21 +148,16 @@
       "text": "La ilahe illallahu vahdehu la šerike leh, lehul-mülkü ve lehul-hamdü ve hüve ala külli šej'in kadir",
       "translation": "Nema boga osim Allaha, Jedinog, koji nema ortaka. Njemu pripada vlast, Njemu pripada svaka hvala i On je svemoguć.",
       "source": "Buhari, Daavat 54"
+    },
+    "16": {
+      "text": "Allahümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed",
+      "translation": "Gospodaru moj! Blagoslovi našeg prvaka Muhammeda i porodicu našeg prvaka Muhammeda.",
+      "source": "Salavat"
     }
   },
   "notifications": {
     "daily_title": "Vrijeme za mir ✨",
     "daily_body": "A srca se doista, kad se Allah spomene, smiruju. Šta kažeš na kratku pauzu za zikr? 🌙"
-  },
-  "stats": {
-    "title": "Statistika",
-    "total_zikr": "Ukupno ponavljanja",
-    "completed_zikirs": "Završeni ciljevi",
-    "daily_activity": "Dnevna aktivnost (7 dana)",
-    "empty_title": "Još nema aktivnosti",
-    "empty_desc": "Kako budeš činio zikr, ovdje ćemo za tebe kreirati lijepe grafikone i statistiku. Hajde da počnemo!",
-    "start_now": "Započni odmah",
-    "motivation": "Dosljednost je ključ! Redovan zikr donosi mir srcu."
   },
   "rating": {
     "title": "Sviđa li vam se aplikacija?",
@@ -169,5 +165,61 @@
     "submit": "Ocijeni sada",
     "remind_later": "Podsjeti me kasnije",
     "no_thanks": "Ne, hvala"
+  },
+  "a11y": {
+    "menu": "Meni",
+    "history": "Historija",
+    "change_zikir": "Promijeni zikr",
+    "close": "Zatvori",
+    "count": "Broji"
+  },
+  "new_zikir": {
+    "title": "Novi zikr",
+    "edit_title": "Uredi zikr",
+    "preview": "Pregled",
+    "label_text": "Izgovor",
+    "label_arabic": "Na arapskom",
+    "optional": "neobavezno",
+    "placeholder_text": "npr. La ilahe illallah",
+    "label_target": "Cilj",
+    "target_custom": "Vlastiti",
+    "target_none": "Slobodno",
+    "custom_placeholder": "Ciljni broj",
+    "save_start": "Sačuvaj i počni",
+    "error_empty": "Molimo unesi tekst zikra."
+  },
+  "whats_new": {
+    "eyebrow": "Verzija {{version}}",
+    "title": "Novosti",
+    "subtitle": "Zikirmatik ima novi izgled. Evo šta se promijenilo u ovoj verziji:",
+    "continue": "Nastavi",
+    "items": {
+      "design": {
+        "title": "Novi izgled",
+        "body": "Mirne boje koje ne zamaraju oči i čitljivije arapsko pismo."
+      },
+      "theme": {
+        "title": "Svijetla i tamna tema",
+        "body": "Prati postavku telefona, ili sam izaberi svijetlu ili tamnu u Postavkama ili bočnom meniju."
+      },
+      "tap": {
+        "title": "Lakše brojanje",
+        "body": "Dodirni oko kruga. Dok brojiš, gornja traka se sakrije, a nedavni zikrovi su dole na jedan dodir."
+      },
+      "history": {
+        "title": "Historija i statistika zajedno",
+        "body": "Pogledaj dnevne i sedmične zbirove i nastavi nedovršene zikrove."
+      },
+      "settings": {
+        "title": "Sve postavke na jednom mjestu",
+        "body": "Vibracija, vrijeme podsjetnika, tema i jezik su u Postavkama. Vrijeme podsjetnika možeš promijeniti i u bočnom meniju."
+      }
+    }
+  },
+  "reminder": {
+    "permission_title": "Obavijesti su isključene",
+    "permission_body": "Podsjetniku je potrebna dozvola za obavijesti. Možeš je uključiti u postavkama telefona.",
+    "open_settings": "Otvori postavke",
+    "error": "Podsjetnik nije postavljen. Pokušaj ponovo."
   }
 }

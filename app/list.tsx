@@ -1,25 +1,35 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { View, SectionList } from "react-native";
-import { styles } from "../styles/list.styles";
+import { makeCommonStyles } from "../styles/common.styles";
+import { useThemedStyles } from "../hooks/useTheme";
 import { useZikirList } from "../hooks/useZikirList";
 import { ZikirAccordionItem } from "../components/ZikirAccordionItem";
 import { ZikirSectionHeader } from "../components/ZikirSectionHeader";
 import { CATEGORIZED_RECOMMENDATIONS } from "../constants/Recommendations";
 
 export default function ListScreen() {
-  const { t, expandedSections, toggleSection, selectZikir } = useZikirList();
+  const s = useThemedStyles(makeCommonStyles);
+  const { expandedSections, toggleSection, selectZikir } = useZikirList();
+
+  // Collapsed sections keep their header but show no items.
+  const sections = useMemo(
+    () =>
+      CATEGORIZED_RECOMMENDATIONS.map((section) => ({
+        ...section,
+        data: expandedSections.has(section.title) ? section.data : [],
+      })),
+    [expandedSections],
+  );
 
   return (
-    <View style={styles.container}>
+    <View style={s.screen}>
       <SectionList
-        sections={CATEGORIZED_RECOMMENDATIONS}
+        sections={sections}
         renderItem={({ item, section, index }) => (
           <ZikirAccordionItem
             item={item}
-            index={index}
-            isExpanded={expandedSections.has(section.title)}
+            isLast={index === section.data.length - 1}
             onPress={() => selectZikir(item)}
-            t={t}
           />
         )}
         renderSectionHeader={({ section }) => (
@@ -27,11 +37,10 @@ export default function ListScreen() {
             title={section.title}
             isExpanded={expandedSections.has(section.title)}
             onPress={() => toggleSection(section.title)}
-            t={t}
           />
         )}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={s.scrollContent}
         stickySectionHeadersEnabled={false}
       />
     </View>

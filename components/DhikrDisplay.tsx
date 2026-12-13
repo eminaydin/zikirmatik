@@ -1,65 +1,48 @@
-import React, { useState } from "react";
+import React from "react";
 import { View, Text, Pressable } from "react-native";
-import Animated from "react-native-reanimated";
+import { Ionicons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 import { ZikirData } from "../types/zikir";
-import { styles } from "../styles/index.styles";
+import { makeHomeStyles } from "../styles/home.styles";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
 
 interface DhikrDisplayProps {
   zikir: ZikirData;
-  progressAnimationStyle: any;
+  onPress: () => void;
 }
+
+// Long prayers get a smaller font so the whole text fits instead of being cut off.
+const arabicSize = (length: number) =>
+  length <= 30 ? 34 : length <= 70 ? 26 : length <= 130 ? 21 : 17;
 
 export const DhikrDisplay: React.FC<DhikrDisplayProps> = ({
   zikir,
-  progressAnimationStyle,
+  onPress,
 }) => {
-  const [isTextExpanded, setIsTextExpanded] = useState(false);
-  const [naturalTextHeight, setNaturalTextHeight] = useState(0);
-
-  const needsExpansion = naturalTextHeight > 25;
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeHomeStyles);
+  const fontSize = arabicSize(zikir.arabic?.length ?? 0);
 
   return (
-    <Animated.View
-      style={[
-        styles.zikirDisplay,
-        isTextExpanded && styles.zikirDisplayExpanded,
-      ]}
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={t("a11y.change_zikir")}
+      accessibilityHint={zikir.text}
+      style={({ pressed }) => [styles.dhikrHeader, pressed && styles.pressed]}
     >
-      <Pressable
-        onPress={() => needsExpansion && setIsTextExpanded(!isTextExpanded)}
-        style={styles.zikirContentContainer}
-      >
-        {zikir.arabic && (
-          <Text
-            style={[
-              styles.arabicTextDisplay,
-              !isTextExpanded && { fontSize: 24, marginBottom: 0 },
-            ]}
-            numberOfLines={isTextExpanded ? undefined : 1}
-            onLayout={(e) => {
-              if (naturalTextHeight === 0) {
-                setNaturalTextHeight(e.nativeEvent.layout.height);
-              }
-            }}
-          >
-            {zikir.arabic}
-          </Text>
-        )}
-        <Text
-          style={[styles.zikirTextDisplay, !isTextExpanded && { fontSize: 13 }]}
-          numberOfLines={isTextExpanded ? undefined : 1}
-        >
+      {!!zikir.arabic && (
+        <Text style={[styles.arabic, { fontSize, lineHeight: fontSize * 1.6 }]}>
+          {zikir.arabic}
+        </Text>
+      )}
+      <View style={styles.dhikrTitleRow}>
+        <Text style={styles.dhikrTitle} numberOfLines={3}>
           {zikir.text}
         </Text>
-
-        <View style={styles.progressContainer}>
-          <View style={styles.progressTrack}>
-            <Animated.View
-              style={[styles.progressActive, progressAnimationStyle]}
-            />
-          </View>
-        </View>
-      </Pressable>
-    </Animated.View>
+        <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
+      </View>
+    </Pressable>
   );
 };

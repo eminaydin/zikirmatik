@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
-import { Dimensions, Platform } from "react-native";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { Alert, Dimensions } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import * as StoreReview from "expo-store-review";
@@ -9,13 +9,13 @@ import {
   withTiming,
   withSequence,
   withSpring,
-  withRepeat,
 } from "react-native-reanimated";
-import { useNotifications } from "./useNotifications";
-import { ZikirData } from "../types/zikir";
 import { useTranslation } from "react-i18next";
+import { useReminder } from "./useReminder";
+import { HistoryItem, ZikirData } from "../types/zikir";
 
 const { width } = Dimensions.get("window");
+export const SIDEBAR_WIDTH = Math.min(width * 0.8, 320);
 
 const DEFAULT_ZIKIR: ZikirData = {
   id: "default",
@@ -25,69 +25,110 @@ const DEFAULT_ZIKIR: ZikirData = {
   count: 0,
 };
 
-export function useCounter() {
-  const { t, i18n } = useTranslation();
-  const { scheduleDailyNotification, cancelAllNotifications } =
-    useNotifications();
+const isToday = (iso: string) =>
+  new Date(iso).toDateString() === new Date().toDateString();
 
-  // State
+// Shown at the bottom of the home screen when there are not enough recent dhikrs yet.
+const QUICK_PICKS: Omit<ZikirData, "id" | "count">[] = [
+  { text: "Sübhanallah", arabic: "سُبْحَانَ اللَّهِ", target: 33 },
+  { text: "Elhamdülillah", arabic: "الْحَمْدُ لِلَّهِ", target: 33 },
+  { text: "Allahu Ekber", arabic: "اللَّهُ أَكْبَرُ", target: 33 },
+];
+const RECENT_LIMIT = 3;
+
+// Older versions gave every pick of the same suggestion the same id, so one id could
+// appear several times. Keep the newest entry's id and give the older ones their own.
+const fixDuplicateIds = (history: HistoryItem[]) => {
+  const seen = new Set<string>();
+  let changed = false;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const id = history[i].id;
+    if (seen.has(id)) {
+      history[i] = { ...history[i], id: `${id}_${i}` };
+      changed = true;
+    }
+    seen.add(history[i].id);
+  }
+  return changed;
+};
+const FREE_ROUND = 33;
+
+export function useCounter() {
+  const { t } = useTranslation();
+  const reminder = useReminder();
+
   const [zikir, setZikir] = useState<ZikirData>(DEFAULT_ZIKIR);
   const [hapticsEnabled, setHapticsEnabled] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isReminderModalVisible, setIsReminderModalVisible] = useState(false);
   const [isRateModalVisible, setIsRateModalVisible] = useState(false);
-  const [reminderEnabled, setReminderEnabled] = useState(false);
-  const [reminderTime, setReminderTime] = useState(
-    new Date(new Date().setHours(20, 0, 0, 0)),
-  );
-  const [showTimePicker, setShowTimePicker] = useState(false);
+  const [todayCount, setTodayCount] = useState(0);
+  const [others, setOthers] = useState<ZikirData[]>([]);
 
-  // Reanimated Shared Values
   const scale = useSharedValue(1);
-  const sidebarTranslateX = useSharedValue(-width);
+  const sidebarTranslateX = useSharedValue(-SIDEBAR_WIDTH);
   const sidebarOpacity = useSharedValue(0);
   const progressValue = useSharedValue(0);
-  const pulseValue = useSharedValue(1);
 
   const isFinished = zikir.target > 0 && zikir.count >= zikir.target;
 
-  // Effects
   useEffect(() => {
-    progressValue.value = withTiming(
-      zikir.target > 0 ? Math.min(zikir.count / zikir.target, 1) : 0,
-      { duration: 300 },
-    );
+    // Free mode has no target, so the ring fills once every FREE_ROUND counts.
+    const progress =
+      zikir.target > 0
+        ? Math.min(zikir.count / zikir.target, 1)
+        : zikir.count === 0
+          ? 0
+          : (((zikir.count - 1) % FREE_ROUND) + 1) / FREE_ROUND;
+    progressValue.value = withTiming(progress, { duration: 300 });
   }, [zikir.count, zikir.target, progressValue]);
 
-  useEffect(() => {
-    if (isFinished) {
-      pulseValue.value = withRepeat(
-        withTiming(1.02, { duration: 1500 }),
-        -1,
-        true,
-      );
-    } else {
-      pulseValue.value = 1;
-    }
-  }, [isFinished, pulseValue]);
-
-  // Loading Data
   const loadInitialData = useCallback(async () => {
-    const [savedZikir, savedHaptics, savedTime] = await Promise.all([
+    const [savedZikir, savedHaptics, savedHistory] = await Promise.all([
       AsyncStorage.getItem("selected_zikir"),
       AsyncStorage.getItem("haptics_enabled"),
-      AsyncStorage.getItem("notification_time"),
+      AsyncStorage.getItem("zikir_history"),
     ]);
 
-    if (savedZikir) setZikir(JSON.parse(savedZikir));
+    const current: ZikirData = savedZikir
+      ? JSON.parse(savedZikir)
+      : DEFAULT_ZIKIR;
+    setZikir(current);
     if (savedHaptics !== null) setHapticsEnabled(savedHaptics === "true");
-    if (savedTime) {
-      const { hour, minute } = JSON.parse(savedTime);
-      const date = new Date();
-      date.setHours(hour, minute, 0, 0);
-      setReminderTime(date);
-      setReminderEnabled(true);
+    const history: HistoryItem[] = savedHistory ? JSON.parse(savedHistory) : [];
+    if (fixDuplicateIds(history)) {
+      await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
     }
+    setTodayCount(
+      history
+        .filter((h) => isToday(h.date))
+        .reduce((sum, h) => sum + h.count, 0),
+    );
+
+    // Unfinished dhikrs, newest first, then a few common ones to fill the row.
+    const seen = new Set([current.id, current.text]);
+    const recent: ZikirData[] = [];
+    const sorted = [...history].sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+    for (const h of sorted) {
+      if (recent.length >= RECENT_LIMIT - 1) break;
+      if (h.isFinished || seen.has(h.id) || seen.has(h.text)) continue;
+      seen.add(h.id);
+      seen.add(h.text);
+      recent.push({
+        id: h.id,
+        text: h.text,
+        arabic: h.arabic,
+        target: h.target,
+        count: h.count,
+      });
+    }
+    for (const q of QUICK_PICKS) {
+      if (recent.length >= RECENT_LIMIT - 1) break;
+      if (seen.has(q.text)) continue;
+      recent.push({ ...q, id: "", count: 0 });
+    }
+    setOthers(recent);
   }, []);
 
   useFocusEffect(
@@ -96,7 +137,6 @@ export function useCounter() {
     }, [loadInitialData]),
   );
 
-  // Actions
   const save = useCallback(async (updated: ZikirData) => {
     setZikir(updated);
     await AsyncStorage.setItem("selected_zikir", JSON.stringify(updated));
@@ -105,27 +145,23 @@ export function useCounter() {
   const updateHistory = useCallback(async (data: ZikirData) => {
     try {
       const historyVal = await AsyncStorage.getItem("zikir_history");
-      let history = historyVal ? JSON.parse(historyVal) : [];
-      const index = history.findIndex((h: any) => h.id === data.id);
+      const history: HistoryItem[] = historyVal ? JSON.parse(historyVal) : [];
+      const index = history.findIndex((h) => h.id === data.id);
+      const entry = {
+        count: data.count,
+        target: data.target,
+        arabic: data.arabic,
+        isFinished: data.target > 0 && data.count >= data.target,
+        date: new Date().toISOString(),
+      };
 
       if (index !== -1) {
-        history[index] = {
-          ...history[index],
-          count: data.count,
-          target: data.target,
-          arabic: data.arabic,
-          isFinished: data.target > 0 && data.count >= data.target,
-          date: new Date().toISOString(),
-        };
+        history[index] = { ...history[index], ...entry };
       } else {
         history.push({
           id: data.id || Date.now().toString(),
           text: data.text,
-          arabic: data.arabic,
-          count: data.count,
-          target: data.target,
-          date: new Date().toISOString(),
-          isFinished: data.target > 0 && data.count >= data.target,
+          ...entry,
         });
       }
       await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
@@ -138,7 +174,7 @@ export function useCounter() {
     if (isFinished) return;
 
     if (hapticsEnabled) {
-      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
 
     scale.value = withSequence(
@@ -148,6 +184,7 @@ export function useCounter() {
 
     const newCount = zikir.count + 1;
     const updatedZikir = { ...zikir, count: newCount };
+    setTodayCount((c) => c + 1);
     await save(updatedZikir);
     await updateHistory(updatedZikir);
 
@@ -181,14 +218,38 @@ export function useCounter() {
     await updateHistory(newZikir);
   }, [zikir, isFinished, hapticsEnabled, save, updateHistory]);
 
-  const startFreeMode = useCallback(async () => {
-    // If already in free mode, just close sidebar
-    if (zikir.target === 0) {
-      setIsSidebarOpen(false);
-      sidebarTranslateX.value = withTiming(-width, { duration: 250 });
-      sidebarOpacity.value = withTiming(0, { duration: 250 });
+  // Resetting an unfinished count cannot be undone, so ask first.
+  const confirmReset = useCallback(() => {
+    if (zikir.count === 0) return;
+    if (isFinished) {
+      resetCount();
       return;
     }
+    Alert.alert(t("home.reset_confirm_title"), t("home.reset_confirm_body"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("home.reset"), style: "destructive", onPress: resetCount },
+    ]);
+  }, [zikir.count, isFinished, resetCount, t]);
+
+  const animateSidebar = useCallback(
+    (open: boolean) => {
+      setIsSidebarOpen(open);
+      sidebarTranslateX.value = withTiming(open ? 0 : -SIDEBAR_WIDTH, {
+        duration: 250,
+      });
+      sidebarOpacity.value = withTiming(open ? 1 : 0, { duration: 250 });
+    },
+    [sidebarOpacity, sidebarTranslateX],
+  );
+
+  const toggleSidebar = useCallback(
+    () => animateSidebar(!isSidebarOpen),
+    [animateSidebar, isSidebarOpen],
+  );
+
+  const startFreeMode = useCallback(async () => {
+    animateSidebar(false);
+    if (zikir.target === 0) return;
 
     const freeZikir: ZikirData = {
       id: "free_" + Date.now(),
@@ -198,30 +259,34 @@ export function useCounter() {
     };
     await save(freeZikir);
     await updateHistory(freeZikir);
-    setIsSidebarOpen(false);
-    sidebarTranslateX.value = withTiming(-width, { duration: 250 });
-    sidebarOpacity.value = withTiming(0, { duration: 250 });
     if (hapticsEnabled) {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
-  }, [
-    zikir.target,
-    hapticsEnabled,
-    save,
-    updateHistory,
-    sidebarOpacity,
-    sidebarTranslateX,
-    t,
-  ]);
+  }, [zikir.target, hapticsEnabled, save, updateHistory, animateSidebar, t]);
 
-  const toggleSidebar = useCallback(() => {
-    const nextState = !isSidebarOpen;
-    setIsSidebarOpen(nextState);
-    sidebarTranslateX.value = withTiming(nextState ? 0 : -width, {
-      duration: 250,
-    });
-    sidebarOpacity.value = withTiming(nextState ? 1 : 0, { duration: 250 });
-  }, [isSidebarOpen, sidebarOpacity, sidebarTranslateX]);
+  // Switch to another dhikr from the row at the bottom of the home screen.
+  const switching = useRef(false);
+  const switchTo = useCallback(
+    async (item: ZikirData) => {
+      // Ignore taps while a switch is still being saved.
+      if (switching.current) return;
+      switching.current = true;
+      try {
+        if (hapticsEnabled) Haptics.selectionAsync().catch(() => {});
+        const next = item.id ? item : { ...item, id: "quick_" + Date.now() };
+        // Swap places right away, so the picked dhikr is never in the row twice.
+        setOthers((prev) => prev.map((o) => (o === item ? zikir : o)));
+        await save(next);
+        await updateHistory(next);
+        await loadInitialData();
+      } catch (e) {
+        console.warn("Could not switch dhikr", e);
+      } finally {
+        switching.current = false;
+      }
+    },
+    [zikir, hapticsEnabled, save, updateHistory, loadInitialData],
+  );
 
   const toggleHaptics = async () => {
     const newState = !hapticsEnabled;
@@ -232,92 +297,31 @@ export function useCounter() {
     }
   };
 
-  const changeLanguage = async (lng: string) => {
-    try {
-      await i18n.changeLanguage(lng);
-      await AsyncStorage.setItem("user_language", lng);
-    } catch (error) {
-      console.error("Error changing language:", error);
-    }
-  };
-
-  const toggleReminder = async (value: boolean) => {
-    setReminderEnabled(value);
-    if (value) {
-      await scheduleDailyNotification(
-        reminderTime.getHours(),
-        reminderTime.getMinutes(),
-      );
-      await AsyncStorage.setItem(
-        "notification_time",
-        JSON.stringify({
-          hour: reminderTime.getHours(),
-          minute: reminderTime.getMinutes(),
-        }),
-      );
-    } else {
-      await cancelAllNotifications();
-      await AsyncStorage.removeItem("notification_time");
-    }
-  };
-
-  const onTimeChange = async (_event: unknown, selectedDate?: Date) => {
-    setShowTimePicker(Platform.OS === "ios");
-    if (selectedDate) {
-      setReminderTime(selectedDate);
-      if (reminderEnabled) {
-        await scheduleDailyNotification(
-          selectedDate.getHours(),
-          selectedDate.getMinutes(),
-        );
-        await AsyncStorage.setItem(
-          "notification_time",
-          JSON.stringify({
-            hour: selectedDate.getHours(),
-            minute: selectedDate.getMinutes(),
-          }),
-        );
-      }
-    }
-  };
-
   return {
     zikir,
     isFinished,
     hapticsEnabled,
     isSidebarOpen,
-    isReminderModalVisible,
     isRateModalVisible,
-    reminderEnabled,
-    reminderTime,
-    showTimePicker,
+    todayCount,
+    others,
+    switchTo,
+    reminderEnabled: reminder.reminderEnabled,
+    reminderTime: reminder.reminderTime,
+    toggleReminder: reminder.toggleReminder,
+    changeReminderTime: reminder.changeReminderTime,
     scale,
     sidebarTranslateX,
     sidebarOpacity,
     progressValue,
-    pulseValue,
     setIsSidebarOpen,
-    setIsReminderModalVisible,
     setIsRateModalVisible,
-    setShowTimePicker,
-    loadInitialData,
     handlePress,
-    resetCount,
+    confirmReset,
     startFreeMode,
     toggleSidebar,
+    animateSidebar,
     toggleHaptics,
-    changeLanguage,
-    toggleReminder,
-    onTimeChange,
     t,
-    i18n,
-    languages: [
-      { code: "tr", label: t("common.languages.tr"), flag: "🇹🇷" },
-      { code: "en", label: t("common.languages.en"), flag: "🇺🇸" },
-      { code: "de", label: t("common.languages.de"), flag: "🇩🇪" },
-      { code: "fr", label: t("common.languages.fr"), flag: "🇫🇷" },
-      { code: "ru", label: t("common.languages.ru"), flag: "🇷🇺" },
-      { code: "bs", label: t("common.languages.bs"), flag: "🇧🇦" },
-    ],
   };
 }

@@ -1,151 +1,43 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useFocusEffect, useRouter, useLocalSearchParams } from "expo-router";
-import { Alert, Platform } from "react-native";
+import * as Haptics from "expo-haptics";
+import { useFocusEffect } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useNotifications } from "./useNotifications";
 
+export const LANGUAGES = ["tr", "en", "de", "fr", "ru", "bs"] as const;
+
+// App-wide preferences shown on the settings screen.
 export function useSettings() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const params = useLocalSearchParams();
-  const { scheduleDailyNotification, cancelAllNotifications } =
-    useNotifications();
-
-  const [text, setText] = useState("");
-  const [arabic, setArabic] = useState("");
-  const [target, setTarget] = useState("33");
-  const [reminderEnabled, setReminderEnabled] = useState(false);
-  const [reminderTime, setReminderTime] = useState(
-    new Date(new Date().setHours(20, 0, 0, 0)),
-  );
-  const [showTimePicker, setShowTimePicker] = useState(false);
-
-  useEffect(() => {
-    if (params.id) {
-      setText((params.text as string) || "");
-      setArabic((params.arabic as string) || "");
-      setTarget((params.target as string) || "33");
-    }
-  }, [params.id, params.text, params.arabic, params.target]);
+  const { i18n } = useTranslation();
+  const [hapticsEnabled, setHapticsEnabled] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
-      AsyncStorage.getItem("notification_time").then((val) => {
-        if (val) {
-          const { hour, minute } = JSON.parse(val);
-          const date = new Date();
-          date.setHours(hour, minute, 0, 0);
-          setReminderTime(date);
-          setReminderEnabled(true);
-        }
+      AsyncStorage.getItem("haptics_enabled").then((val) => {
+        if (val !== null) setHapticsEnabled(val === "true");
       });
     }, []),
   );
 
-  const toggleReminder = async (value: boolean) => {
-    setReminderEnabled(value);
-    if (value) {
-      await scheduleDailyNotification(
-        reminderTime.getHours(),
-        reminderTime.getMinutes(),
-      );
-    } else {
-      await cancelAllNotifications();
-    }
+  const toggleHaptics = async (value: boolean) => {
+    setHapticsEnabled(value);
+    await AsyncStorage.setItem("haptics_enabled", value.toString());
+    if (value) await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   };
 
-  const onTimeChange = async (_event: unknown, selectedDate?: Date) => {
-    setShowTimePicker(Platform.OS === "ios");
-    if (selectedDate) {
-      setReminderTime(selectedDate);
-      if (reminderEnabled) {
-        await scheduleDailyNotification(
-          selectedDate.getHours(),
-          selectedDate.getMinutes(),
-        );
-      }
-    }
-  };
-
-  const handleSave = async () => {
-    const trimmed = text.trim();
-    if (!trimmed) {
-      Alert.alert(t("common.warning"), t("settings.error_empty"));
-      return;
-    }
-
+  const changeLanguage = async (lng: string) => {
     try {
-      const stored = await AsyncStorage.getItem("zikir_history");
-      let history = stored ? JSON.parse(stored) : [];
-
-      if (params.id) {
-        // Edit existing
-        history = history.map((item: any) => {
-          if (item.id === params.id) {
-            return {
-              ...item,
-              text: trimmed,
-              arabic: arabic.trim(),
-              target: parseInt(target, 10) || 33,
-            };
-          }
-          return item;
-        });
-
-        // Update selected_zikir if it's the one we're editing
-        const currentSelected = await AsyncStorage.getItem("selected_zikir");
-        if (currentSelected) {
-          const parsed = JSON.parse(currentSelected);
-          if (parsed.id === params.id) {
-            await AsyncStorage.setItem(
-              "selected_zikir",
-              JSON.stringify({
-                ...parsed,
-                text: trimmed,
-                arabic: arabic.trim(),
-                target: parseInt(target, 10) || 33,
-              }),
-            );
-          }
-        }
-      } else {
-        // Create new
-        const newItem = {
-          id: Date.now().toString(),
-          text: trimmed,
-          arabic: arabic.trim(),
-          target: parseInt(target, 10) || 33,
-          count: 0,
-          date: new Date().toISOString(),
-          isFinished: false,
-        };
-        history.push(newItem);
-        await AsyncStorage.setItem("selected_zikir", JSON.stringify(newItem));
-      }
-
-      await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
-      router.back();
+      await i18n.changeLanguage(lng);
+      await AsyncStorage.setItem("user_language", lng);
     } catch (error) {
-      console.error(error);
+      console.error("Error changing language:", error);
     }
   };
 
   return {
-    t,
-    text,
-    setText,
-    arabic,
-    setArabic,
-    target,
-    setTarget,
-    reminderEnabled,
-    toggleReminder,
-    reminderTime,
-    onTimeChange,
-    showTimePicker,
-    setShowTimePicker,
-    handleSave,
-    isEdit: !!params.id,
+    hapticsEnabled,
+    toggleHaptics,
+    language: i18n.language,
+    changeLanguage,
   };
 }

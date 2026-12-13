@@ -12,26 +12,24 @@ export function useZikirList() {
     new Set(["salavat"]),
   );
 
-  const toggleSection = useCallback(
-    (title: string) => {
-      setExpandedSections((prev) => {
-        const next = new Set(prev);
-        if (next.has(title)) {
-          next.delete(title);
-        } else {
-          next.add(title);
-        }
-        return next;
-      });
-    },
-    [t],
-  );
+  const toggleSection = useCallback((title: string) => {
+    setExpandedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(title)) {
+        next.delete(title);
+      } else {
+        next.add(title);
+      }
+      return next;
+    });
+  }, []);
 
   const selectZikir = useCallback(
     async (item: ZikirItem) => {
       await Haptics.selectionAsync();
       const activeZikir = {
-        id: "preset_" + item.id,
+        // Each pick is its own session, so it needs its own id.
+        id: `preset_${item.id}_${Date.now()}`,
         text: t(`recommendations.${item.id}.text`),
         arabic: item.arabic,
         count: 0,
@@ -51,7 +49,7 @@ export function useZikirList() {
 
       router.back();
     },
-    [router],
+    [router, t],
   );
 
   return {
