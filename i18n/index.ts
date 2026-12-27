@@ -28,10 +28,16 @@ const resources = {
   bs: { translation: bs },
 };
 
+// The first phone language the app supports, otherwise English.
+const deviceLanguage =
+  Localization.getLocales().find(
+    ({ languageCode }) => languageCode && languageCode in resources,
+  )?.languageCode ?? "en";
+
 i18n.use(initReactI18next).init({
   resources: resources as any, // Cast to any to avoid complex type mismatch with locale JSONs
-  lng: Localization.getLocales()[0].languageCode ?? "tr",
-  fallbackLng: "tr",
+  lng: deviceLanguage,
+  fallbackLng: "en",
   interpolation: {
     escapeValue: false,
   },

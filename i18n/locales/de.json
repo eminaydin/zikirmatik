@@ -34,6 +34,11 @@
     "no_target": "Freier Modus",
     "recent": "Letzte Dhikr"
   },
+  "common_dhikrs": {
+    "subhanallah": "Subhanallah",
+    "alhamdulillah": "Alhamdulillah",
+    "allahu_akbar": "Allahu Akbar"
+  },
   "history": {
     "title": "Verlauf",
     "clear_confirm_title": "Verlauf löschen",

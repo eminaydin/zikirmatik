@@ -34,6 +34,11 @@
     "no_target": "Slobodni mod",
     "recent": "Nedavni zikrovi"
   },
+  "common_dhikrs": {
+    "subhanallah": "Subhanallah",
+    "alhamdulillah": "Elhamdulillah",
+    "allahu_akbar": "Allahu ekber"
+  },
   "history": {
     "title": "Historija",
     "clear_confirm_title": "Obriši historiju",

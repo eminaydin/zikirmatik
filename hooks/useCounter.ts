@@ -10,6 +10,7 @@ import {
   withSequence,
   withSpring,
 } from "react-native-reanimated";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useReminder } from "./useReminder";
 import { HistoryItem, ZikirData } from "../types/zikir";
@@ -18,24 +19,31 @@ import { dailyTotals, dayKey, recordInHistory } from "../utils/dailyCounts";
 const { width } = Dimensions.get("window");
 export const SIDEBAR_WIDTH = Math.min(width * 0.8, 320);
 
-const DEFAULT_ZIKIR: ZikirData = {
-  id: "default",
-  text: "Subhanallah",
-  arabic: "سُبْحَانَ اللَّهِ",
-  target: 33,
-  count: 0,
-};
-
 const countToday = (history: HistoryItem[]) =>
   dailyTotals(history).get(dayKey(new Date())) || 0;
 
 // Shown at the bottom of the home screen when there are not enough recent dhikrs yet.
-const QUICK_PICKS: Omit<ZikirData, "id" | "count">[] = [
-  { text: "Sübhanallah", arabic: "سُبْحَانَ اللَّهِ", target: 33 },
-  { text: "Elhamdülillah", arabic: "الْحَمْدُ لِلَّهِ", target: 33 },
-  { text: "Allahu Ekber", arabic: "اللَّهُ أَكْبَرُ", target: 33 },
+// The first one is also what a new install starts with. Names come from the translations.
+const QUICK_PICKS = [
+  { key: "subhanallah", arabic: "سُبْحَانَ اللَّهِ", target: 33 },
+  { key: "alhamdulillah", arabic: "الْحَمْدُ لِلَّهِ", target: 33 },
+  { key: "allahu_akbar", arabic: "اللَّهُ أَكْبَرُ", target: 33 },
 ];
+const quickPicks = (t: TFunction): Omit<ZikirData, "id" | "count">[] =>
+  QUICK_PICKS.map(({ key, ...pick }) => ({
+    ...pick,
+    text: t(`common_dhikrs.${key}`),
+  }));
+const defaultZikir = (t: TFunction): ZikirData => ({
+  ...quickPicks(t)[0],
+  id: "default",
+  count: 0,
+});
+
 const RECENT_LIMIT = 3;
+
+// After the rating window was shown, wait this long before showing it again.
+const RATE_PROMPT_INTERVAL = 30 * 24 * 60 * 60 * 1000;
 
 // Older versions gave every pick of the same suggestion the same id, so one id could
 // appear several times. Keep the newest entry's id and give the older ones their own.
@@ -58,7 +66,7 @@ export function useCounter() {
   const { t } = useTranslation();
   const reminder = useReminder();
 
-  const [zikir, setZikir] = useState<ZikirData>(DEFAULT_ZIKIR);
+  const [zikir, setZikir] = useState<ZikirData>(() => defaultZikir(t));
   const [hapticsEnabled, setHapticsEnabled] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isRateModalVisible, setIsRateModalVisible] = useState(false);
@@ -92,7 +100,7 @@ export function useCounter() {
 
     const current: ZikirData = savedZikir
       ? JSON.parse(savedZikir)
-      : DEFAULT_ZIKIR;
+      : defaultZikir(t);
     setZikir(current);
     if (savedHaptics !== null) setHapticsEnabled(savedHaptics === "true");
     const history: HistoryItem[] = savedHistory ? JSON.parse(savedHistory) : [];
@@ -102,7 +110,9 @@ export function useCounter() {
     setTodayCount(countToday(history));
 
     // Unfinished dhikrs, newest first, then a few common ones to fill the row.
+    // Compare the Arabic too: the same dhikr is spelled differently in each language.
     const seen = new Set([current.id, current.text]);
+    if (current.arabic) seen.add(current.arabic);
     const recent: ZikirData[] = [];
     const sorted = [...history].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
@@ -110,8 +120,10 @@ export function useCounter() {
     for (const h of sorted) {
       if (recent.length >= RECENT_LIMIT - 1) break;
       if (h.isFinished || seen.has(h.id) || seen.has(h.text)) continue;
+      if (h.arabic && seen.has(h.arabic)) continue;
       seen.add(h.id);
       seen.add(h.text);
+      if (h.arabic) seen.add(h.arabic);
       recent.push({
         id: h.id,
         text: h.text,
@@ -120,13 +132,13 @@ export function useCounter() {
         count: h.count,
       });
     }
-    for (const q of QUICK_PICKS) {
+    for (const q of quickPicks(t)) {
       if (recent.length >= RECENT_LIMIT - 1) break;
-      if (seen.has(q.text)) continue;
+      if (seen.has(q.text) || (q.arabic && seen.has(q.arabic))) continue;
       recent.push({ ...q, id: "", count: 0 });
     }
     setOthers(recent);
-  }, []);
+  }, [t]);
 
   useFocusEffect(
     useCallback(() => {
@@ -188,8 +200,13 @@ export function useCounter() {
         );
       }
       try {
-        const hasRated = await AsyncStorage.getItem("has_rated_app");
-        if (!hasRated && (await StoreReview.hasAction())) {
+        const [hasRated, promptedAt] = await Promise.all([
+          AsyncStorage.getItem("has_rated_app"),
+          AsyncStorage.getItem("rate_prompted_at"),
+        ]);
+        const isDue = Date.now() - Number(promptedAt) >= RATE_PROMPT_INTERVAL;
+        if (!hasRated && isDue && (await StoreReview.hasAction())) {
+          await AsyncStorage.setItem("rate_prompted_at", String(Date.now()));
           setIsRateModalVisible(true);
         }
       } catch (e) {

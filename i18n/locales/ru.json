@@ -34,6 +34,11 @@
     "no_target": "Свободный режим",
     "recent": "Недавние зикры"
   },
+  "common_dhikrs": {
+    "subhanallah": "Субханаллах",
+    "alhamdulillah": "Альхамдулиллях",
+    "allahu_akbar": "Аллаху Акбар"
+  },
   "history": {
     "title": "История",
     "clear_confirm_title": "Очистить историю",

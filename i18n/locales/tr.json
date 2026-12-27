@@ -34,6 +34,11 @@
     "no_target": "Serbest mod",
     "recent": "Son zikirler"
   },
+  "common_dhikrs": {
+    "subhanallah": "Sübhanallah",
+    "alhamdulillah": "Elhamdülillah",
+    "allahu_akbar": "Allahu Ekber"
+  },
   "history": {
     "title": "Geçmiş",
     "clear_confirm_title": "Geçmişi temizle",
