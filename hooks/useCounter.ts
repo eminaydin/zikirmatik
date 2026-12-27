@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useReminder } from "./useReminder";
 import { HistoryItem, ZikirData } from "../types/zikir";
+import { dailyTotals, dayKey, recordInHistory } from "../utils/dailyCounts";
 
 const { width } = Dimensions.get("window");
 export const SIDEBAR_WIDTH = Math.min(width * 0.8, 320);
@@ -25,8 +26,8 @@ const DEFAULT_ZIKIR: ZikirData = {
   count: 0,
 };
 
-const isToday = (iso: string) =>
-  new Date(iso).toDateString() === new Date().toDateString();
+const countToday = (history: HistoryItem[]) =>
+  dailyTotals(history).get(dayKey(new Date())) || 0;
 
 // Shown at the bottom of the home screen when there are not enough recent dhikrs yet.
 const QUICK_PICKS: Omit<ZikirData, "id" | "count">[] = [
@@ -98,11 +99,7 @@ export function useCounter() {
     if (fixDuplicateIds(history)) {
       await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
     }
-    setTodayCount(
-      history
-        .filter((h) => isToday(h.date))
-        .reduce((sum, h) => sum + h.count, 0),
-    );
+    setTodayCount(countToday(history));
 
     // Unfinished dhikrs, newest first, then a few common ones to fill the row.
     const seen = new Set([current.id, current.text]);
@@ -142,33 +139,28 @@ export function useCounter() {
     await AsyncStorage.setItem("selected_zikir", JSON.stringify(updated));
   }, []);
 
-  const updateHistory = useCallback(async (data: ZikirData) => {
-    try {
-      const historyVal = await AsyncStorage.getItem("zikir_history");
-      const history: HistoryItem[] = historyVal ? JSON.parse(historyVal) : [];
-      const index = history.findIndex((h) => h.id === data.id);
-      const entry = {
-        count: data.count,
-        target: data.target,
-        arabic: data.arabic,
-        isFinished: data.target > 0 && data.count >= data.target,
-        date: new Date().toISOString(),
-      };
-
-      if (index !== -1) {
-        history[index] = { ...history[index], ...entry };
-      } else {
-        history.push({
-          id: data.id || Date.now().toString(),
-          text: data.text,
-          ...entry,
-        });
-      }
-      await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
-    } catch (e) {
-      console.error(e);
-    }
-  }, []);
+  // Saves run one after another, so fast taps cannot overwrite each other's counts.
+  const pendingSave = useRef<Promise<void>>(Promise.resolve());
+  const updateHistory = useCallback(
+    (data: ZikirData, previousCount?: number) => {
+      pendingSave.current = pendingSave.current.then(async () => {
+        try {
+          const stored = await AsyncStorage.getItem("zikir_history");
+          const history = recordInHistory(
+            stored ? JSON.parse(stored) : [],
+            data,
+            previousCount,
+          );
+          await AsyncStorage.setItem("zikir_history", JSON.stringify(history));
+          setTodayCount(countToday(history));
+        } catch (e) {
+          console.error(e);
+        }
+      });
+      return pendingSave.current;
+    },
+    [],
+  );
 
   const handlePress = useCallback(async () => {
     if (isFinished) return;
@@ -186,9 +178,8 @@ export function useCounter() {
 
     const newCount = zikir.count + 1;
     const updatedZikir = { ...zikir, count: newCount };
-    setTodayCount((c) => c + 1);
     await save(updatedZikir);
-    await updateHistory(updatedZikir);
+    await updateHistory(updatedZikir, zikir.count);
 
     if (newCount === zikir.target) {
       if (hapticsEnabled) {
@@ -245,6 +236,13 @@ export function useCounter() {
     },
     [sidebarOpacity, sidebarTranslateX],
   );
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    AsyncStorage.getItem("zikir_history")
+      .then((val) => setTodayCount(countToday(val ? JSON.parse(val) : [])))
+      .catch((e) => console.warn("Could not read today's count", e));
+  }, [isSidebarOpen]);
 
   const toggleSidebar = useCallback(
     () => animateSidebar(!isSidebarOpen),
