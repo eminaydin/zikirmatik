@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 
 const SEEN_KEY = "whats_new_seen_version";
-export const APP_VERSION = Constants.expoConfig?.version ?? "0.0.0";
+// The version the "What's new" texts describe. Change it only together with those texts,
+// so small fix releases do not show the same news again.
+export const WHATS_NEW_VERSION = "1.1.0";
 
 // Keys that only exist once someone has used an earlier version of the app.
 const EXISTING_USER_KEYS = [
@@ -16,10 +17,10 @@ const EXISTING_USER_KEYS = [
 ];
 
 export async function markWhatsNewSeen() {
-  await AsyncStorage.setItem(SEEN_KEY, APP_VERSION);
+  await AsyncStorage.setItem(SEEN_KEY, WHATS_NEW_VERSION);
 }
 
-// Opens the "What's new" screen once per version, for people who used an earlier version.
+// Opens the "What's new" screen once per news version, for people who used an earlier version.
 // A fresh install skips it: there is nothing "new" for them yet.
 export function useWhatsNew() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export function useWhatsNew() {
     let cancelled = false;
     (async () => {
       const seen = await AsyncStorage.getItem(SEEN_KEY);
-      if (seen === APP_VERSION) return;
+      if (seen === WHATS_NEW_VERSION) return;
 
       const existing = await AsyncStorage.multiGet(EXISTING_USER_KEYS);
       const isExistingUser = existing.some(([, value]) => value !== null);

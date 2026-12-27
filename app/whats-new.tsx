@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { makeCommonStyles } from "../styles/common.styles";
 import { makeWhatsNewStyles } from "../styles/whatsnew.styles";
 import { useTheme, useThemedStyles } from "../hooks/useTheme";
-import { APP_VERSION, markWhatsNewSeen } from "../hooks/useWhatsNew";
+import { WHATS_NEW_VERSION, markWhatsNewSeen } from "../hooks/useWhatsNew";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -39,7 +39,7 @@ export default function WhatsNewScreen() {
         contentContainerStyle={[w.content, { paddingTop: insets.top + 40 }]}
       >
         <Text style={w.eyebrow}>
-          {t("whats_new.eyebrow", { version: APP_VERSION })}
+          {t("whats_new.eyebrow", { version: WHATS_NEW_VERSION })}
         </Text>
         <Text style={w.title} accessibilityRole="header">
           {t("whats_new.title")}
