@@ -5,8 +5,7 @@ import * as Haptics from "expo-haptics";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import { HistoryItem } from "../types/zikir";
-
-const dayKey = (d: Date) => d.toDateString();
+import { dailyTotals, dayKey } from "../utils/dailyCounts";
 
 export interface HistorySection {
   title: string;
@@ -39,19 +38,18 @@ export function useHistory() {
     const yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
 
-    const totals = new Map<string, number>();
+    const totals = dailyTotals(history);
     const groups = new Map<string, HistoryItem[]>();
     for (const item of history) {
       const key = dayKey(new Date(item.date));
-      totals.set(key, (totals.get(key) || 0) + item.count);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key)!.push(item);
     }
 
-    const titleFor = (key: string) => {
+    const titleFor = (key: string, date: string) => {
       if (key === dayKey(today)) return t("history.section_today");
       if (key === dayKey(yesterday)) return t("history.section_yesterday");
-      return new Date(key).toLocaleDateString(i18n.language, {
+      return new Date(date).toLocaleDateString(i18n.language, {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -71,7 +69,7 @@ export function useHistory() {
 
     return {
       sections: [...groups.entries()].map(([key, data]) => ({
-        title: titleFor(key),
+        title: titleFor(key, data[0].date),
         data,
       })),
       summary: {
